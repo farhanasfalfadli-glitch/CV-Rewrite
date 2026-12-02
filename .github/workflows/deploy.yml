@@ -1,6 +1,7 @@
-# Deploy otomatis ke Cloudflare Pages (proyek broad-pine-25b9) setiap ada push ke main.
-# Butuh secret repo: CLOUDFLARE_API_TOKEN (izin Cloudflare Pages: Edit) dan CLOUDFLARE_ACCOUNT_ID.
-name: Deploy ke Cloudflare Pages
+# Deploy otomatis ke Cloudflare Worker broad-pine-25b9 (login.cvrewrite.my.id) setiap ada push ke main.
+# Butuh secret repo: CLOUDFLARE_API_TOKEN (izin Account > Workers Scripts: Edit) dan CLOUDFLARE_ACCOUNT_ID.
+# Pengaturan Worker ada di wrangler.jsonc.
+name: Deploy ke Cloudflare
 
 on:
   push:
@@ -26,9 +27,10 @@ jobs:
           cp index.html config.js robots.txt sitemap.xml _site/
           cp -r lp linkedin _site/
 
-      - name: Upload ke Cloudflare Pages
+      - name: Upload ke Cloudflare
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy _site --project-name=broad-pine-25b9 --branch=main --commit-dirty=true
+          wranglerVersion: "4"
+          command: deploy

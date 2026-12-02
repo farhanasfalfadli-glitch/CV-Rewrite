@@ -1,0 +1,9 @@
+// Worker "broad-pine-25b9" yang melayani login.cvrewrite.my.id (Worker berisi file statis saja).
+// Domain kustom diatur di dashboard Cloudflare, sengaja tidak ditulis di sini.
+{
+  "name": "broad-pine-25b9",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./_site"
+  }
+}
