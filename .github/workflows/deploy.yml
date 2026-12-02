@@ -1,0 +1,34 @@
+# Deploy otomatis ke Cloudflare Pages (proyek broad-pine-25b9) setiap ada push ke main.
+# Butuh secret repo: CLOUDFLARE_API_TOKEN (izin Cloudflare Pages: Edit) dan CLOUDFLARE_ACCOUNT_ID.
+name: Deploy ke Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      # Hanya file situs yang di-upload (README, .github, dll tidak ikut)
+      - name: Siapkan folder situs
+        run: |
+          mkdir _site
+          cp index.html config.js robots.txt sitemap.xml _site/
+          cp -r lp linkedin _site/
+
+      - name: Upload ke Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=broad-pine-25b9 --branch=main --commit-dirty=true
