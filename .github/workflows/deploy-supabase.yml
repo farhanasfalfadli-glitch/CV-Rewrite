@@ -1,0 +1,57 @@
+# Deploy otomatis Edge Functions Supabase (proyek hgtsxfpyemdlzzvcqqsx) saat ada perubahan di supabase/functions/.
+# Hanya fungsi yang foldernya berubah yang di-deploy. Butuh secret repo: SUPABASE_ACCESS_TOKEN.
+name: Deploy backend Supabase
+
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/functions/**', 'supabase/config.toml']
+  workflow_dispatch:
+    inputs:
+      fungsi:
+        description: 'Nama fungsi yang mau di-deploy ulang (mis. api)'
+        required: true
+
+concurrency:
+  group: supabase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: hgtsxfpyemdlzzvcqqsx
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Tentukan fungsi yang berubah
+        id: pilih
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            LIST="${{ github.event.inputs.fungsi }}"
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then BEFORE=$(git rev-list --max-parents=0 HEAD); fi
+            LIST=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- supabase/functions | cut -d/ -f3 | sort -u | tr '\n' ' ')
+          fi
+          echo "Fungsi: $LIST"
+          echo "list=$LIST" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy (verify JWT tetap mati)
+        if: steps.pilih.outputs.list != ''
+        run: |
+          for f in ${{ steps.pilih.outputs.list }}; do
+            if [ -f "supabase/functions/$f/index.ts" ]; then
+              echo "== deploy $f"
+              supabase functions deploy "$f" --project-ref "$PROJECT_REF" --no-verify-jwt --use-api
+            fi
+          done

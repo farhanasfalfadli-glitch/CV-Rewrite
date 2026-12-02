@@ -1,0 +1,9 @@
+# Konfigurasi minimal untuk deploy Edge Functions CV Rewrite lewat GitHub Actions.
+project_id = "hgtsxfpyemdlzzvcqqsx"
+
+# Fungsi ini melakukan autentikasi sendiri, jadi verifikasi JWT bawaan Supabase HARUS tetap mati.
+[functions.api]
+verify_jwt = false
+
+[functions.track]
+verify_jwt = false

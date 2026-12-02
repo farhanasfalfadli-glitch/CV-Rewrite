@@ -6,6 +6,8 @@ name: Deploy ke Cloudflare
 on:
   push:
     branches: [main]
+    # perubahan backend saja tidak perlu deploy ulang website
+    paths-ignore: ['supabase/**', '.github/workflows/deploy-supabase.yml', 'README.md']
   workflow_dispatch:
 
 concurrency:
