@@ -1,0 +1,1995 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1D4ED8">
+<meta name="robots" content="noindex, follow">
+<title>CV Rewrite</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+/* Layout: satu kolom berbentuk kartu ponsel (header biru, 6 langkah, navigasi bawah), pratinjau CV A4 diskalakan */
+:root{
+  --bg:#E9EFFB; --surface:#FFFFFF; --surface2:#F2F5FC; --fg:#0E1A3E; --muted:#56638C; --line:#D8E0F2;
+  --brand:#1D4ED8; --brand-ink:#FFFFFF; --brand-soft:#E4ECFF; --header:#1D4ED8;
+  --good:#0B8F63; --good-soft:#DDF5EA; --warn:#B45309; --warn-soft:#FEF0C7; --bad:#C62828; --bad-soft:#FDE4E4;
+  --shadow:0 18px 50px rgba(20,40,120,.16);
+  --font-ui:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-head:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A1024; --surface:#131B36; --surface2:#1A2445; --fg:#E8EDFB; --muted:#9AA7CE; --line:#2A3562;
+  --brand:#4573F5; --brand-soft:#1F2D63; --header:#1A2C85;
+  --good:#3DD6A0; --good-soft:#12362B; --warn:#F5C451; --warn-soft:#3A2F10; --bad:#FF8A8A; --bad-soft:#3F1A1A;
+  --shadow:0 18px 50px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1024; --surface:#131B36; --surface2:#1A2445; --fg:#E8EDFB; --muted:#9AA7CE; --line:#2A3562;
+  --brand:#4573F5; --brand-soft:#1F2D63; --header:#1A2C85;
+  --good:#3DD6A0; --good-soft:#12362B; --warn:#F5C451; --warn-soft:#3A2F10; --bad:#FF8A8A; --bad-soft:#3F1A1A;
+  --shadow:0 18px 50px rgba(0,0,0,.5); color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font-ui);
+  padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.shell{max-width:520px;margin:0 auto;background:var(--surface);border-radius:28px;box-shadow:var(--shadow);position:relative}
+.appbar{background:var(--header);color:#fff;padding:18px 22px;border-radius:28px 28px 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.appbar h1{margin:0;font:800 18px/1.2 var(--font-head);letter-spacing:-.01em}
+.brandtag{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;opacity:.92;white-space:nowrap}
+.brandtag b{background:#fff;color:#1D4ED8;border-radius:7px;padding:2px 6px;font:800 11px var(--font-head)}
+.prog{display:flex;align-items:center;gap:12px;padding:12px 22px 0}
+.prog span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.segs{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.segs i{height:5px;border-radius:5px;background:var(--line)}
+.segs i.on{background:var(--brand)}
+.screen{padding:18px 22px 24px;min-width:0}
+.screen[hidden]{display:none}
+.h{margin:0 0 4px;font:800 21px/1.2 var(--font-head);letter-spacing:-.015em}
+.sub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.lbl{display:block;margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;padding:14px 16px;border:0;border-radius:14px;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:15px;margin-top:20px;min-height:48px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:2px solid var(--brand);color:var(--brand)}
+.btn.sm{width:auto;margin:0;padding:9px 14px;font-size:13px;min-height:38px;border-radius:12px}
+.btn.link{background:none;color:var(--brand);border:0;padding:8px;margin-top:8px;font-size:13.5px;min-height:40px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+.drop{display:block;border:2px dashed var(--brand);background:var(--brand-soft);border-radius:18px;padding:22px 18px;text-align:center;cursor:pointer;transition:background .15s}
+.drop.over{background:color-mix(in srgb,var(--brand) 22%,var(--surface))}
+.drop .ic{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--surface);display:grid;place-items:center;color:var(--brand)}
+.drop strong{display:block;font-size:15px}
+.drop small{color:var(--muted);font-size:12.5px}
+.bar{height:9px;border-radius:9px;background:var(--surface);overflow:hidden;margin:10px 0 6px;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:9px;transition:width .25s}
+.bar.ind>i{width:35%!important;animation:ind 1.1s ease-in-out infinite alternate}
+@keyframes ind{from{margin-left:0}to{margin-left:65%}}
+.dline{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;text-align:left}
+.dmeta{font-size:12px;color:var(--muted);text-align:left;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--brand);color:var(--brand);background:transparent;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;line-height:1.3}
+.chip.fmt{border-color:var(--line);color:var(--muted);background:var(--surface2);cursor:default}
+button.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.note{display:flex;gap:8px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--good-soft);color:var(--good);font-size:12.5px;font-weight:600}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+.note.bad{background:var(--bad-soft);color:var(--bad)}
+details.paste{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:4px 14px;background:var(--surface2)}
+details.paste summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:13.5px;color:var(--brand)}
+textarea,input[type=text],select{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);padding:11px 12px;font:inherit;font-size:14px;line-height:1.5}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input[type=text]:focus{border-color:var(--brand)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.tcard{position:relative;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:8px;text-align:center;font-size:12px;font-weight:600;min-width:0}
+.tcard[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.tcard[aria-pressed="true"]::after{content:"\2713";position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;display:grid;place-items:center}
+.thumb{height:92px;border-radius:7px;background:#fff;border:1px solid #d9deea;margin-bottom:6px;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:0 0 6px}
+.thumb u{display:block;height:3px;border-radius:2px;background:#cfd6e6;margin:0 7px;text-decoration:none}
+.thumb u.s{width:60%}
+.thumb .hb{height:22px;background:var(--ac);margin:0 0 3px}
+.thumb.plain{padding-top:8px}
+.thumb.plain .nm{height:5px;width:50%;background:#222;margin:0 7px 3px;border-radius:2px}
+.thumb.plain.acc .nm{background:var(--ac)}.thumb.plain.acc u:nth-of-type(4n+1){background:var(--ac);width:38%}
+.thumb.sidebar{flex-direction:row;padding:0;gap:0}
+.thumb.sidebar .sbar{width:32%;background:var(--ac);flex:none}
+.thumb.sidebar .mn{flex:1;display:flex;flex-direction:column;gap:4px;padding:10px 0}
+.thumb .pf{display:block;width:11px;height:14px;border-radius:2px;background:rgba(255,255,255,.88)}
+.thumb .hb{position:relative}
+.thumb .hb .pf{position:absolute;left:7px;top:4px}
+.thumb.plain{position:relative}
+.thumb.plain .pf{position:absolute;right:7px;top:6px;background:#c3cbdc}
+.thumb.sidebar .sbar{display:flex;justify-content:center;padding-top:9px}
+.thumb.sidebar .sbar .pf{width:14px;height:18px}
+.pfrow{display:flex;gap:14px;align-items:center;margin-top:6px}
+.pfbox{flex:none;width:72px;height:96px;border-radius:10px;border:1.5px dashed var(--line);background:var(--surface2);display:grid;place-items:center;overflow:hidden;font-size:11px;color:var(--muted);text-align:center;padding:4px}
+.pfbox.has{border-style:solid;padding:0}
+.pfbox img{width:100%;height:100%;object-fit:cover;display:block}
+.pfbtns{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}
+.pfbtns .btn{margin:0;width:auto}
+.dashed{display:block;width:100%;margin-top:12px;border:2px dashed var(--brand);color:var(--brand);background:var(--brand-soft);border-radius:14px;padding:11px;font-weight:700;font-size:13.5px;text-align:center;cursor:pointer}
+.dashed small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{width:32px;height:32px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line);background:var(--c)}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--brand)}
+.gauge{display:grid;place-items:center;margin:4px 0 6px}
+.gauge .lab{font-size:13px;font-weight:700;color:var(--brand);text-align:center;margin-top:4px}
+.metric{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:10px;margin:9px 0;font-size:13.5px;font-weight:600}
+.metric .tr{height:9px;border-radius:9px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.metric .tr i{display:block;height:100%;border-radius:9px}
+.metric b{text-align:right;font-variant-numeric:tabular-nums}
+.sug{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.sug li{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:500}
+.sug li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--warn);margin-top:6px}
+.tabs{display:flex;gap:6px;background:var(--surface2);border-radius:999px;padding:4px;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:0;background:transparent;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink)}
+.ba{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:13.5px;overflow-wrap:anywhere}
+.ba .t{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.ba.before{background:var(--surface2);color:var(--muted);white-space:pre-wrap}
+.ba.after{border:2px solid var(--brand);background:var(--brand-soft)}
+.ba.after textarea{background:var(--surface);min-height:130px}
+.tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;margin:8px 6px 0 0}
+.tag.good{background:var(--good-soft);color:var(--good)}
+.tag.info{background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.cmp{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14px}
+.cmp .n{font-variant-numeric:tabular-nums;font-size:18px;font-family:var(--font-head)}
+.cmp .n em{font-style:normal;color:var(--good);margin-left:6px}
+.field{display:grid;gap:5px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.seg{display:inline-flex;gap:0;border:1.5px solid var(--brand);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--brand);padding:8px 16px;font-weight:700;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.wait{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface2);text-align:left;margin-top:8px}
+.wait b{display:block;font-size:15px;margin-bottom:2px}
+.wait p{margin:0;font-size:13px;color:var(--muted)}
+.cvframe{border-radius:10px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;position:relative}
+.cvscale{transform-origin:top left;width:794px}
+.nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 28px 28px;padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px;font-size:11px;font-weight:700;color:var(--muted);border-radius:12px}
+.nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current="true"]{color:var(--brand)}
+.nav button[aria-current="true"] svg{background:var(--brand-soft);border-radius:10px;padding:3px;width:34px;height:28px}
+.nav button:disabled{opacity:.4}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:600;max-width:calc(100vw - 40px);z-index:20;box-shadow:var(--shadow)}
+.toast[hidden]{display:none}
+.iss{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.iss li{display:flex;gap:9px;align-items:flex-start;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:600}
+.iss li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-top:6px}
+.secrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.badge{background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.badge.ok{background:var(--good-soft);color:var(--good)}
+/* warna tahap pelanggan di menu admin */
+.st-belum_skor{--sc:#475569;--sb:#e2e8f0}.st-skor{--sc:#854d0e;--sb:#fef3c7}.st-posisi{--sc:#b91c1c;--sb:#fee2e2}.st-coba{--sc:#c2410c;--sb:#ffedd5}.st-bayar{--sc:#1d4ed8;--sb:#dbeafe}.st-unduh{--sc:#047857;--sb:#d1fae5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st-belum_skor{--sc:#cbd5e1;--sb:#334155}:root:not([data-theme="light"]) .st-skor{--sc:#fcd34d;--sb:#422006}:root:not([data-theme="light"]) .st-posisi{--sc:#fca5a5;--sb:#450a0a}:root:not([data-theme="light"]) .st-coba{--sc:#fdba74;--sb:#431407}:root:not([data-theme="light"]) .st-bayar{--sc:#93c5fd;--sb:#172554}:root:not([data-theme="light"]) .st-unduh{--sc:#6ee7b7;--sb:#064e3b}}
+:root[data-theme="dark"] .st-belum_skor{--sc:#cbd5e1;--sb:#334155}:root[data-theme="dark"] .st-skor{--sc:#fcd34d;--sb:#422006}:root[data-theme="dark"] .st-posisi{--sc:#fca5a5;--sb:#450a0a}:root[data-theme="dark"] .st-coba{--sc:#fdba74;--sb:#431407}:root[data-theme="dark"] .st-bayar{--sc:#93c5fd;--sb:#172554}:root[data-theme="dark"] .st-unduh{--sc:#6ee7b7;--sb:#064e3b}
+.stb{background:var(--sb);color:var(--sc);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;border:0;font-family:inherit;cursor:default}
+.stcard{border-left:5px solid var(--sc)!important}
+.stleg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.stleg .stb{cursor:pointer}.stleg .stb.on{outline:2px solid var(--sc);outline-offset:1px}
+
+.lockwrap{position:relative;margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid var(--line);height:300px;background:var(--surface2)}
+.lockwrap .cvscale{filter:blur(5px);pointer-events:none;user-select:none}
+.lockov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:20px;background:color-mix(in srgb,var(--surface) 62%,transparent)}
+.lockov svg{width:38px;height:38px;color:var(--brand)}
+.lockov b{font:800 17px var(--font-head)}
+a.btn{text-decoration:none}
+.btn.wa{background:#0E8F55;color:#fff;margin-top:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+@media (max-width:380px){.g2{grid-template-columns:1fr}}
+.tiny{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);font-style:italic}
+@media (prefers-reduced-motion:reduce){.bar.ind>i{animation:none;margin-left:0}.drop,.bar>i{transition:none}}
+@media (max-width:380px){.screen,.prog,.appbar{padding-left:16px;padding-right:16px}.metric{grid-template-columns:80px 1fr 30px}}
+</style>
+<style id="cvcss">
+.cv{--ac:#1D4ED8;width:794px;min-height:1123px;background:#fff;color:#1b1f2a;font:12.5px/1.5 Arial,Helvetica,sans-serif;position:relative;box-sizing:border-box}
+.cv *{box-sizing:border-box}
+.cv.serif{font-family:Georgia,"Times New Roman",serif}
+.cv h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.01em}
+.cv .hl{font-size:14px;margin-top:4px}
+.cv .ct{font-size:11.5px;margin-top:8px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.cv h2{margin:20px 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);border-bottom:1.5px solid var(--ac);padding-bottom:4px}
+.cv .ex{margin-bottom:11px;break-inside:avoid}
+.cv .exh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cv .per{font-size:11.5px;color:#5b6377;white-space:nowrap}
+.cv .co{color:#4a5266;font-size:12px}
+.cv ul{margin:4px 0 0;padding-left:18px}
+.cv li{margin:2px 0}
+.cv p{margin:0}
+.cv .sk{display:flex;flex-wrap:wrap;gap:6px 8px}
+.cv .sk span{background:#eef2fb;border-radius:4px;padding:2px 8px;font-size:11.5px}
+.cv.band .hd{background:var(--ac);color:#fff;padding:36px 44px 26px}
+.cv.band .bd{padding:6px 44px 40px}
+.cv.plain .hd{padding:40px 44px 0}
+.cv.plain h1{font-size:26px;color:#111}
+.cv.plain .hl{color:#333;font-style:italic}
+.cv.plain .ct{color:#333}
+.cv.plain .hd::after{content:"";display:block;margin-top:14px;border-bottom:2px solid #111}
+.cv.plain.acc h1{color:var(--ac)}.cv.plain.acc .hl{font-style:normal;color:#555}.cv.plain.acc .ct{color:#555}.cv.plain.acc .hd::after{border-bottom-color:var(--ac)}.cv.plain.acc h2{color:var(--ac);border-bottom-color:var(--ac)}
+.cv.plain .bd{padding:0 44px 40px}
+.cv.plain h2{color:#111;border-bottom:1px solid #111}
+.cv.plain .sk span{background:none;padding:0}
+.cv.plain .sk span:not(:last-child)::after{content:" \00B7"}
+.cv.sidebar{display:flex}
+.cv.sidebar aside{width:250px;flex:none;background:var(--ac);color:#fff;padding:40px 24px}
+.cv.sidebar aside h1{font-size:24px}
+.cv.sidebar aside h2{color:#fff;border-bottom:1px solid rgba(255,255,255,.55);margin-top:24px}
+.cv.sidebar aside ul{list-style:none;padding:0;margin:0}
+.cv.sidebar aside li{margin:4px 0;overflow-wrap:anywhere;font-size:11.5px}
+.cv.sidebar .bd{flex:1;padding:36px 36px 40px 32px;min-width:0}
+.cv.sidebar .bd h2:first-child{margin-top:0}
+.cv .hdrow{display:flex;gap:24px;align-items:center}
+.cv .hdtxt{flex:1;min-width:0}
+.cv .photo{width:96px;height:128px;object-fit:cover;border-radius:4px;flex:none;display:block}
+.cv.band .photo{border:3px solid rgba(255,255,255,.9)}
+.cv.plain .photo{border:1px solid #111}
+.cv.sidebar aside .photo{width:120px;height:160px;border:3px solid rgba(255,255,255,.9);margin-bottom:18px}
+.cv .photo.ph0{display:grid;place-items:center;text-align:center;font-size:10.5px;line-height:1.3;padding:6px;border:1.5px dashed currentColor;background:transparent;opacity:.75}
+.cv mark.ph{background:#FEF0C7;color:#B45309;font-weight:600;border-radius:2px}
+/* Rewrite LinkedIn */
+.litut{border:2px solid #0A66C2;border-radius:16px;padding:14px;background:color-mix(in srgb,#0A66C2 6%,var(--surface))}
+.litut-hd b{display:block;font-size:16px;margin-top:6px}.litut-hd>span:last-child{font-size:12.5px;color:var(--muted)}
+.litut-tag{display:inline-block;background:#0A66C2;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 9px}
+.litut-st{list-style:none;counter-reset:t;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.litut-st li{counter-increment:t;position:relative;padding-left:36px;font-size:13px;line-height:1.45}
+.litut-st li:before{content:counter(t);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#0A66C2;color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.litut-st li>b{display:block;font-size:14px}.litut-st li>span b{color:var(--fg)}.litut-st li>span{color:var(--muted)}
+.litut-mock{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.litut-mock i{font-style:normal;font-size:11.5px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--surface)}
+.litut-mock i.on{border-color:#0A66C2;background:#0A66C2;color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,#0A66C2 25%,transparent)}
+.litut-mock.col{flex-direction:column;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:240px;background:var(--surface)}
+.litut-mock.col i{border:0;border-radius:0;padding:7px 10px;border-bottom:1px solid var(--line)}
+.licard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #0A66C2;border-radius:14px;padding:12px 14px;margin:0 0 14px;background:color-mix(in srgb,#0A66C2 8%,var(--surface));color:var(--fg);cursor:pointer;font:inherit}
+.licard .ln{flex:none;width:34px;height:34px;border-radius:8px;background:#0A66C2;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.licard b{display:block;font-size:14px}.licard span span{font-size:12.5px;color:var(--muted)}
+.lipeek{position:relative;height:620px;overflow:hidden;margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.lipeek .peekfog{background:linear-gradient(to bottom,color-mix(in srgb,var(--surface) 35%,transparent),color-mix(in srgb,var(--surface) 90%,transparent))}
+.lip{font-size:13px;color:var(--fg);line-height:1.5}
+.lip-cv{height:64px;background:linear-gradient(120deg,#0A66C2,#378FE9)}
+.lip-av{width:72px;height:72px;border-radius:50%;background:var(--surface2);border:3px solid var(--surface);margin:-36px 0 0 16px;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--muted)}
+.lip-hd{padding:6px 16px 10px}.lip-hd b{font-size:17px}.lip-hl{margin-top:2px}.lip-loc{color:var(--muted);font-size:12px;margin-top:4px}
+.lip-s{border-top:1px solid var(--line);padding:10px 16px}.lip-s h4{margin:0 0 6px;font-size:14px}
+.lip-x{margin:8px 0}.lip-x b{display:block}.lip-x small{color:var(--muted);font-size:12px}
+.lip-d{white-space:pre-wrap;overflow-wrap:anywhere}
+.lip-sk{display:flex;flex-wrap:wrap;gap:6px}.lip-sk span{background:var(--surface2);border-radius:6px;padding:2px 8px;font-size:12px}
+.lip mark.wk{background:#FDE7C2;color:#1b1f2a;border-bottom:2px solid #F59E0B;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lip .gn{background:#FFF7E8;border-left:3px solid #F59E0B;border-radius:4px;padding:6px 10px;margin:6px 0 4px;font-size:12px;color:#92400E}
+.lip .gn div{display:flex;gap:6px}.lip .gn div:before{content:"\26A0";flex:none}
+.lip .empty,.pair .empty{color:var(--muted);font-style:italic;font-weight:400}
+.hopt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:13.5px;line-height:1.45;cursor:pointer}
+.hopt[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}.cnt.over{color:var(--bad);font-weight:700}
+.ck{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:var(--surface)}
+.ck .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;cursor:pointer;background:transparent;color:#fff;padding:0;font-weight:800}
+.ck.on .bx{background:var(--good);border-color:var(--good)}
+.ck .tx{flex:1;min-width:0}.ck .tx b{display:block;font-size:14px}.ck .tx>span{font-size:12.5px;color:var(--muted)}
+.ck .btn.sm{flex:none}
+.way{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.way.pro{border-color:#D9A93F;background:color-mix(in srgb,#D9A93F 10%,var(--surface))}
+.way b{display:block;font-size:14.5px}.way p{margin:4px 0 10px;font-size:13px;color:var(--muted)}
+.big{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:10px 0 4px;font-family:var(--font-head)}
+.big s{font-size:30px;color:var(--muted);text-decoration:none;font-weight:800}.big b{font-size:56px;color:var(--good);line-height:1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.pair div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+.pair small{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin-bottom:4px;font-weight:700}
+.cv mark.wk{background:#FDE7C2;color:inherit;border-bottom:2px solid #F59E0B;padding:0 1px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cv .gn{background:#FFF7E8;border-left:3px solid #F59E0B;border-radius:4px;padding:7px 11px;margin:6px 0 12px;font-size:11.5px;line-height:1.45;color:#92400E;font-family:Arial,Helvetica,sans-serif;font-style:normal;text-align:left}
+.cv .gn div{display:flex;gap:6px}.cv .gn div:before{content:"\26A0";flex:none}
+.cv.sidebar aside .gn{background:rgba(255,255,255,.92)}
+.peek{position:relative;margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(10,31,68,.10)}
+.peek .cvscale{transform-origin:0 0;pointer-events:none;user-select:none}
+.peekfog{position:absolute;left:0;right:0;bottom:0;height:20%;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);background:linear-gradient(to bottom,rgba(255,255,255,.35),rgba(255,255,255,.85));-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
+.peekcta{position:absolute;left:0;right:0;bottom:0;height:20%;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:10px}
+.peekcta a{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;text-decoration:none;font:700 15px var(--font-head);padding:12px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(29,78,216,.35)}
+.peekcta a svg{width:16px;height:16px}
+.peekcta span{font-size:12px;color:#334155;font-weight:600;background:rgba(255,255,255,.85);border-radius:999px;padding:2px 10px}
+.peekzoom{position:absolute;top:10px;right:10px;z-index:2;border:0;background:rgba(15,23,42,.78);color:#fff;font:600 11.5px var(--font-body,inherit);padding:5px 10px;border-radius:999px;cursor:pointer}
+.zoomov{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.86);display:flex;flex-direction:column}
+.zoomov .zbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;color:#fff;font:700 15px var(--font-head)}
+.zoomov .zbar button{border:0;background:#fff;color:#0f172a;font:700 14px var(--font-head);padding:9px 16px;border-radius:999px;cursor:pointer}
+.zoomov .zsc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 12px 24px}
+.zoomov .zpage{position:relative;width:794px;height:1123px;margin:0 auto;overflow:hidden;border-radius:6px;background:#fff}
+.peeklegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.peeklegend i{display:inline-block;width:22px;height:10px;border-radius:2px;background:#FDE7C2;border-bottom:2px solid #F59E0B;vertical-align:middle;margin-right:6px}
+input.hasph{background:var(--warn-soft);color:var(--warn);border-color:var(--warn);font-weight:600}
+.phw{position:relative;display:block}
+.phw .phb{position:absolute;box-sizing:border-box;margin:0;border:1.5px solid transparent;border-radius:12px;overflow:hidden;pointer-events:none;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;color:var(--fg);background:var(--surface);display:none}
+.phw .phb .pht{color:var(--warn);background:var(--warn-soft);border-radius:3px}
+.phw.on .phb{display:block}
+.phw.on textarea,.ba.after .phw.on textarea{position:relative;background:transparent;color:transparent;caret-color:var(--fg)}
+.thanks{text-align:center;padding:8px 0 4px}
+.tkicon{width:76px;height:76px;margin:20px auto 14px;border-radius:50%;background:var(--good-soft);color:var(--good);display:grid;place-items:center}
+.tkicon svg{width:38px;height:38px}
+.thanks p.msg{font-size:15px;line-height:1.65;color:var(--fg);margin:12px 4px}
+.thanks .sig{font-weight:700;color:var(--brand);margin-top:14px}
+.lgperks{display:grid;gap:4px;margin:-6px 0 14px;padding:12px 14px;border-radius:12px;background:var(--good-soft);font-size:13.5px}.lgperks b{font-size:13px}.lgperks span{color:var(--fg)}
+.lgsample{margin-top:18px;padding:14px;border:1px dashed var(--line);border-radius:14px}
+.trialbox{margin-top:18px;padding:18px;border-radius:14px;border:2px solid var(--brand);background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+.trialbox>b{display:block;font:700 17px var(--font-head);margin:6px 0 4px}.trialbox p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--fg)}
+.trialbox .tb-k{display:inline-block;font:800 11px var(--font-head);letter-spacing:.08em;color:#065F46;background:#D1FAE5;border-radius:999px;padding:3px 9px}
+.trialbox .tb-p{font-size:13px;color:var(--muted)}.trialbox .btn{margin-top:6px}
+.trialbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--warn) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);font-size:13px;line-height:1.45}
+.trialbar b{font-weight:800}.trialbar span{flex:1 1 220px;color:var(--fg)}.trialbar a{font-weight:700;color:var(--brand);white-space:nowrap}
+.lockcard{display:flex;align-items:center;gap:12px;margin-top:14px;padding:16px;border-radius:12px;border:1px dashed var(--line);background:var(--surface2)}
+.lockcard svg{width:22px;height:22px;flex:none;color:var(--muted)}.lockcard b{display:block;font-size:14.5px}.lockcard span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.lockcard a{margin-left:auto;font-weight:700;color:var(--brand);white-space:nowrap}
+.trialpay{margin-top:18px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);scroll-margin-top:16px}
+.trialpay>b{display:flex;align-items:center;gap:8px;font:700 16px var(--font-head)}.trialpay>b svg{width:18px;height:18px}.trialpay p{font-size:13.5px;line-height:1.5;margin:6px 0 10px}
+.trialfog{position:absolute;left:0;right:0;bottom:0;height:62%;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:linear-gradient(to bottom,rgba(255,255,255,.2),rgba(255,255,255,.88));-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%);mask-image:linear-gradient(to bottom,transparent,#000 22%)}
+.trialcta{height:62%}
+#btnDl.locked svg{width:16px;height:16px;vertical-align:-2px}
+.dupw{margin:-2px 0 10px;padding:8px 10px;border-radius:10px;background:#FEF3C7;color:#92400E;font-size:12.5px;line-height:1.45}.dupw b{font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dupw{background:#422006;color:#FDE68A}}
+:root[data-theme="dark"] .dupw{background:#422006;color:#FDE68A}
+</style>
+
+</head><body>
+<div class="shell" id="app">
+  <header class="appbar">
+    <h1 id="barTitle">CV Rewrite</h1>
+    <span class="brandtag"><b>CV</b>Rewrite</span>
+  </header>
+  <div class="prog"><span id="progText">Langkah 1 / 8</span><div class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+  <main>
+  <section class="screen" id="s0" data-step="0" hidden>
+    <h2 class="h" id="lgTitle">Masuk</h2>
+    <p class="sub" id="lgSub">Masuk dengan nomor WhatsApp dan kata sandi Anda.</p>
+    <div id="lgPerks" class="lgperks" hidden><b>Gratis setelah daftar:</b><span>&#10003; Skor CV 0-100 dari 5 aspek</span><span>&#10003; Saran perbaikan paling penting</span><span>&#10003; Kecocokan CV dengan posisi incaranmu</span></div>
+    <label class="field" for="lgName" id="lgNameWrap" hidden>Nama lengkap<input type="text" id="lgName" autocomplete="name"></label>
+    <label class="field" for="lgWa">Nomor WhatsApp<input type="text" id="lgWa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+    <label class="field" for="lgPin">Kata sandi (minimal 6 karakter)<input type="password" id="lgPin" autocomplete="current-password"></label>
+    <div id="lgMsg"></div>
+    <button class="btn" id="lgBtn" type="button">Masuk</button>
+    <button class="btn link" id="lgToggle" type="button" style="width:100%">Belum punya akun? Daftar</button>
+    <button class="btn link" id="lgForgot" type="button" style="width:100%">Lupa kata sandi? Hubungi WhatsApp</button>
+    <div id="lgSample" class="lgsample" hidden></div>
+  </section>
+  <!-- 1 Unggah -->
+  <section class="screen" id="s1" data-step="1" hidden>
+    <h2 class="h">Unggah CV Anda</h2>
+    <p class="sub">Kami baca, nilai, lalu tulis ulang.</p>
+    <p class="tiny" id="acctLine" style="margin:-8px 0 12px"></p>
+    <details class="paste" id="pwBox" style="margin:-4px 0 12px"><summary>Ganti kata sandi</summary><label class="field" for="pwNew">Kata sandi baru (minimal 6 karakter)<input type="password" id="pwNew" autocomplete="new-password"></label><button class="btn ghost sm" type="button" id="pwBtn" style="margin:6px 0 12px">Simpan kata sandi</button><div id="pwMsg"></div></details>
+    <details class="paste" id="admBox" style="margin:-4px 0 12px" hidden><summary>Alat admin: reset kata sandi pelanggan</summary><label class="field" for="admWa">Nomor WhatsApp pelanggan<input type="text" id="admWa" inputmode="tel" placeholder="08xxxxxxxxxx"></label><button class="btn ghost sm" type="button" id="admBtn" style="margin:6px 0 12px">Buat kata sandi sementara</button><div id="admMsg"></div></details>
+    <details class="paste" id="monBox" style="margin:-4px 0 12px" hidden><summary>Alat admin: pantau pelanggan</summary>
+      <label class="field" for="monQ">Cari nama atau nomor WhatsApp<input type="text" id="monQ" autocomplete="off" placeholder="contoh: Citra atau 0877"></label>
+      <label class="field" for="monD">Tanggal daftar<select id="monD" style="height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--surface);color:var(--fg)"><option value="all">Semua tanggal</option><option value="0">Hari ini</option><option value="1">Kemarin</option><option value="7">7 hari terakhir</option><option value="30">30 hari terakhir</option><option value="pick">Pilih tanggal...</option></select></label>
+      <label class="field" for="monDay" id="monDayWrap" hidden>Tanggal<input type="date" id="monDay" style="height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--surface);color:var(--fg)"></label>
+      <label class="field" for="monFu">Follow up<select id="monFu" style="height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--surface);color:var(--fg)"><option value="all">Semua</option><option value="0">Belum di-follow up</option><option value="1">Sudah follow up 1</option><option value="2">Sudah follow up 2</option><option value="3">Sudah follow up 3</option></select></label>
+      <label class="field" for="monF">Tampilkan<select id="monF" style="height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--surface);color:var(--fg)"></select></label>
+      <button class="btn ghost sm" type="button" id="monBtn" style="margin:6px 0 10px">Muat data terbaru</button>
+      <div id="monList"></div></details>
+    <label class="drop" id="drop" for="file" tabindex="0">
+      <input id="file" type="file" multiple hidden accept=".pdf,.docx,.txt,.md,.html,.htm,image/jpeg,image/png,image/webp">
+      <div id="dropBody"></div>
+    </label>
+    <span class="lbl">Format yang didukung</span>
+    <div class="chips"><span class="chip fmt">PDF</span><span class="chip fmt">JPG</span><span class="chip fmt">PNG</span><span class="chip fmt">HTML</span><span class="chip fmt">DOCX</span><span class="chip fmt">TXT</span></div>
+    <details class="paste" id="pasteBox">
+      <summary>Atau tempel teks CV</summary>
+      <label class="field" for="pasteTa">Teks CV<textarea id="pasteTa" placeholder="Tempel isi CV di sini..." style="min-height:160px"></textarea></label>
+      <div style="height:10px"></div>
+    </details>
+    <div class="row" style="margin-top:10px"><button class="btn link" id="btnSample" type="button">Coba dengan contoh CV</button><button class="btn link" id="btnReset" type="button" hidden>Mulai dari awal</button></div>
+    <div class="note" id="savedNote" hidden>&#10003; Tersimpan otomatis di perangkat</div>
+    <button class="btn" id="n1" type="button" disabled>Lanjut pilih template</button>
+  </section>
+
+  <!-- 2 Template -->
+  <section class="screen" id="s2" data-step="2" hidden>
+    <h2 class="h">Pilih Template</h2>
+    <p class="sub">Bawaan atau unggah template sendiri. Isi CV menyesuaikan.</p>
+    <div class="tgrid" id="tgrid"></div>
+    <label class="dashed" id="tplUp" for="tplFile" tabindex="0">+ Unggah template saya<small>PDF atau gambar (JPG, PNG)</small></label>
+    <input id="tplFile" type="file" hidden accept=".pdf,image/jpeg,image/png,image/webp">
+    <div id="tplMsg"></div>
+    <span class="lbl">Warna aksen</span>
+    <div class="sw" id="sw"></div>
+    <button class="btn" id="n2" type="button">Lanjut ke Analisis</button>
+  </section>
+
+  <!-- 3 Analisis -->
+  <section class="screen" id="s3" data-step="3" hidden>
+    <div id="anaBody"></div>
+  </section>
+
+  <!-- 4 Profesi -->
+  <section class="screen" id="s4" data-step="4" hidden>
+    <h2 class="h">Target Profesi</h2>
+    <p class="sub">Pilih peran yang Anda lamar.</p>
+    <div class="chips" id="profs"></div>
+    <div id="profOther" hidden><label class="field" for="profCustom">Peran lainnya<input type="text" id="profCustom" placeholder="Contoh: Guru, Perawat, Akuntan"></label></div>
+    <label class="field" for="jd" style="margin-top:18px">Lowongan target (opsional)<textarea id="jd" placeholder="Tempel deskripsi lowongan. Contoh: Dicari HR Staff: rekrutmen, payroll, onboarding, administrasi..."></textarea></label>
+    <div id="rwBody"></div>
+  </section>
+
+  <section class="screen" id="s7" data-step="7" hidden><div id="gapBody"></div></section>
+  <section class="screen" id="s8" data-step="8" hidden><div id="usedBody"></div></section>
+  <section class="screen" id="s9" data-step="9" hidden><div id="thanksBody"></div></section>
+  <section class="screen" id="s20" data-step="20" hidden><div id="liB20"></div></section>
+  <section class="screen" id="s21" data-step="21" hidden><div id="liB21"></div></section>
+  <section class="screen" id="s22" data-step="22" hidden><div id="liB22"></div></section>
+  <section class="screen" id="s23" data-step="23" hidden><div id="liB23"></div></section>
+  <section class="screen" id="s24" data-step="24" hidden><div id="liB24"></div></section>
+  <section class="screen" id="s25" data-step="25" hidden><div id="liB25"></div></section>
+
+  <!-- 5 Editor -->
+  <section class="screen" id="s5" data-step="5" hidden>
+    <div class="tabs" id="etabs" role="tablist"></div>
+    <div id="ebody"></div>
+  </section>
+
+  <!-- 6 Unduh -->
+  <section class="screen" id="s6" data-step="6" hidden>
+    <h2 class="h">Pratinjau &amp; Unduh</h2>
+    <p class="sub">PDF, PNG, JPG, HTML, DOCX, TXT</p>
+    <div class="cvframe" id="cvframe"><div class="cvscale" id="cvscale"></div></div>
+    <div id="phWarn"></div>
+    <span class="lbl">Template</span>
+    <div class="chips" id="tchips"></div>
+    <span class="lbl">Format unduhan</span>
+    <div class="chips" id="fmts"></div>
+    <button class="btn" id="btnDl" type="button">Unduh CV</button>
+    <p class="tiny" id="dlInfo" style="text-align:center;margin:8px 0 0">Kami siapkan 2 file: CV Bahasa Indonesia dan CV English. Setelah siap, unduh masing-masing lewat tombolnya.</p>
+    <div id="dlMsg"></div>
+  </section>
+  </main>
+
+  <nav class="nav" aria-label="Navigasi utama">
+    <button type="button" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</button>
+    <button type="button" data-nav="prof"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Profesi</button>
+    <button type="button" data-nav="score"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Skor</button>
+    <button type="button" data-nav="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Simpan</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="config.js"></script>
+<script>(function(){try{var C=window.APP_CONFIG||{},U=(C.SUPABASE_URL||'https://hgtsxfpyemdlzzvcqqsx.supabase.co').replace(/\/$/,'')+'/functions/v1/track',K='cvrewrite:vid',v='';try{v=localStorage.getItem(K)||''}catch(e){}if(!/^[A-Za-z0-9_-]{8,40}$/.test(v)){v='';var a=new Uint8Array(12);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256}}).getRandomValues(a);for(var i=0;i<a.length;i++)v+=('0'+a[i].toString(16)).slice(-2);try{localStorage.setItem(K,v)}catch(e){}}window.cvTrack=function(ev,btn){try{fetch(U,{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({page:'app',event:ev,vid:v,ref:btn?'https://'+String(btn).replace(/[^a-z0-9-]/g,'')+'.tombol':(document.referrer||'')})}).catch(function(){})}catch(e){}};if(navigator.webdriver)return;window.cvTrack('view')}catch(e){}})();
+// catat klik penting: tombol bayar Lynk dan coba gratis (untuk mengukur alur bayar)
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lynk.id"],.licard,[data-act="trial"],[data-act="unlock"]');if(!a||!window.cvTrack)return;var k=a.getAttribute('data-act');if(a.classList.contains('licard')){window.cvTrack('cta','li-kartu');return}window.cvTrack('cta',k==='trial'?'coba-gratis':k==='unlock'?'buka-semua':/owm7wv107kjo/.test(a.href)?'bayar-li':'bayar-cv')},true);</script>
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+const LIBS={
+  pdf:[CDN+'pdf.js/3.11.174/pdf.min.js',CDN+'pdf.js/3.11.174/pdf.worker.min.js'],
+  mammoth:[CDN+'mammoth/1.6.0/mammoth.browser.min.js'],
+  jspdf:[CDN+'jspdf/2.5.1/jspdf.umd.min.js'],
+  jszip:[CDN+'jszip/3.10.1/jszip.min.js'],
+  h2c:[CDN+'html2canvas/1.4.1/html2canvas.min.js']
+};
+const libP={};
+function lib(k){
+  return libP[k]||(libP[k]=Promise.all(LIBS[k].map(u=>new Promise((res,rej)=>{
+    const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>rej(new Error('Gagal memuat pustaka '+k));document.head.appendChild(s);
+  }))).catch(e=>{delete libP[k];throw e}));
+}
+
+/* ---------- state ---------- */
+const TPLS=[
+  {id:'band',name:'Modern',layout:'band',serif:false},
+  {id:'plain',name:'Klasik ATS',layout:'plain',serif:true},
+  {id:'sidebar',name:'Creative',layout:'sidebar',serif:false},
+  {id:'ats',name:'ATS Magang',layout:'plain',serif:false,acc:true}
+];
+const ACCENTS=['#1D4ED8','#3B82F6','#0F2A5E','#10B981','#F59E0B'];
+const PROFS=['Admin','Manager','Operasional','HR','Supervisor','Translator','Manufacturing','Shipping','Hospitality','Retail'];
+const FMTS=['pdf','png','jpg','html','docx','txt'];
+const S={step:1,raw:'',pages:0,words:0,images:[],names:'',sample:false,orig:null,cv:null,scores:null,after:null,sugg:[],notes:[],
+  prof:'',profOther:'',jd:'',lang:'id',tpl:'band',accent:ACCENTS[0],custom:null,tab:'summary',job:0,applied:{},fmt:'pdf',gap:null,alt:null,dlNames:[],photo:'',wa:'',trial:null,acct:null,led:{free:false,used:[],active:null,dl:false},
+  drop:{state:'idle',p:0,msg:''},busy:null,err:'',stored:false};
+const PERSIST=['step','raw','pages','words','names','sample','orig','cv','scores','after','sugg','notes','prof','profOther','jd','lang','tpl','accent','custom','tab','job','fmt','gap','alt','photo','wa','trial'];
+const KEY='cvrewrite:v1';
+let saveT=0,swapping=false;
+function save(){
+  clearTimeout(saveT);saveT=setTimeout(()=>{if(swapping)return;try{const o={};PERSIST.forEach(k=>o[k]=S[k]);if(o.step===9)o.step=6;localStorage.setItem(KEY,JSON.stringify(o));S.stored=true;const n=$('#savedNote');if(n)n.hidden=!(S.raw||S.cv)}catch(e){}},300);
+}
+function restore(){
+  try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){PERSIST.forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});if(S.raw||S.cv)S.drop={state:'done',p:1,msg:''};S.stored=true}}catch(e){}
+}
+function resetDraft(){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  Object.assign(S,{step:1,raw:'',pages:0,words:0,images:[],names:'',sample:false,orig:null,cv:null,scores:null,after:null,sugg:[],notes:[],prof:'',profOther:'',jd:'',tab:'summary',job:0,applied:{},drop:{state:'idle',p:0,msg:''},err:'',gap:null,alt:null,dlNames:[],photo:'',trial:null});
+  $('#pasteTa').value='';$('#jd').value='';
+  liReset();
+}
+function clearAll(){if(!canNewCV()){go(8);return}resetDraft();go(1);toast('Data dihapus dari perangkat')}
+let toastT=0;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+
+/* ---------- akun, sesi, API ---------- */
+const CFG=window.APP_CONFIG||{};
+const SB=(CFG.SUPABASE_URL||'').replace(/\/$/,''),ANON=CFG.SUPABASE_ANON_KEY||'',LYNK_URL=CFG.LYNK_URL||'',WA_ADMIN=CFG.WA_ADMIN||'6285765430331';
+const SKEY='cvrewrite:session';
+let sess=null;try{sess=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
+const normWa=v=>{let d=String(v).replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d};
+const waEmail=wa=>wa+'@cvrewrite.app';
+function clearSess(){sess=null;try{localStorage.removeItem(SKEY)}catch(e){}}
+function netErr(e,what){
+  console.error('[CVRewrite] gagal menghubungi '+what+' dari '+location.origin,e);
+  return {code:'network',message:navigator.onLine===false?'Tidak ada koneksi internet. Periksa jaringan Anda lalu coba lagi.':'Server tidak dapat dijangkau dari alamat ini ('+location.host+'). Jika koneksi internet normal, hubungi admin dan sebutkan kode NET.'};
+}
+function authMsg(j,st){
+  const m=String(j.error_description||j.msg||j.message||'');
+  if(/invalid login/i.test(m))return 'Nomor WhatsApp atau kata sandi salah.';
+  if(st===429||/rate limit/i.test(m))return 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.';
+  if(/not confirmed/i.test(m))return 'Akun belum aktif. Hubungi admin.';
+  return m||('Gagal masuk (HTTP '+st+'). Coba lagi.');
+}
+async function authCall(path,body){
+  let r;try{r=await fetch(SB+'/auth/v1/'+path,{method:'POST',headers:{apikey:ANON,'content-type':'application/json'},body:JSON.stringify(body)})}catch(e){throw netErr(e,'layanan login')}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){console.warn('[CVRewrite] auth',r.status,j);throw {code:'auth_'+r.status,message:authMsg(j,r.status)}}
+  return j;
+}
+function setSess(j){sess={access:j.access_token,refresh:j.refresh_token,exp:Date.now()+Math.max(30,(j.expires_in||3600)-60)*1000};try{localStorage.setItem(SKEY,JSON.stringify(sess))}catch(e){}}
+async function token(){
+  if(!sess)throw {code:'auth'};
+  if(Date.now()>sess.exp){try{setSess(await authCall('token?grant_type=refresh_token',{refresh_token:sess.refresh}))}catch(e){clearSess();throw {code:'auth'}}}
+  return sess.access;
+}
+// kode perangkat acak (sama dengan kode pengunjung laporan traffic); jatah gratis dihitung per HP
+function devId(){const K='cvrewrite:vid';let v='';try{v=localStorage.getItem(K)||''}catch(e){}
+  if(!/^[A-Za-z0-9_-]{8,40}$/.test(v)){v='';const a=new Uint8Array(12);crypto.getRandomValues(a);for(const x of a)v+=('0'+x.toString(16)).slice(-2);try{localStorage.setItem(K,v)}catch(e){}}return v}
+async function api(action,body={},{auth=true,signal}={}){
+  const h={'content-type':'application/json',apikey:ANON};
+  if(auth)h.authorization='Bearer '+await token();
+  let r;try{r=await fetch(SB+'/functions/v1/api',{method:'POST',headers:h,body:JSON.stringify({action,dev:devId(),...body}),signal})}catch(e){if(e&&e.name==='AbortError')throw e;throw netErr(e,'server ('+action+')')}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){console.warn('[CVRewrite] api',action,r.status,j);if(j.code==='auth')clearSess();throw {code:j.code||'http_'+r.status,message:j.error||(r.status>=500?'Server sedang sibuk. CV kamu aman, coba lagi sebentar atau kirim CV lewat WhatsApp.':'Server mengembalikan kesalahan (HTTP '+r.status+'). Coba lagi sebentar lagi.')}}
+  return j;
+}
+const credits=()=>(S.srv&&S.srv.credits)||{available:0,active:0,downloaded:0};
+const canNewCV=()=>!S.srv||!S.srv.free_used||credits().active>0||credits().available>0;
+async function refreshMe(){const r=await api('me');S.srv=r;S.acct=r.account;return r}
+
+/* ---------- unduhan, error, panggilan AI ---------- */
+let dl=null,imgLimits=null,ctl=null,DLF=[],DLRep=false; // DLF: file hasil unduhan terakhir, untuk tombol unduh ulang
+async function initCaps(){
+  imgLimits={maxCount:3};
+  dl={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return {status:'saved'}}};
+}
+function errText(e){
+  if(e&&e.code==='auth')return 'Sesi berakhir. Silakan masuk lagi.';
+  if(e instanceof TypeError)return 'Terjadi kesalahan di aplikasi ('+e.message+'). Muat ulang halaman lalu coba lagi.';
+  return (e&&e.message)||'Terjadi kesalahan. Coba lagi.';
+}
+async function ai(kind,payload){
+  ctl=new AbortController();
+  try{return (await api('ai',{kind,...payload},{signal:ctl.signal})).result}
+  catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled'};throw e}
+  finally{ctl=null}
+}
+const blobB64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(b)});
+
+/* ---------- navigation ---------- */
+const TITLES={20:'Rewrite LinkedIn',21:'Nilai Profil',22:'Posisi Incaran',23:'Rewrite Profil',24:'Pasang ke LinkedIn',25:'Profil Siap',0:'Masuk',1:'CV Rewrite',2:'Template CV',3:'Hasil Analisis',4:'Target Profesi',5:'Editor Rewrite',6:'Unduh CV',7:'Analisis Target',8:'Akses',9:'Terima Kasih'};
+const ORDER=[0,1,2,3,4,7,5,6];
+function can(n){
+  if(n===0)return true;if(!S.acct)return false;if(n===8||n===9)return true;
+  if(n>=20){if(n===20)return true;if(n===21)return !!(LI.raw||LI.profile);if(n===22)return !!LI.profile;return !!(LI.profile&&LI.out)}
+  if(n<=2)return true;if(n===3)return !!(S.raw||S.images.length);if(n===4)return !!S.orig;
+  if(n===7)return !!(S.orig&&curProf());if(n===5)return !!S.after;return !!(S.cv&&S.after);
+}
+function go(n){
+  if(!can(n)){toast('Selesaikan langkah sebelumnya dulu');return}
+  S.step=n;$('#toast').hidden=true;
+  $$('.screen').forEach(s=>s.hidden=+s.dataset.step!==n);
+  $('#barTitle').textContent=TITLES[n];
+  if(n>=20){const lp=[20,21,22,23,24].indexOf(n)+1;$('#progText').textContent=lp?'LinkedIn · Langkah '+lp+' / 5':'Rewrite LinkedIn';$$('#segs i').forEach((i,k)=>i.classList.toggle('on',lp?k<Math.round(lp*8/5):true))}
+  else{const pos=ORDER.indexOf(n)+1;$('#progText').textContent=pos?'Langkah '+pos+' / 8':'CV Rewrite';
+  $$('#segs i').forEach((i,k)=>i.classList.toggle('on',pos?k<pos:true))}
+  const act=n>=20?'':n<=2?'home':n===3?'score':n===6?'save':(n===8||n===9)?'':'prof';
+  $$('.nav button').forEach(b=>{b.setAttribute('aria-current',b.dataset.nav===act?'true':'false')});
+  render();save();
+  if(n===3&&!S.orig&&!S.busy)analyze();
+  if(n===7&&!S.gap&&!S.busy)gapAnalyze();
+  if(n===21&&!LI.profile&&!LI.busy&&!LI.err)liAnalyze();
+  window.scrollTo({top:0});
+}
+function render(){
+  ({0:r0,1:r1,2:r2,3:r3,4:r4,5:r5,6:r6,7:r7,8:r8,9:r9,20:r20,21:r21,22:r22,23:r23,24:r24,25:r25})[S.step]();
+  $$('.nav button').forEach(b=>{const k=b.dataset.nav;b.disabled=(k==='home'&&!S.acct)||(k==='prof'&&!can(4))||(k==='score'&&!can(3))||(k==='save'&&!can(6))});
+}
+
+/* ---------- 1 upload ---------- */
+const SAMPLE_CV=`ANDI PRATAMA
+HR Staff
+andi.pratama@email.com | 0812-3456-7890 | Jakarta Selatan
+
+RINGKASAN
+Berpengalaman di bidang administrasi dan sumber daya manusia selama 4 tahun. Teliti dan bisa bekerja dalam tim.
+
+PENGALAMAN KERJA
+Staf Administrasi HR - PT Maju Bersama, Jakarta (Jan 2022 - sekarang)
+- Bertanggung jawab atas pekerjaan administrasi kantor dan membantu atasan.
+- Mengurus data karyawan dan absensi.
+- Membantu proses rekrutmen dan wawancara.
+
+Staf Admin - CV Sinar Abadi, Tangerang (Jun 2020 - Des 2021)
+- Mengarsipkan dokumen dan membuat laporan bulanan.
+- Menjawab telepon dan mengatur jadwal pimpinan.
+
+PENDIDIKAN
+S1 Manajemen - Universitas Pelita Bangsa (2016 - 2020), IPK 3.42
+
+KEAHLIAN
+Microsoft Office, Administrasi, Komunikasi, Pengarsipan, Payroll dasar`;
+const wc=t=>(t.trim().match(/\S+/g)||[]).length;
+function r1(){
+  const d=S.drop,b=$('#dropBody');
+  const up='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16"/></svg>';
+  if(d.state==='reading'){
+    const pct=Math.round(d.p*100);
+    b.innerHTML=`<div class="dline"><span>Membaca isi CV...</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="dmeta">${esc(S.names)}</div>`;
+  }else if(d.state==='done'&&(S.raw||S.images.length)){
+    const info=[];if(S.pages)info.push(S.pages+' halaman');if(S.words)info.push(S.words+' kata terdeteksi');if(S.images.length)info.push(S.images.length+' gambar akan dibaca aplikasi');
+    b.innerHTML=`<div class="dline"><span>${S.sample?'Contoh CV dimuat':'Teks berhasil dibaca'}</span><span>100%</span></div><div class="bar"><i style="width:100%"></i></div><div class="dmeta">${esc(info.join(' · ')||S.names)}</div><div class="dmeta" style="margin-top:6px;color:var(--brand);font-weight:600">Ketuk untuk mengganti file</div>`;
+  }else{
+    b.innerHTML=`<div class="ic">${up}</div><strong>Ketuk untuk memilih file CV</strong><small>atau seret file ke sini</small>`;
+  }
+  if(d.state==='error'){b.innerHTML+=`<div class="note bad" style="text-align:left">${esc(d.msg)}</div>`}
+  $('#n1').disabled=!(S.raw||S.images.length);
+  $('#btnReset').hidden=!(S.raw||S.cv);
+  $('#savedNote').hidden=!(S.stored&&(S.raw||S.cv));
+  $('#pwBox').hidden=!S.acct;$('#admBox').hidden=!(S.srv&&S.srv.is_admin);$('#monBox').hidden=!(S.srv&&S.srv.is_admin);
+  $('#acctLine').innerHTML=S.acct?`Masuk sebagai <b>${esc(S.acct.name)}</b> (${esc(S.acct.wa)}) · <button class="btn link" type="button" data-act="logout" style="display:inline;width:auto;margin:0;padding:0;min-height:0;font-size:12px">Ganti akun</button>`:'';
+}
+function setText(t){S.raw=t.trim();S.words=wc(S.raw);S.orig=null;S.after=null;S.cv=null;S.scores=null;S.sugg=[];S.gap=null;S.err=''}
+async function shrink(file,max=1800){
+  const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+}
+async function pdfOpen(file){
+  await lib('pdf');
+  pdfjsLib.GlobalWorkerOptions.workerSrc=LIBS.pdf[1];
+  const task=pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())});
+  return Promise.race([task.promise,new Promise((_,rej)=>setTimeout(()=>{try{task.destroy()}catch(e){}rej(new Error('PDF terlalu lama dibaca. Coba unggah DOCX atau tempel teks CV.'))},40000))]);
+}
+async function pdfText(pdf,onP){
+  let out='';
+  for(let i=1;i<=pdf.numPages;i++){
+    const pg=await pdf.getPage(i),tc=await pg.getTextContent();let line='',y=null;
+    for(const it of tc.items){
+      if(y!==null&&Math.abs(it.transform[5]-y)>2){out+=line.trim()+'\n';line=''}
+      line+=it.str;y=it.transform[5];
+    }
+    out+=line.trim()+'\n\n';onP&&onP(i/pdf.numPages);
+  }
+  return out;
+}
+async function pdfImages(pdf,max=3){
+  const arr=[];
+  for(let i=1;i<=Math.min(max,pdf.numPages);i++){
+    const pg=await pdf.getPage(i),v0=pg.getViewport({scale:1}),sc=1500/Math.max(v0.width,v0.height),v=pg.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=v.width;c.height=v.height;
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:x,viewport:v}).promise;
+    arr.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)));
+  }
+  return arr;
+}
+function htmlToText(h){
+  const d=new DOMParser().parseFromString(h,'text/html');
+  d.querySelectorAll('script,style,noscript,svg').forEach(n=>n.remove());
+  d.querySelectorAll('br').forEach(n=>n.replaceWith('\n'));
+  d.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,h6,tr,section,article,header,footer').forEach(n=>n.append('\n'));
+  return (d.body.textContent||'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+}
+async function ingest(list){
+  const files=[...list];if(!files.length)return;if(!canNewCV()){go(8);return}
+  S.names=files.map(f=>f.name).join(', ');S.sample=false;
+  S.drop={state:'reading',p:0,msg:''};r1();
+  let text='',pages=0,imgs=[];
+  try{
+    for(let i=0;i<files.length;i++){
+      const f=files[i],ext=(f.name.split('.').pop()||'').toLowerCase();
+      const part=p=>{S.drop.p=(i+p)/files.length;r1()};
+      if(ext==='pdf'){
+        const pdf=await pdfOpen(f);pages+=pdf.numPages;
+        const t=await pdfText(pdf,part);text+=t+'\n';
+        if(wc(t)<40)imgs.push(...await pdfImages(pdf));
+      }else if(ext==='docx'){
+        await lib('mammoth');const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});text+=r.value+'\n';pages+=1;part(1);
+      }else if(ext==='txt'||ext==='md'||f.type==='text/plain'){
+        text+=await f.text()+'\n';part(1);
+      }else if(ext==='html'||ext==='htm'){
+        text+=htmlToText(await f.text())+'\n';part(1);
+      }else if(/^image\//.test(f.type)){
+        imgs.push(await shrink(f));pages+=1;part(1);
+      }else throw new Error('Format .'+ext+' belum didukung. Pakai PDF, DOCX, TXT, HTML, JPG, atau PNG.');
+    }
+    if(imgs.length&&!imgLimits)throw new Error('Pembaca gambar tidak tersedia di tampilan ini. Unggah PDF teks, DOCX, atau tempel teks CV.');
+    if(imgLimits&&imgs.length>(imgLimits.maxCount||5))imgs=imgs.slice(0,imgLimits.maxCount||5);
+    if(wc(text)<5&&!imgs.length)throw new Error('Tidak ada teks yang terbaca di file ini.');
+    setText(text);S.images=imgs;S.pages=pages;
+    S.drop={state:'done',p:1,msg:''};
+  }catch(e){
+    S.drop={state:'error',p:0,msg:(e&&e.message)||'File tidak bisa dibaca.'};
+  }
+  r1();save();
+}
+function bind1(){
+  const drop=$('#drop'),file=$('#file');
+  file.addEventListener('change',()=>{ingest(file.files);file.value=''});
+  drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+  drop.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length)ingest(e.dataTransfer.files)});
+  let pt=0;
+  $('#pasteTa').addEventListener('input',e=>{clearTimeout(pt);pt=setTimeout(()=>{
+    const v=e.target.value;if(!canNewCV()){go(8);return}setText(v);S.images=[];S.pages=0;S.names='Teks ditempel';S.sample=false;
+    S.drop=v.trim()?{state:'done',p:1,msg:''}:{state:'idle',p:0,msg:''};r1();save()},250)});
+  $('#btnSample').addEventListener('click',()=>{if(!canNewCV()){go(8);return}setText(SAMPLE_CV);S.images=[];S.pages=1;S.names='Contoh CV';S.sample=true;S.drop={state:'done',p:1,msg:''};
+    $('#pasteTa').value=SAMPLE_CV;r1();save();toast('Contoh CV dimuat (data fiktif)')});
+  $('#btnReset').addEventListener('click',clearAll);
+  $('#n1').addEventListener('click',()=>go(2));
+}
+
+/* ---------- 2 template ---------- */
+function allTpls(){return S.custom?[...TPLS,S.custom]:TPLS}
+function tpl(){return allTpls().find(t=>t.id===S.tpl)||TPLS[0]}
+function thumb(t,ac){
+  const L='<u></u><u class="s"></u><u></u><u class="s"></u>';
+  if(t.layout==='band')return `<div class="thumb" style="--ac:${ac}"><div class="hb"><i class="pf"></i></div>${L}${L}</div>`;
+  if(t.layout==='plain')return `<div class="thumb plain${t.acc?' acc':''}" style="--ac:${ac}"><i class="pf"></i><div class="nm"></div>${L}${L}</div>`;
+  return `<div class="thumb sidebar" style="--ac:${ac}"><div class="sbar"><i class="pf"></i></div><div class="mn">${L}${L}</div></div>`;
+}
+function r2(){
+  $('#tgrid').innerHTML=allTpls().map(t=>`<button type="button" class="tcard" data-tpl="${esc(t.id)}" aria-pressed="${S.tpl===t.id}">${thumb(t,S.accent)}${esc(t.name)}</button>`).join('');
+  $('#sw').innerHTML=ACCENTS.map(c=>`<button type="button" style="--c:${c}" data-ac="${c}" aria-label="Warna ${c}" aria-pressed="${S.accent.toLowerCase()===c.toLowerCase()}"></button>`).join('')+
+    (S.custom&&!ACCENTS.some(c=>c.toLowerCase()===S.accent.toLowerCase())?`<button type="button" style="--c:${esc(S.accent)}" data-ac="${esc(S.accent)}" aria-label="Warna dari template" aria-pressed="true"></button>`:'');
+  const m=$('#tplMsg');
+  if(S.busy==='tpl')m.innerHTML='<div class="wait"><b>Membaca template...</b><p>Aplikasi melihat tata letak dan warna template Anda.</p></div>';
+  else if(S.err&&S.errFor==='tpl')m.innerHTML=`${errBox(S.err)}`;
+  else m.innerHTML='';
+  $('#tplUp').style.pointerEvents=S.busy==='tpl'?'none':'';
+}
+async function readTemplate(f){
+  S.busy='tpl';S.err='';r2();
+  try{
+    let blob;const ext=(f.name.split('.').pop()||'').toLowerCase();
+    if(ext==='pdf'){blob=(await pdfImages(await pdfOpen(f),1))[0]}
+    else if(/^image\//.test(f.type)){blob=await shrink(f,1500)}
+    else throw new Error('Template harus berupa PDF atau gambar.');
+    const r=await ai('template',{image:await blobB64(blob)});
+    const lay=['band','plain','sidebar'].includes(r.layout)?r.layout:'band';
+    const ac=/^#[0-9a-fA-F]{6}$/.test(r.accent||'')?r.accent:S.accent;
+    S.custom={id:'custom',name:String(r.name||'Template Saya').slice(0,22),layout:lay,serif:!!r.serif};
+    S.tpl='custom';S.accent=ac;toast('Template dibaca. Tata letak dan warna diterapkan.');save();
+  }catch(e){if(!(e&&e.code==='cancelled')){S.err=errText(e);S.errFor='tpl'}}
+  S.busy=null;r2();
+}
+function bind2(){
+  $('#tgrid').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');if(b){S.tpl=b.dataset.tpl;r2();save()}});
+  $('#sw').addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(b){S.accent=b.dataset.ac;r2();save()}});
+  $('#tplFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)readTemplate(f)});
+  $('#tplUp').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#tplFile').click()}});
+  $('#n2').addEventListener('click',()=>go(3));
+}
+
+/* ---------- data helpers ---------- */
+const str=v=>typeof v==='string'?v:(v==null?'':String(v));
+const arr=v=>Array.isArray(v)?v:[];
+const SCHEMA='{"name":"","headline":"","contact":{"email":"","phone":"","location":"","links":[""]},"summary":"","experience":[{"role":"","company":"","period":"","location":"","bullets":[""],"tags":[""]}],"education":[{"school":"","degree":"","period":"","notes":""}],"skills":[""],"extras":[{"title":"","items":[""]}],"summary_tags":[""]}';
+function normCv(c){
+  c=c||{};const ct=c.contact||{};
+  return{name:str(c.name),headline:str(c.headline),
+    contact:{email:str(ct.email),phone:str(ct.phone),location:str(ct.location),links:arr(ct.links).map(str).filter(Boolean)},
+    summary:str(c.summary),
+    experience:arr(c.experience).map(e=>({role:str(e.role),company:str(e.company),period:str(e.period),location:str(e.location),bullets:arr(e.bullets).map(str).filter(Boolean),tags:arr(e.tags).map(str)})),
+    education:arr(c.education).map(e=>({school:str(e.school),degree:str(e.degree),period:str(e.period),notes:str(e.notes)})),
+    skills:arr(c.skills).map(str).filter(Boolean),
+    extras:arr(c.extras).map(x=>({title:str(x.title),items:arr(x.items).map(str).filter(Boolean)})).filter(x=>x.title&&x.items.length),
+    summary_tags:arr(c.summary_tags).map(str),skills_tags:arr(c.skills_tags).map(str)};
+}
+const clampN=n=>Math.max(0,Math.min(100,Math.round(+n||0)));
+const W8={format:.15,kelengkapan:.2,kata_kunci:.2,dampak:.3,ats:.15};
+const MET=[['format','Format'],['kelengkapan','Kelengkapan'],['kata_kunci','Kata kunci'],['dampak','Dampak'],['ats','ATS']];
+const normScores=s=>{s=s||{};const o={};MET.forEach(([k])=>o[k]=clampN(s[k]));return o};
+const total=sc=>sc?Math.round(Object.keys(W8).reduce((a,k)=>a+W8[k]*clampN(sc[k]),0)):0;
+const verdict=n=>n>=90?'Sangat Baik, siap dikirim':n>=75?'Cukup Baik, bisa naik ke 90+':n>=60?'Perlu perbaikan, ada ruang besar':'Perlu banyak perbaikan';
+const curProf=()=>S.prof==='Lainnya'?(S.profOther.trim()||'Lainnya'):S.prof;
+const PH=/\[[^\]]{1,40}\]/g;
+const countPH=s=>(String(s).match(PH)||[]).length;
+const cvPH=cv=>countPH([cv.headline,cv.summary,...cv.experience.flatMap(e=>[e.role,e.company,e.period,...e.bullets]),...cv.skills].join('\n'));
+const stripTags=c=>{const o=clone(c);delete o.summary_tags;delete o.skills_tags;o.experience.forEach(e=>delete e.tags);return o};
+
+function waitCard(title,sub,btn){
+  const p=S.prog>0;
+  return `<div class="wait" aria-live="polite"><b>${esc(title)}</b><p>${esc(sub)}</p><div class="bar ${p?'':'ind'}"><i style="width:${Math.round((S.prog||0)*100)}%"></i></div><div class="dline"><span class="tiny">${p?'Aplikasi sedang menulis hasilnya':'Aplikasi sedang membaca CV Anda (bisa 20-60 detik)'}</span></div>${btn?`<button class="btn ghost sm" type="button" data-act="cancel" style="margin-top:12px">Batal</button>`:''}</div>`;
+}
+
+/* ---------- 3 analisis ---------- */
+function r3(){
+  const b=$('#anaBody');
+  if(S.busy==='ana'){b.innerHTML=`<h2 class="h">Hasil Analisis</h2><p class="sub">Skor 0-100 dengan saran perbaikan.</p>`+waitCard('Menganalisis CV Anda...','Menyusun struktur CV, menilai lima aspek, dan mencari perbaikan paling berpengaruh.',true);return}
+  if(S.err&&S.errFor==='ana'&&!S.orig){b.innerHTML=`<h2 class="h">Hasil Analisis</h2>${errBox(S.err)}<button class="btn" data-act="retry" type="button">Coba lagi</button>`;return}
+  if(!S.orig){b.innerHTML=`<h2 class="h">Hasil Analisis</h2><p class="sub">Skor 0-100 dengan saran perbaikan.</p><button class="btn" data-act="retry" type="button">Mulai analisis</button>`;return}
+  const tot=total(S.scores),col=tot>=80?'var(--good)':tot>=65?'var(--brand)':'var(--warn)',C=2*Math.PI*62;
+  const bars=MET.map(([k,l])=>{const v=S.scores[k],c=v>=80?'var(--good)':v>=65?'var(--brand)':'var(--warn)';return `<div class="metric"><span>${l}</span><div class="tr"><i style="width:${v}%;background:${c}"></i></div><b>${v}</b></div>`}).join('');
+  const info=[S.pages?S.pages+' halaman':'',S.words?S.words+' kata':''].filter(Boolean).join(' · ');
+  b.innerHTML=`<h2 class="h">Hasil Analisis</h2><p class="sub">${esc(info||'Skor 0-100 dengan saran perbaikan.')}</p>
+  <div class="gauge"><svg width="156" height="156" viewBox="0 0 150 150" role="img" aria-label="Skor ${tot} dari 100"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-tot/100)}" transform="rotate(-90 75 75)"/><text x="75" y="82" text-anchor="middle" font-size="42" font-weight="800" fill="var(--fg)" font-family="Plus Jakarta Sans,Inter,sans-serif">${tot}</text><text x="75" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">/ 100</text></svg><div class="lab">${esc(verdict(tot))}</div></div>
+  ${bars}<span class="lbl">Saran utama</span><ul class="sug">${S.sugg.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  ${hookHtml(tot)}
+  <button class="btn" data-act="next" type="button">Lanjut: Pilih Posisi Incaran</button><button class="btn link" data-act="rerun" type="button" style="width:100%">Analisis ulang</button>`;
+}
+function hookHtml(tot){
+  const low=MET.map(([k,l])=>[l,S.scores[k]]).sort((a,b)=>a[1]-b[1])[0];
+  const st=(n,t,on,done)=>`<div style="display:flex;gap:10px;align-items:center;font-size:13.5px;${on?'font-weight:700;color:var(--fg)':'color:var(--muted)'}"><span style="flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;${done?'background:var(--good);color:#fff':on?'background:var(--brand);color:#fff':'background:var(--line);color:var(--muted)'}">${done?'&#10003;':n}</span><span>${t}</span></div>`;
+  return `<div style="margin:18px 0 6px;border:2px solid var(--brand);border-radius:14px;padding:14px 16px;background:var(--surface2)">
+    <div style="font-weight:800;font-size:15.5px;line-height:1.3">Belum selesai. Skor ${tot} ini baru gambaran umum.</div>
+    <p style="margin:8px 0 12px;font-size:13.5px;line-height:1.5;color:var(--muted)">Rekruter menilai CV terhadap posisi yang dilamar, bukan secara umum. Nilai terendah Anda ada di <b style="color:var(--fg)">${esc(low[0])} (${low[1]})</b>, dan itu paling mudah naik begitu CV diarahkan ke satu posisi.</p>
+    <div style="display:flex;flex-direction:column;gap:9px">${st(1,'Review CV',false,true)}${st(2,'Pilih posisi incaran, kami cek kecocokannya (gratis)',true,false)}${st(3,'Tulis ulang CV, edit, lalu unduh',false,false)}</div>
+  </div>`;
+}
+async function analyze(){
+  if(!S.raw&&!S.images.length)return;
+  S.busy='ana';S.err='';S.prog=0;render();
+  try{
+    const images=await Promise.all(S.images.map(blobB64));
+    const r=await ai('analyze',{raw:S.raw.slice(0,60000),images});
+    const cv=normCv(r.cv);
+    if(!cv.name&&!cv.experience.length&&!cv.summary)throw {message:'Isi CV tidak terbaca. Coba file lain atau tempel teksnya.'};
+    S.lang=r.lang==='en'?'en':'id';S.alt=null;S.orig=cv;S.cv=clone(cv);S.scores=normScores(r.scores);S.sugg=arr(r.suggestions).slice(0,5).map(str).filter(Boolean);S.after=null;S.gap=null;S.applied={};S.tab='summary';S.job=0;
+    if(!S.sugg.length)S.sugg=[S.lang==='en'?'Add measurable results':'Tambahkan angka hasil kerja'];
+    await refreshMe().catch(()=>{});
+  }catch(e){if(!(e&&e.code==='cancelled')){S.err=errText(e);S.errFor='ana'}}
+  S.busy=null;S.prog=0;render();save();
+}
+function bind3(){
+  $('#anaBody').addEventListener('click',e=>{
+    const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
+    if(k==='cancel'&&ctl)ctl.abort();
+    else if(k==='retry')analyze();
+    else if(k==='rerun'){S.orig=null;S.after=null;S.cv=null;analyze()}
+    else if(k==='next')go(4);
+  });
+}
+
+/* ---------- 4 profesi ---------- */
+function r4(){
+  $('#profs').innerHTML=[...PROFS,'Lainnya'].map(p=>`<button type="button" class="chip" data-p="${esc(p)}" aria-pressed="${S.prof===p}">${p==='Lainnya'?'+ Lainnya':esc(p)}</button>`).join('');
+  $('#profOther').hidden=S.prof!=='Lainnya';
+  const rb=$('#rwBody');
+  if(S.busy==='rw'){rb.innerHTML=waitCard('Menulis ulang CV Anda...','Menyesuaikan ringkasan, poin pengalaman, dan keahlian untuk peran '+curProf()+'.',true)}
+  else{
+    const ok=!!curProf()&&(S.prof!=='Lainnya'||S.profOther.trim());
+    rb.innerHTML=(S.err&&S.errFor==='rw'?`${errBox(S.err)}`:'')+`<button class="btn" type="button" data-act="gap" ${ok?'':'disabled'}>Analisis sesuai target</button>`;
+  }
+}
+const rwPayload=()=>({orig:stripTags(S.orig),prof:curProf(),jd:S.jd,lang:S.lang,sugg:S.sugg,issues:S.gap?S.gap.issues:{}});
+// rapikan hasil rewrite: fakta (nama, kontak, perusahaan, periode, sekolah) selalu diambil dari CV asli
+function rwCv(r){
+  const cv=normCv(r.cv);
+  if(!cv.experience.length&&!cv.summary)throw {message:'Hasil rewrite kosong. Coba lagi.'};
+  cv.name=S.orig.name||cv.name;
+  ['email','phone','location'].forEach(k=>{if(S.orig.contact[k])cv.contact[k]=S.orig.contact[k]});
+  if(S.orig.contact.links.length)cv.contact.links=S.orig.contact.links;
+  if(cv.experience.length===S.orig.experience.length)cv.experience.forEach((e,i)=>{const o=S.orig.experience[i];if(o.company)e.company=o.company;if(o.period)e.period=o.period});
+  if(cv.education.length===S.orig.education.length)cv.education.forEach((e,i)=>{const o=S.orig.education[i];if(o.school)e.school=o.school});
+  cv.skills_tags=arr(r.skills_tags_added).map(str).filter(Boolean);
+  return cv;
+}
+/* ---------- coba rewrite gratis ---------- */
+// server mengirim ringkasan + pengalaman pertama apa adanya; bagian lain terkunci (terenkripsi), kuncinya diberikan setelah bayar
+const trialUsed=()=>!!(S.srv&&S.srv.trial_used);
+const lockedN=()=>S.trial?S.trial.locked.exp.reduce((a,b)=>a+b,0):0;
+async function rewriteTrial(){
+  S.busy='rw';S.err='';S.prog=0;render();
+  try{
+    const r=await ai('rewrite_trial',rwPayload()),p=r.preview||{},cv=normCv(clone(S.orig));
+    if(str(p.summary).trim()){cv.summary=str(p.summary).trim();cv.summary_tags=arr(p.summary_tags).map(str).filter(Boolean)}
+    if(str(p.headline).trim())cv.headline=str(p.headline).trim();
+    if(p.exp0&&cv.experience[0]){const b=arr(p.exp0.bullets).map(str).filter(Boolean);if(b.length){cv.experience[0].bullets=b;cv.experience[0].tags=arr(p.exp0.tags).map(str).filter(Boolean)}}
+    cv.skills_tags=[];
+    S.trial={enc:{ct:str(r.enc&&r.enc.ct),iv:str(r.enc&&r.enc.iv)},locked:{exp:arr(p.locked&&p.locked.exp).map(n=>Math.max(0,+n||0)),skills:Math.max(0,+(p.locked&&p.locked.skills)||0)}};
+    S.alt=null;S.cv=cv;S.after=normScores(p.scores);S.notes=arr(p.notes).map(str).filter(Boolean);S.applied={};S.tab='summary';S.job=0;
+    S.busy=null;S.prog=0;save();refreshMe().catch(()=>{});go(5);return;
+  }catch(e){if(!(e&&e.code==='cancelled')){S.err=errText(e);S.errFor='rw';if(e&&e.code==='trial_used')refreshMe().then(render).catch(()=>{})}}
+  S.busy=null;S.prog=0;render();
+}
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlockTrial(){
+  if(!S.trial)return;
+  S.busy='unlock';S.err='';render();
+  try{
+    if(!credits().active&&!(S.srv&&S.srv.is_admin))S.srv=await api('activate');
+    const {key}=await api('trial_unlock');
+    const k=await crypto.subtle.importKey('raw',ub64(key),'AES-GCM',false,['decrypt']);
+    const full=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(S.trial.enc.iv)},k,ub64(S.trial.enc.ct))));
+    const cv=rwCv(full),old=S.cv;
+    // pertahankan semua yang sudah diedit pelanggan selama masa coba
+    cv.summary=old.summary;cv.summary_tags=old.summary_tags;cv.headline=old.headline;cv.name=old.name;cv.contact=old.contact;cv.education=old.education;cv.extras=old.extras;
+    if(old.experience[0]&&cv.experience[0])cv.experience[0]=old.experience[0];
+    cv.experience.forEach((e,i)=>{const o=old.experience[i];if(i&&o){e.role=o.role||e.role;e.company=o.company||e.company;e.period=o.period||e.period;e.location=o.location||e.location}});
+    S.trial=null;S.alt=null;S.cv=cv;S.after=normScores(full.scores);S.notes=arr(full.notes).map(str).filter(Boolean);
+    S.busy=null;save();refreshMe().catch(()=>{});toast('Semua bagian sudah terbuka');render();return;
+  }catch(e){S.err=errText(e);S.errFor='unlock'}
+  S.busy=null;render();
+}
+// kotak bayar untuk masa coba: harga disebut jelas, lalu tombol buka begitu pembayaran terdeteksi
+function trialPayHtml(){
+  const c=credits(),paid=c.active||c.available||(S.srv&&S.srv.is_admin);
+  if(S.busy==='unlock')return '<div class="note warn">Membuka semua bagian...</div>';
+  return `<div class="trialpay" id="payArea"><b>${LOCK}Buka semua bagian &amp; unduh</b>
+  <p>${lockedN()?lockedN()+' poin pengalaman lain':'Pengalaman lain'}${S.trial&&S.trial.locked.skills?', daftar keahlian':''}, dan versi English sudah ditulis ulang. Sekali bayar <b>Rp29.000</b> untuk CV ini: semua bagian terbuka, unduh PDF/Word Indonesia + English, dan tulis ulang sampai 30x.</p>
+  ${S.err&&S.errFor==='unlock'?errBox(S.err):''}
+  ${paid?`<div class="note">&#10003; Pembayaran terdeteksi</div><button class="btn" type="button" data-act="unlock">Buka Semua Bagian Sekarang</button>`:payHtml()}</div>`;
+}
+const lockCard=(t,n)=>`<div class="lockcard">${LOCK}<div><b>${esc(t)}</b><span>${n?n+' poin ':''}sudah ditulis ulang untuk ${esc(curProf()||'posisi incaranmu')}, masih terkunci.</span></div><a href="#payArea" data-act="paygo">Buka</a></div>`;
+async function rewrite(){
+  S.busy='rw';S.err='';S.prog=0;render();
+  try{
+    const r=await ai('rewrite',rwPayload());
+    S.alt=null;S.trial=null;S.cv=rwCv(r);S.after=normScores(r.scores);S.notes=arr(r.notes).map(str).filter(Boolean);S.applied={};S.tab='summary';S.job=0;
+    S.busy=null;S.prog=0;save();refreshMe().catch(()=>{});go(5);return;
+  }catch(e){if(!(e&&e.code==='cancelled')){S.err=errText(e);S.errFor='rw'}}
+  S.busy=null;S.prog=0;render();
+}
+function bind4(){
+  $('#profs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){S.prof=b.dataset.p;S.gap=null;r4();save()}});
+  $('#profCustom').addEventListener('input',e=>{S.profOther=e.target.value;r4();save()});
+  $('#jd').addEventListener('input',e=>{S.jd=e.target.value;save()});
+  $('#rwBody').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='gap'){S.gap=null;S.err='';go(7)}else if(a.dataset.act==='cancel'&&ctl)ctl.abort()});
+}
+
+/* ---------- 5 editor ---------- */
+const TABS=[['summary','Ringkasan'],['exp','Pengalaman'],['skills','Skill'],['me','Profil']];
+const akey=()=>S.tab==='exp'?'exp'+S.job:S.tab;
+function currentText(){
+  if(S.tab==='summary')return S.cv.summary;
+  if(S.tab==='exp')return (S.cv.experience[S.job]||{bullets:[]}).bullets.join('\n');
+  if(S.tab==='skills')return S.cv.skills.join(', ');
+  return '';
+}
+function currentTags(){
+  if(S.tab==='summary')return S.cv.summary_tags;
+  if(S.tab==='exp')return (S.cv.experience[S.job]||{tags:[]}).tags;
+  if(S.tab==='skills')return S.cv.skills_tags.map(s=>s);
+  return [];
+}
+function tagsHtml(){
+  const t=currentTags().filter(Boolean).slice(0,6).map(x=>`<span class="tag ${/angka|terukur/i.test(x)?'good':'info'}">+ ${esc(x)}</span>`).join('');
+  const n=countPH(currentText());
+  return t+(n?`<span class="tag warn">Isi ${n} penanda [ ] dengan angka asli</span>`:'');
+}
+function phSync(el){
+  const on=countPH(el.value)>0;
+  if(el.tagName!=='TEXTAREA'){el.classList.toggle('hasph',on);return}
+  const w=el.parentElement;if(!w||!w.classList.contains('phw'))return;
+  const b=w.firstElementChild;w.classList.toggle('on',on);if(!on)return;
+  const cs=getComputedStyle(el),bw=parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);
+  b.style.left=el.offsetLeft+'px';b.style.top=el.offsetTop+'px';b.style.width=el.offsetWidth+'px';b.style.height=el.offsetHeight+'px';
+  b.style.font=cs.font;b.style.lineHeight=cs.lineHeight;b.style.letterSpacing=cs.letterSpacing;b.style.textAlign=cs.textAlign;
+  b.style.paddingTop=cs.paddingTop;b.style.paddingBottom=cs.paddingBottom;b.style.paddingLeft=cs.paddingLeft;
+  b.style.paddingRight=(parseFloat(cs.paddingRight)+Math.max(0,el.offsetWidth-el.clientWidth-bw))+'px';
+  b.innerHTML=esc(el.value).replace(PH,m=>`<span class="pht">${m}</span>`)+'\u200b';
+  b.scrollTop=el.scrollTop;
+}
+let phRO=null;
+function markPH(){
+  if(phRO)phRO.disconnect();
+  if(window.ResizeObserver)phRO=new ResizeObserver(es=>es.forEach(e=>phSync(e.target)));
+  $$('#ebody textarea[data-f]').forEach(el=>{
+    const w=document.createElement('div');w.className='phw';const b=document.createElement('div');b.className='phb';b.setAttribute('aria-hidden','true');
+    el.parentNode.insertBefore(w,el);w.appendChild(b);w.appendChild(el);
+    el.addEventListener('scroll',()=>{b.scrollTop=el.scrollTop});
+    if(phRO)phRO.observe(el);
+  });
+  $$('#ebody input[data-f],#ebody textarea[data-f]').forEach(phSync);
+}
+const ba=(before,after)=>`<div class="ba before"><div class="t">Sebelum</div>${before?esc(before):'<span class="empty">Kosong</span>'}</div>
+<div class="ba after"><div class="t">Sesudah · ${esc(curProf()||'Hasil rewrite')}</div>${after}<div id="tags">${tagsHtml()}</div></div>`;
+function r5(){
+  if(!S.cv||!S.orig)return;
+  $('#etabs').innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('');
+  let h='';
+  const regenBusy=S.busy==='regen';
+  if(S.tab==='me'){
+    const c=S.cv.contact;
+    h=issHtml(issuesFor('me'))+`<p class="sub" style="margin-top:14px">Periksa data diri agar sesuai CV asli. Perubahan langsung dipakai di pratinjau.</p>
+    <div class="field">Foto profil<div class="pfrow"><div class="pfbox ${okPhoto(S.photo)?'has':''}">${okPhoto(S.photo)?`<img src="${S.photo}" alt="Foto profil saat ini">`:'Belum ada foto'}</div><div class="pfbtns"><button class="btn ghost sm" type="button" data-act="photo">${okPhoto(S.photo)?'Ganti foto':'Unggah foto terbaru'}</button>${okPhoto(S.photo)?'<button class="btn link" type="button" data-act="rmphoto" style="padding:0;min-height:0">Hapus foto</button>':''}<span class="tiny">JPG atau PNG. Dipotong otomatis ke rasio 3:4 dan tampil di semua template.</span></div></div><input type="file" id="f-photo" accept="image/*" hidden></div>
+    <div class="field">Nama<input type="text" id="f-name" data-f="name" value="${esc(S.cv.name)}"></div>
+    <div class="field">Judul profesional<input type="text" id="f-headline" data-f="headline" value="${esc(S.cv.headline)}"></div>
+    <div class="field">Email<input type="text" id="f-email" data-f="email" value="${esc(c.email)}"></div>
+    <div class="field">Telepon<input type="text" id="f-phone" data-f="phone" value="${esc(c.phone)}"></div>
+    <div class="field">Lokasi<input type="text" id="f-location" data-f="location" value="${esc(c.location)}"></div>
+    <div class="field">Tautan (pisahkan dengan koma)<input type="text" id="f-links" data-f="links" value="${esc(c.links.join(', '))}"></div>
+    <div class="field">Pendidikan (satu per baris: Gelar | Sekolah | Periode | Catatan)<textarea id="f-edu" data-f="edu" style="min-height:90px">${esc(S.cv.education.map(e=>[e.degree,e.school,e.period,e.notes].join(' | ')).join('\n'))}</textarea></div>
+    <div class="field">Bagian lain (satu per baris: Judul: butir; butir)<textarea id="f-extras" data-f="extras" style="min-height:90px">${esc(S.cv.extras.map(x=>x.title+': '+x.items.join('; ')).join('\n'))}</textarea></div>`;
+  }else{
+    let before='',after='',chips='',fields='';
+    if(S.tab==='summary'){before=S.orig.summary;after=`<textarea id="ed" data-f="summary" aria-label="Ringkasan sesudah">${esc(S.cv.summary)}</textarea>`}
+    else if(S.tab==='skills'&&S.trial){h=lockCard('Daftar keahlian',S.trial.locked.skills)}
+    else if(S.tab==='skills'){before=S.orig.skills.join(', ');after=`<textarea id="ed" data-f="skills" aria-label="Keahlian sesudah" style="min-height:90px">${esc(S.cv.skills.join(', '))}</textarea><div class="tiny" style="margin-top:6px">Pisahkan dengan koma.</div>`}
+    else{
+      if(!S.cv.experience.length){h='<p class="sub" style="margin-top:16px">Tidak ada pengalaman kerja yang terbaca di CV ini.</p>'}
+      else{
+        if(S.job>=S.cv.experience.length)S.job=0;
+        chips=`<div class="chips" style="margin-top:14px">${S.cv.experience.map((e,i)=>`<button type="button" class="chip" data-job="${i}" aria-pressed="${S.job===i}">${esc((e.role||'Pekerjaan '+(i+1)).slice(0,26))}</button>`).join('')}</div>`;
+        const xj=S.cv.experience[S.job];
+        if(S.trial&&S.job>0){h=chips+lockCard(xj.role||'Pengalaman '+(S.job+1),S.trial.locked.exp[S.job-1]||0)}else{
+        fields=`<div class="g2"><div class="field">Jabatan<input type="text" id="x-role" data-f="x-role" value="${esc(xj.role)}"></div><div class="field">Perusahaan<input type="text" id="x-company" data-f="x-company" value="${esc(xj.company)}"></div><div class="field">Periode<input type="text" id="x-period" data-f="x-period" value="${esc(xj.period)}"></div><div class="field">Lokasi<input type="text" id="x-location" data-f="x-location" value="${esc(xj.location)}"></div></div>`;
+        const o=S.orig.experience[S.job];before=o?o.bullets.map(b=>'- '+b).join('\n'):'';
+        after=`<textarea id="ed" data-f="bullets" aria-label="Poin pengalaman sesudah" style="min-height:170px">${esc(S.cv.experience[S.job].bullets.join('\n'))}</textarea><div class="tiny" style="margin-top:6px">Satu poin per baris.</div>`;
+      }}
+    }
+    if(!h){
+      const k=akey();
+      h=chips+fields+issHtml(issuesFor(S.tab,S.job))+ba(before,after)+`<div class="row">${S.trial?`<button class="btn ghost" type="button" data-act="paygo">${LOCK}Regenerate</button>`:`<button class="btn ghost" type="button" data-act="regen" ${regenBusy?'disabled':''}>${regenBusy?'Menulis ulang...':'Regenerate'}</button>`}<button class="btn" type="button" data-act="apply" id="applyBtn">${S.applied[k]?'Diterapkan \u2713':'Terapkan'}</button></div>`;
+    }
+  }
+  const a=S.after?total(S.after):0,o=total(S.scores);
+  h+=`<div class="cmp"><span>Skor CV</span><span class="n">${o}<span style="color:var(--muted)"> \u2192 </span>${a}<em>+${Math.max(0,a-o)}</em></span></div>
+  <div class="tiny" style="margin-top:6px">Skor sesudah adalah perkiraan aplikasi dengan rubrik yang sama.</div>
+  ${S.notes.length&&S.tab==='summary'?`<div class="note" style="background:var(--surface2);color:var(--fg);font-weight:500;align-items:flex-start">${esc(S.notes.join(' '))}</div>`:''}
+  ${S.err&&S.errFor==='regen'?`${errBox(S.err)}`:''}
+  <button class="btn link" type="button" data-act="preview" style="width:100%">Lanjut ke Pratinjau &amp; Unduh</button>`;
+  if(S.trial)h=`<div class="trialbar"><b>Versi coba gratis</b><span>Ringkasan &amp; pengalaman pertama sudah terbuka dan bisa kamu edit. ${lockedN()?lockedN()+' poin lain':'Bagian lain'} sudah ditulis ulang tapi masih terkunci.</span><a href="#payArea" data-act="paygo">Buka semua</a></div>`+h+trialPayHtml();
+  $('#ebody').innerHTML=h;
+  markPH();
+}
+async function regen(){
+  const tab=S.tab,job=S.job;
+  const cur=tab==='summary'?S.cv.summary:tab==='exp'?S.cv.experience[job].bullets.join('\n'):S.cv.skills.join(', ');
+  S.busy='regen';S.err='';render();
+  try{
+    const r=await ai('regen',{tab,job,orig:stripTags(S.orig),cur,prof:curProf(),jd:S.jd,lang:S.lang});
+    if(tab==='summary'){if(str(r.summary).trim()){S.cv.summary=str(r.summary).trim();S.cv.summary_tags=arr(r.tags).map(str)}}
+    else if(tab==='exp'){const b=arr(r.bullets).map(str).filter(Boolean);if(b.length&&S.cv.experience[job]){S.cv.experience[job].bullets=b;S.cv.experience[job].tags=arr(r.tags).map(str)}}
+    else{const k=arr(r.skills).map(str).filter(Boolean);if(k.length){S.cv.skills=k;S.cv.skills_tags=arr(r.added).map(str).filter(Boolean)}}
+    S.applied[tab==='exp'?'exp'+job:tab]=false;save();
+  }catch(e){if(!(e&&e.code==='cancelled')){S.err=errText(e);S.errFor='regen'}}
+  S.busy=null;render();
+}
+async function setPhoto(file){
+  try{
+    if(!file||!/^image\//.test(file.type))throw 0;
+    const bmp=await createImageBitmap(file),W=360,H=480,r=W/H;
+    let sw=bmp.width,sh=bmp.height,sx=0,sy=0;
+    if(sw/sh>r){sw=Math.round(sh*r);sx=Math.round((bmp.width-sw)/2)}else{sh=Math.round(sw/r);sy=Math.round((bmp.height-sh)*.3)}
+    const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(bmp,sx,sy,sw,sh,0,0,W,H);
+    const d=c.toDataURL('image/jpeg',.86);if(!okPhoto(d))throw 0;
+    S.photo=d;r5();save();toast('Foto diperbarui');
+  }catch(e){toast('Foto tidak terbaca. Pakai file JPG atau PNG.')}
+}
+function bind5(){
+  $('#ebody').addEventListener('change',e=>{if(e.target.id==='f-photo'){const f=e.target.files[0];e.target.value='';if(f)setPhoto(f)}});
+  $('#etabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){S.tab=b.dataset.tab;S.err='';r5();save()}});
+  $('#ebody').addEventListener('click',e=>{
+    const j=e.target.closest('[data-job]');if(j){S.job=+j.dataset.job;r5();save();return}
+    const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
+    if(k==='regen')regen();
+    else if(k==='photo'){const f=$('#f-photo');if(f)f.click()}
+    else if(k==='rmphoto'){S.photo='';r5();save();toast('Foto dihapus')}
+    else if(k==='apply'){S.applied[akey()]=true;a.textContent='Diterapkan \u2713';toast('Perubahan diterapkan ke CV');save()}
+    else if(k==='preview')go(6);
+    else if(k==='paygo'){e.preventDefault();const pa=$('#payArea');if(pa)pa.scrollIntoView({behavior:'smooth',block:'start'})}
+    else if(k==='unlock')unlockTrial();
+    else if(k==='check')checkPay($('#ebody'));
+    else if(k==='claim')checkPay($('#ebody'),$('#refId',$('#ebody')).value.trim());
+  });
+  $('#ebody').addEventListener('input',e=>{
+    const f=e.target.dataset.f;if(!f)return;const v=e.target.value,c=S.cv;
+    if(f==='summary')c.summary=v;
+    else if(f==='bullets'&&c.experience[S.job])c.experience[S.job].bullets=v.split('\n').map(s=>s.replace(/^\s*[-\u2022]\s*/,'').trim()).filter(Boolean);
+    else if(f==='skills')c.skills=v.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
+    else if(f.startsWith('x-')&&c.experience[S.job])c.experience[S.job][f.slice(2)]=v;
+    else if(f==='extras')c.extras=v.split('\n').map(l=>{const i=l.indexOf(':');return i<1?null:{title:l.slice(0,i).trim(),items:l.slice(i+1).split(';').map(t=>t.trim()).filter(Boolean)}}).filter(x=>x&&x.title&&x.items.length);
+    else if(f==='name')c.name=v;else if(f==='headline')c.headline=v;
+    else if(f==='email'||f==='phone'||f==='location')c.contact[f]=v;
+    else if(f==='links')c.contact.links=v.split(',').map(s=>s.trim()).filter(Boolean);
+    else if(f==='edu')c.education=v.split('\n').filter(l=>l.trim()).map(l=>{const p=l.split('|').map(s=>s.trim());return{degree:p[0]||'',school:p[1]||'',period:p[2]||'',notes:p[3]||''}});
+    if(S.tab!=='me'){S.applied[akey()]=false;const ab=$('#applyBtn');if(ab)ab.textContent='Terapkan';const t=$('#tags');if(t)t.innerHTML=tagsHtml()}
+    phSync(e.target);
+    save();
+  });
+}
+
+/* ---------- CV render ---------- */
+const LBL={id:{summary:'Ringkasan',exp:'Pengalaman Kerja',edu:'Pendidikan',skills:'Keahlian',contact:'Kontak'},en:{summary:'Summary',exp:'Work Experience',edu:'Education',skills:'Skills',contact:'Contact'}};
+const contactList=cv=>[cv.contact.email,cv.contact.phone,cv.contact.location,...cv.contact.links].filter(Boolean);
+const okPhoto=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p);
+const okHex=h=>/^#[0-9a-fA-F]{6}$/.test(h||'')?h:'#1D4ED8';
+function cvHtml(cv,t,ac,lang,hl,gi){
+  const L=LBL[lang]||LBL.id;
+  // gi: hasil analisis posisi; bagian yang lemah ditandai oranye beserta catatannya
+  const G=gi||null,gn=l=>G&&l&&l.length?`<div class="gn">${l.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:'',wk=(l,h)=>G&&l&&l.length?`<mark class="wk">${h}</mark>`:h;
+  const e=s=>{let x=esc(s);if(hl)x=x.replace(PH,m=>`<mark class="ph">${m}</mark>`);return x};
+  const cts=contactList(cv);
+  const sum=cv.summary?`<h2>${L.summary}</h2><p>${wk(G&&G.summary,e(cv.summary))}</p>${gn(G&&G.summary)}`:(G&&G.summary&&G.summary.length?`<h2>${L.summary}</h2>${gn(G.summary)}`:'');
+  const exp=cv.experience.length?`<h2>${L.exp}</h2>`+cv.experience.map((x,i)=>{const gl=G&&arr(G.experience)[i];return `<div class="ex"><div class="exh"><div><b>${e(x.role)}</b></div><span class="per">${e(x.period)}</span></div>${(x.company||x.location)?`<div class="co">${[x.company,x.location].filter(Boolean).map(e).join(', ')}</div>`:''}${x.bullets.length?`<ul>${x.bullets.map(b=>`<li>${wk(gl,e(b))}</li>`).join('')}</ul>`:''}${gn(gl)}</div>`}).join(''):'';
+  const edu=cv.education.length?`<h2>${L.edu}</h2>`+cv.education.map(x=>`<div class="ex"><div class="exh"><div><b>${e(x.degree)}</b></div><span class="per">${e(x.period)}</span></div><div class="co">${e(x.school)}${x.notes?' \u00B7 '+e(x.notes):''}</div></div>`).join(''):'';
+  const sk=cv.skills.length?`<h2>${L.skills}</h2><div class="sk">${cv.skills.map(s=>`<span>${wk(G&&G.skills,e(s))}</span>`).join('')}</div>${gn(G&&G.skills)}`:'';
+  const pf=gn(G&&G.profile);
+  const ex=cv.extras.map(x=>`<h2>${e(x.title)}</h2><ul>${x.items.map(i=>`<li>${e(i)}</li>`).join('')}</ul>`).join('');
+  const st=`style="--ac:${okHex(ac)}"`,ser=t.serif?' serif':'';
+  const ph=okPhoto(S.photo)?`<img class="photo" src="${S.photo}" alt="">`:(hl?'<div class="photo ph0">Foto belum diunggah</div>':'');
+  if(t.layout==='sidebar'){
+    return `<div class="cv sidebar${ser}" ${st}><aside>${ph}<h1>${e(cv.name)}</h1><div class="hl">${e(cv.headline)}</div>${cts.length?`<h2>${L.contact}</h2><ul>${cts.map(c=>`<li>${e(c)}</li>`).join('')}</ul>`:''}${cv.skills.length?`<h2>${L.skills}</h2><ul>${cv.skills.map(s=>`<li>${wk(G&&G.skills,e(s))}</li>`).join('')}</ul>${gn(G&&G.skills)}`:''}</aside><div class="bd">${pf}${sum}${exp}${edu}${ex}</div></div>`;
+  }
+  return `<div class="cv ${t.layout}${ser}${t.acc?' acc':''}" ${st}><div class="hd"><div class="hdrow">${t.layout==='plain'?'':ph}<div class="hdtxt"><h1>${e(cv.name)}</h1>${cv.headline?`<div class="hl">${e(cv.headline)}</div>`:''}<div class="ct">${cts.map(c=>`<span>${e(c)}</span>`).join('')}</div></div>${t.layout==='plain'?ph:''}</div></div><div class="bd">${pf}${sum}${exp}${edu}${sk}${ex}</div></div>`;
+}
+function fitCV(){
+  const fr=$('#cvframe'),sc=$('#cvscale');if(!fr||!sc||!sc.firstElementChild)return;
+  const s=fr.clientWidth/794;sc.style.transform=`scale(${s})`;fr.style.height=Math.ceil(sc.offsetHeight*s)+'px';
+}
+function r6(){
+  if(!S.cv)return;
+  $('#cvscale').innerHTML=cvHtml(S.cv,tpl(),S.accent,S.lang,true);
+  fitCV();
+  const n=cvPH(S.cv);
+  $('#phWarn').innerHTML=n?`<div class="note warn" style="align-items:flex-start;flex-wrap:wrap">Masih ada ${n} penanda [ ] yang belum diisi (berwarna oranye). Isi dengan angka asli sebelum CV dikirim. <button class="btn link" type="button" data-act="edit" style="margin:0;padding:0;min-height:0">Isi sekarang</button></div>`:'';
+  $('#tchips').innerHTML=allTpls().map(t=>`<button type="button" class="chip" data-t="${esc(t.id)}" aria-pressed="${S.tpl===t.id}">${esc(t.name)}</button>`).join('');
+  $('#fmts').innerHTML=FMTS.map(f=>`<button type="button" class="chip" data-f="${f}" aria-pressed="${S.fmt===f}">${f.toUpperCase()}</button>`).join('');
+  const b=$('#btnDl');b.disabled=S.busy==='dl'||S.busy==='unlock';b.innerHTML=S.trial?LOCK+' Buka Semua &amp; Unduh':S.busy==='dl'?'Menyiapkan 2 file...':'Unduh CV (Indonesia + English)';b.classList.toggle('locked',!!S.trial);
+  const fr=$('#cvframe');$$('.trialfog,.trialcta',fr).forEach(x=>x.remove());
+  if(S.trial){fr.insertAdjacentHTML('beforeend',`<div class="trialfog"></div><div class="peekcta trialcta"><a href="#payArea" data-act="paygo">${LOCK}Buka semua &amp; unduh</a><span>${lockedN()?lockedN()+' poin lain sudah ditulis ulang':'Bagian lain sudah ditulis ulang'}</span></div>`);$('#dlMsg').innerHTML=trialPayHtml()}
+  else if($('#dlMsg .trialpay'))$('#dlMsg').innerHTML='';
+}
+
+/* ---------- exports ---------- */
+const hexRgb=h=>{h=okHex(h).slice(1);return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+async function snapshot(){
+  await lib('h2c');
+  const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff';
+  host.innerHTML=cvHtml(S.cv,tpl(),S.accent,S.lang,false);document.body.appendChild(host);
+  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;return await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false})}
+  finally{host.remove()}
+}
+const canvasBlob=(c,type,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('Gagal membuat gambar')),type,q));
+async function buildImagePDF(){
+  const c=await snapshot();await lib('jspdf');const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({unit:'pt',format:'a4',compress:true}),W=595.28,H=841.89,px=Math.floor(c.width*H/W);
+  let off=0,first=true;
+  while(off<c.height){
+    const h=Math.min(px,c.height-off),pc=document.createElement('canvas');pc.width=c.width;pc.height=h;
+    const x=pc.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,pc.width,h);x.drawImage(c,0,off,c.width,h,0,0,c.width,h);
+    if(!first)doc.addPage();doc.addImage(pc.toDataURL('image/jpeg',.92),'JPEG',0,0,W,h*W/c.width);off+=h;first=false;
+  }
+  return doc.output('blob');
+}
+async function buildPDF(){
+  const cv=S.cv,t=tpl(),ac=hexRgb(S.accent),L=LBL[S.lang]||LBL.id;
+  if(/[^\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026\u20AC]/.test(JSON.stringify(cv).replace(/\\[nrt"\\]/g,' ')))return {blob:await buildImagePDF(),note:'PDF berbasis gambar karena CV memuat aksara non-Latin.'};
+  await lib('jspdf');const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({unit:'pt',format:'a4',compress:true});
+  const W=595.28,H=841.89,font=t.serif?'times':'helvetica',sb=t.layout==='sidebar',SBW=190,mx=sb?SBW+26:42,mw=W-mx-42;
+  const dark=[27,31,42],mut=[90,99,119],white=[255,255,255],hasP=okPhoto(S.photo),PW=63,PH=84;
+  let y=42,inSB=false;
+  const sidebar=()=>{doc.setFillColor(...ac);doc.rect(0,0,SBW,H,'F')};
+  const np=()=>{doc.addPage();y=42;if(sb)sidebar()};
+  const need=h=>{if(!inSB&&y+h>H-42)np()};
+  function para(s,o={}){
+    s=String(s||'');if(!s)return;const {x=mx,w=mw,size=10,style='normal',color=dark,lh=1.4,after=0}=o;
+    doc.setFont(font,style);doc.setFontSize(size);doc.setTextColor(...color);
+    for(const ln of doc.splitTextToSize(s,w)){need(size*lh);doc.text(ln,x,y+size*.85);y+=size*lh}
+    y+=after;
+  }
+  function head(s,col,x=mx,w=mw){
+    need(44);y+=10;doc.setFont(font,'bold');doc.setFontSize(10);doc.setTextColor(...col);doc.text(String(s).toUpperCase(),x,y+9);y+=14;
+    doc.setDrawColor(...col);doc.setLineWidth(t.layout==='plain'?.7:1);doc.line(x,y,x+w,y);y+=7;
+  }
+  function bullet(s){
+    doc.setFont(font,'normal');doc.setFontSize(10);doc.setTextColor(...dark);
+    doc.splitTextToSize(String(s),mw-12).forEach((ln,i)=>{need(14);if(i===0)doc.text('\u2022',mx+2,y+8.5);doc.text(ln,mx+12,y+8.5);y+=14});
+    y+=1.5;
+  }
+  const cts=contactList(cv),hc=t.layout==='plain'&&!t.acc?[17,17,17]:ac;
+  if(t.layout==='band'){
+    const tx=hasP?42+PW+16:42,tw=W-42-tx;
+    doc.setFont(font,'bold');doc.setFontSize(24);const nl=doc.splitTextToSize(cv.name||'',tw);
+    doc.setFont(font,'normal');doc.setFontSize(9);const cl=doc.splitTextToSize(cts.join('   |   '),tw);
+    const hh=Math.max(30+nl.length*29+(cv.headline?18:0)+cl.length*12+22,hasP?28+PH+22:0);
+    doc.setFillColor(...ac);doc.rect(0,0,W,hh,'F');y=30;
+    if(hasP)doc.addImage(S.photo,'JPEG',42,28,PW,PH);
+    para(cv.name,{x:tx,w:tw,size:24,style:'bold',color:white,lh:1.2});
+    if(cv.headline)para(cv.headline,{x:tx,w:tw,size:12,color:white,after:4});
+    para(cts.join('   |   '),{x:tx,w:tw,size:9,color:white});
+    y=hh+2;
+  }else if(t.layout==='plain'){
+    const tw=W-84-(hasP?PW+16:0);
+    if(hasP)doc.addImage(S.photo,'JPEG',W-42-PW,42,PW,PH);
+    para(cv.name,{x:42,w:tw,size:22,style:'bold',lh:1.2,color:t.acc?ac:dark});
+    if(cv.headline)para(cv.headline,{x:42,w:tw,size:11,style:t.acc?'normal':'italic',color:t.acc?mut:[50,50,50],after:2});
+    para(cts.join('   |   '),{x:42,w:tw,size:9,color:[50,50,50],after:4});
+    if(hasP)y=Math.max(y,42+PH+6);
+    doc.setDrawColor(...(t.acc?ac:[17,17,17]));doc.setLineWidth(1.5);doc.line(42,y+2,W-42,y+2);y+=6;
+  }else{
+    sidebar();inSB=true;y=44;const sx=20,sw=SBW-40;
+    if(hasP){doc.addImage(S.photo,'JPEG',sx,44,84,112);y=44+112+14}
+    para(cv.name,{x:sx,w:sw,size:19,style:'bold',color:white,lh:1.2});
+    if(cv.headline)para(cv.headline,{x:sx,w:sw,size:10.5,color:white,after:4});
+    if(cts.length){head(L.contact,white,sx,sw);cts.forEach(c=>para(c,{x:sx,w:sw,size:8.5,color:white,after:3}))}
+    if(cv.skills.length){head(L.skills,white,sx,sw);cv.skills.forEach(s=>para(s,{x:sx,w:sw,size:9,color:white,after:2}))}
+    inSB=false;y=44;
+  }
+  if(cv.summary){head(L.summary,hc);para(cv.summary,{lh:1.45})}
+  if(cv.experience.length){
+    head(L.exp,hc);
+    cv.experience.forEach(x=>{
+      need(46);const per=String(x.period||''),y0=y;
+      para(x.role,{style:'bold',size:10.5,w:mw-(per?100:0),lh:1.3});
+      if(per){doc.setFont(font,'normal');doc.setFontSize(9.5);doc.setTextColor(...mut);doc.text(per,mx+mw,y0+10.5*.85,{align:'right'})}
+      para([x.company,x.location].filter(Boolean).join(', '),{size:9.5,style:'italic',color:mut,after:3});
+      x.bullets.forEach(bullet);y+=6;
+    });
+  }
+  if(cv.education.length){
+    head(L.edu,hc);
+    cv.education.forEach(x=>{
+      need(34);const per=String(x.period||''),y0=y;
+      para(x.degree,{style:'bold',size:10.5,w:mw-(per?100:0),lh:1.3});
+      if(per){doc.setFont(font,'normal');doc.setFontSize(9.5);doc.setTextColor(...mut);doc.text(per,mx+mw,y0+10.5*.85,{align:'right'})}
+      para([x.school,x.notes].filter(Boolean).join(' \u00B7 '),{size:9.5,color:mut,after:5});
+    });
+  }
+  if(!sb&&cv.skills.length){head(L.skills,hc);para(cv.skills.join('  \u2022  '),{lh:1.5})}
+  cv.extras.forEach(x=>{head(x.title,hc);x.items.forEach(bullet)});
+  return {blob:doc.output('blob')};
+}
+async function buildDOCX(){
+  await lib('jszip');
+  // Word mengikuti tata letak template: Modern = blok warna di atas, Creative = kolom samping berwarna, Klasik/ATS = satu kolom polos
+  const cv=S.cv,L=LBL[S.lang]||LBL.id,t=tpl(),lay=t.layout,ac=okHex(S.accent).slice(1).toUpperCase(),font=t.serif?'Georgia':'Arial',WH='FFFFFF';
+  const PW=11906,SBW=3750;
+  const PAD=480,tabPos=lay==='sidebar'?PW-SBW-PAD*2-60:9900;
+  const x=s=>String(s??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const run=(s,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}<w:sz w:val="${o.sz||21}"/></w:rPr><w:t xml:space="preserve">${x(s)}</w:t></w:r>`;
+  const tab='<w:r><w:tab/></w:r>';
+  const para=(runs,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}${o.border?`<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="${o.border}"/></w:pBdr>`:''}${o.tabs?`<w:tabs><w:tab w:val="right" w:pos="${tabPos}"/></w:tabs>`:''}<w:spacing w:before="${o.before||0}" w:after="${o.after??40}"/>${o.ind?`<w:ind w:left="${o.ind}" w:hanging="${o.hang||0}"/>`:''}</w:pPr>${runs}</w:p>`;
+  const H=(s,c=ac)=>para(run(String(s).toUpperCase(),{b:1,sz:22,color:c}),{border:c,before:200,after:80,keep:1});
+  const B=(s,c)=>para(`<w:r>${c?`<w:rPr><w:color w:val="${c}"/></w:rPr>`:''}<w:t>•</w:t></w:r>${tab}${run(s,c?{color:c}:{})}`,{ind:360,hang:260,after:30});
+  const hasP=okPhoto(S.photo);
+  const photo=(af=120)=>'<w:p><w:pPr><w:spacing w:before="0" w:after="'+af+'"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="914400" cy="1219200"/><wp:docPr id="1" name="Foto"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="foto.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdFoto"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="914400" cy="1219200"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+  const cell=(w,fill,inner,v)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${fill?`<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>`:''}${v?'<w:vAlign w:val="center"/>':''}</w:tcPr>${inner||'<w:p/>'}</w:tc>`;
+  const nb=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="nil"/>`).join('');
+  const table=(ws,cells,pad,keep,hgt)=>`<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblInd w:w="0" w:type="dxa"/><w:tblBorders>${nb}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${pad}" w:type="dxa"/><w:left w:w="${pad}" w:type="dxa"/><w:bottom w:w="${pad}" w:type="dxa"/><w:right w:w="${pad}" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid><w:tr>${keep||hgt?`<w:trPr>${keep?'<w:cantSplit/>':''}${hgt?`<w:trHeight w:val="${hgt}" w:hRule="atLeast"/>`:''}</w:trPr>`:''}${cells}</w:tr></w:tbl>`;
+  const cts=contactList(cv),maxHead=lay==='sidebar'?58:78;
+  const body=(side)=>{
+    const P=[];
+    if(cv.summary){P.push(H(L.summary));P.push(para(run(cv.summary),{after:60}))}
+    if(cv.experience.length){
+      P.push(H(L.exp));
+      cv.experience.forEach(e=>{
+        if(e.period&&String(e.role).length+String(e.period).length>maxHead){P.push(para(run(e.role,{b:1,sz:22}),{before:80,after:0,keep:1}));P.push(para(run(e.period,{sz:19,color:'555555'}),{after:10,keep:1}))}
+        else P.push(para(run(e.role,{b:1,sz:22})+(e.period?tab+run(e.period,{sz:19,color:'555555'}):''),{tabs:1,before:80,after:10,keep:1}));
+        const sub=[e.company,e.location].filter(Boolean).join(', ');if(sub)P.push(para(run(sub,{i:1,sz:20,color:'444444'}),{after:30,keep:1}));
+        e.bullets.forEach(b=>P.push(B(b)));
+      });
+    }
+    if(cv.education.length){
+      P.push(H(L.edu));
+      cv.education.forEach(e=>{
+        if(e.period&&String(e.degree).length+String(e.period).length>maxHead){P.push(para(run(e.degree,{b:1,sz:22}),{before:60,after:0,keep:1}));P.push(para(run(e.period,{sz:19,color:'555555'}),{after:10,keep:1}))}
+        else P.push(para(run(e.degree,{b:1,sz:22})+(e.period?tab+run(e.period,{sz:19,color:'555555'}):''),{tabs:1,before:60,after:10,keep:1}));
+        const sub=[e.school,e.notes].filter(Boolean).join(' · ');if(sub)P.push(para(run(sub,{sz:20,color:'444444'}),{after:40}));
+      });
+    }
+    if(!side&&cv.skills.length){P.push(H(L.skills));P.push(para(run(cv.skills.join('  •  ')),{after:60}))}
+    cv.extras.forEach(ex=>{P.push(H(ex.title));ex.items.forEach(i=>P.push(B(i)))});
+    return P.join('');
+  };
+  let main,mar;
+  if(lay==='sidebar'){
+    const S1=[];
+    if(hasP)S1.push(photo());
+    S1.push(para(run(cv.name,{b:1,sz:38,color:WH}),{after:40}));
+    if(cv.headline)S1.push(para(run(cv.headline,{sz:21,color:WH}),{after:80}));
+    if(cts.length){S1.push(H(L.contact,WH));cts.forEach(c=>S1.push(para(run(c,{sz:18,color:WH}),{after:50})))}
+    if(cv.skills.length){S1.push(H(L.skills,WH));cv.skills.forEach(s=>S1.push(para(run(s,{sz:19,color:WH}),{after:50})))}
+    main=table([SBW,PW-SBW],cell(SBW,ac,S1.join(''))+cell(PW-SBW,'',body(true)),PAD,false,16838-800-40)+'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>';
+    mar={t:400,r:0,b:400,l:0};
+  }else{
+    let hd='';
+    if(lay==='band'){
+      const tx=[para(run(cv.name,{b:1,sz:44,color:WH}),{after:20})];
+      if(cv.headline)tx.push(para(run(cv.headline,{sz:24,color:WH}),{after:40}));
+      if(cts.length)tx.push(para(run(cts.join('  |  '),{sz:19,color:WH}),{after:0}));
+      const CW=PW-2000;
+      hd=hasP?table([1900,CW-1900],cell(1900,ac,photo(0),true)+cell(CW-1900,ac,tx.join(''),true),300,true)
+             :table([CW],cell(CW,ac,tx.join(''),true),360,true);
+      hd+=para('',{after:60});
+    }else{
+      const P=[];
+      if(hasP)P.push(photo());
+      P.push(para(run(cv.name,{b:1,sz:44,color:ac}),{after:20}));
+      if(cv.headline)P.push(para(run(cv.headline,{sz:24}),{after:40}));
+      if(cts.length)P.push(para(run(cts.join('  |  '),{sz:19,color:'555555'}),{after:60}));
+      hd=P.join('');
+    }
+    main=hd+body(false);
+    mar={t:1000,r:1000,b:1000,l:1000};
+  }
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${main}<w:sectPr><w:pgSz w:w="${PW}" w:h="16838"/><w:pgMar w:top="${mar.t}" w:right="${mar.r}" w:bottom="${mar.b}" w:left="${mar.l}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const z=new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml',doc);
+  if(hasP){
+    z.file('word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdFoto" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/foto.jpg"/></Relationships>');
+    z.file('word/media/foto.jpg',S.photo.split(',')[1],{base64:true});
+  }
+  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function buildTXT(){
+  const cv=S.cv,L=LBL[S.lang]||LBL.id,o=[];
+  o.push(cv.name);if(cv.headline)o.push(cv.headline);const c=contactList(cv);if(c.length)o.push(c.join(' | '));o.push('');
+  if(cv.summary){o.push(L.summary.toUpperCase(),cv.summary,'')}
+  if(cv.experience.length){o.push(L.exp.toUpperCase());cv.experience.forEach(e=>{o.push([e.role,[e.company,e.location].filter(Boolean).join(', ')].filter(Boolean).join(' - ')+(e.period?' ('+e.period+')':''));e.bullets.forEach(b=>o.push('- '+b));o.push('')})}
+  if(cv.education.length){o.push(L.edu.toUpperCase());cv.education.forEach(e=>o.push([e.degree,e.school].filter(Boolean).join(' - ')+(e.period?' ('+e.period+')':'')+(e.notes?', '+e.notes:'')));o.push('')}
+  if(cv.skills.length){o.push(L.skills.toUpperCase(),cv.skills.join(', '),'')}
+  cv.extras.forEach(x=>{o.push(x.title.toUpperCase());x.items.forEach(i=>o.push('- '+i));o.push('')});
+  return o.join('\n').trim()+'\n';
+}
+function buildHTML(){
+  const css=$('#cvcss').textContent;
+  return `<!doctype html><html lang="${S.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.cv.name)} - CV</title><style>body{margin:0;background:#e5e7eb;padding:24px 0;overflow-x:auto}.cv{margin:0 auto;box-shadow:0 2px 14px rgba(0,0,0,.18)}@page{size:A4;margin:0}@media print{body{background:#fff;padding:0}.cv{box-shadow:none}}${css}</style></head><body>${cvHtml(S.cv,tpl(),S.accent,S.lang,false)}</body></html>`;
+}
+const hash=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return (h>>>0).toString(36)+x.length};
+async function altCv(){
+  const to=S.lang==='en'?'id':'en',src=stripTags(S.cv),sig=hash(JSON.stringify(src))+'|'+to;
+  if(S.alt&&S.alt.sig===sig&&S.alt.cv)return S.alt.cv;
+  const r=await ai('translate',{cv:src,to});
+  const t=normCv(r&&r.cv?r.cv:r);
+  if(t.experience.length!==S.cv.experience.length||t.education.length!==S.cv.education.length)throw {message:'Terjemahan CV belum lengkap. Silakan coba lagi.'};
+  t.name=S.cv.name;['email','phone','location'].forEach(k=>{if(S.cv.contact[k])t.contact[k]=S.cv.contact[k]});t.contact.links=S.cv.contact.links.slice();
+  t.experience.forEach((e,i)=>{if(S.cv.experience[i].company)e.company=S.cv.experience[i].company});
+  t.education.forEach((e,i)=>{if(S.cv.education[i].school)e.school=S.cv.education[i].school});
+  S.alt={sig,cv:t};save();return t;
+}
+async function buildFor(cv,lang){
+  const sc=S.cv,sl=S.lang;swapping=true;S.cv=cv;S.lang=lang;
+  try{
+    let blob,note='';
+    if(S.fmt==='pdf'){const r=await buildPDF();blob=r.blob;note=r.note||''}
+    else if(S.fmt==='docx')blob=await buildDOCX();
+    else if(S.fmt==='txt')blob=new Blob([buildTXT()],{type:'text/plain;charset=utf-8'});
+    else if(S.fmt==='html')blob=new Blob([buildHTML()],{type:'text/html;charset=utf-8'});
+    else{const c=await snapshot();blob=await canvasBlob(c,S.fmt==='png'?'image/png':'image/jpeg',.93)}
+    return {blob,note};
+  }finally{S.cv=sc;S.lang=sl;swapping=false;save()}
+}
+async function download(){
+  const m=$('#dlMsg');
+  if(S.trial){const pa=$('#payArea');if(pa)pa.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(!dl){m.innerHTML='<div class="note bad">Unduhan tidak tersedia di tampilan ini. Buka halaman ini di aplikasi Claude.</div>';return}
+  S.busy='dl';m.innerHTML='<div class="note warn">Menyiapkan CV dalam dua bahasa. Proses ini bisa memakan waktu hingga satu menit.</div>';DLF=[];DLRep=false;r6();
+  const base='CV_'+((S.cv.name||'Saya').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'_').replace(/^_+|_+$/g,'')||'Saya');
+  try{
+    const alt=await altCv();
+    const vs=[{cv:S.cv,lang:S.lang},{cv:alt,lang:S.lang==='en'?'id':'en'}].sort((a,b)=>(a.lang==='id'?0:1)-(b.lang==='id'?0:1));
+    const files=[],notes=[];
+    for(const v of vs){const r=await buildFor(v.cv,v.lang);files.push({name:base+'_'+v.lang.toUpperCase()+'.'+S.fmt,blob:r.blob});if(r.note)notes.push(r.note)}
+    // file hanya disiapkan; unduhan terjadi saat pelanggan mengklik tombol per bahasa di halaman berikutnya
+    DLF=files.map((f,i)=>({name:f.name,blob:f.blob,lang:vs[i].lang,got:false}));
+    const saved=files.map(f=>f.name);
+    m.innerHTML=`<div class="note">CV sudah siap dalam 2 bahasa. Unduh lewat tombol di halaman berikutnya.${notes.length?' ('+[...new Set(notes)].map(esc).join(' ')+')':''}</div>`;
+    // kredit baru ditandai terpakai setelah pelanggan benar-benar menyimpan satu file (lihat tombol unduh di layar Terima kasih)
+    S.dlNames=saved;
+    await new Promise(res=>setTimeout(res,1200));
+    S.busy=null;go(9);return;
+  }catch(e){
+    const c=e&&e.code;
+    m.innerHTML=`<div class="note ${c==='declined'?'warn':'bad'}">${esc(c==='declined'?'Unduhan dibatalkan. Jika browser menanyakan izin unduhan ganda, pilih Izinkan lalu coba lagi.':c==='rejected_extension'?'Tipe file ini tidak diizinkan di tampilan ini. Pilih format lain.':c==='rate_limited'?'Terlalu cepat. Tunggu sebentar lalu coba lagi.':(e&&e.message)||'File gagal dibuat. Coba lagi.')}</div>`;
+  }
+  S.busy=null;r6();
+}
+function bind6(){
+  $('#tchips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.tpl=b.dataset.t;r6();save()}});
+  $('#fmts').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.fmt=b.dataset.f;r6();save()}});
+  $('#btnDl').addEventListener('click',download);
+  const pay6=e=>{const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
+    if(k==='paygo'){e.preventDefault();const pa=$('#payArea');if(pa)pa.scrollIntoView({behavior:'smooth',block:'start'})}
+    else if(k==='unlock')unlockTrial();else if(k==='check')checkPay($('#dlMsg'));else if(k==='claim')checkPay($('#dlMsg'),$('#refId',$('#dlMsg')).value.trim())};
+  $('#dlMsg').addEventListener('click',pay6);$('#cvframe').addEventListener('click',pay6);
+  $('#phWarn').addEventListener('click',e=>{if(e.target.closest('[data-act="edit"]'))go(S.after?5:4)});
+  if(window.ResizeObserver)new ResizeObserver(()=>fitCV()).observe($('#cvframe'));
+  window.addEventListener('resize',fitCV);
+}
+
+/* ---------- 0 masuk, 7 analisis target & kunci, 8 akses habis ---------- */
+function issuesFor(tab,job){const g=S.gap&&S.gap.issues;if(!g)return[];return tab==='exp'?arr(arr(g.experience)[job]):arr(g[tab==='me'?'profile':tab])}
+const errBox=m=>{let h=`<div class="note bad">${esc(m)}</div>`;if(/^CV kamu aman/.test(m)&&S.acct){const t=encodeURIComponent(`Halo, saya ${S.acct.name} (WA ${S.acct.wa}). CV saya belum bisa diproses di aplikasi. CV saya kirim di chat ini, mohon dibantu.`);h+=`<a class="btn wa" href="https://wa.me/${WA_ADMIN}?text=${t}" target="_blank" rel="noopener">Kirim CV lewat WhatsApp</a>`}return h};
+const MON={users:null};
+const STAGE={belum_skor:['Belum dapat skor','bad'],skor:['Berhenti di skor','warn'],posisi:['Sampai analisis posisi, belum bayar','warn'],coba:['Sudah coba gratis, belum bayar','warn'],bayar:['Sudah bayar, belum unduh','warn'],unduh:['Sudah unduh CV','ok']};
+// pesan follow up 1/2/3 per tahap, sama dengan pintasan WA Bisnis (/fudaftar, /fuskor, /fuposisi, /fulunas, /futesti)
+// pesan untuk pelanggan yang membuat lebih dari satu akun (pilihan nomor, bukan essay)
+const DUPMSG="Halo kak {n}, ini dari CV Rewrite 😊\nSepertinya kakak ingin cek CV lebih dari sekali ya kak. Dengan Premium, CV kakak ditulis ulang sesuai posisi incaran dan bisa dicek ulang berkali-kali.\n1. Mau lanjut Premium\n2. Ingin cek CV yang sudah saya perbaiki sendiri\n3. Masih ingin tanya dulu\nCukup balas angkanya ya kak 🙏";
+const MONMSG={
+"belum_skor": [
+"Halo kak {n}, ini Farhan dari CV Rewrite 😊\nTerima kasih sudah daftar. CV kakak belum sempat dianalisis ya kak?\n1. Belum sempat, nanti dicoba\n2. Gagal saat unggah\n3. Kirim CV di sini saja, minta dibantu admin",
+"Halo kak {n}, Farhan dari CV Rewrite lagi 😊\nBanyak perusahaan menyaring CV lewat sistem ATS sebelum dibaca HR, jadi CV yang bagus pun bisa terlewat. Cek skornya gratis, cukup ±1 menit.\n\nMau dibantu yang mana kak?\n1. Kirim link cek CV lagi\n2. Kirim CV di sini, admin bantu proses\n3. Nanti saja",
+"Halo kak {n}, ini pesan terakhir dari kami supaya tidak mengganggu 🙏\nKapan pun kakak siap melamar, cek CV gratisnya tetap bisa dipakai di https://login.cvrewrite.my.id\n\nBalas angka kalau berkenan:\n1. Mau coba sekarang\n2. Nanti saja, terima kasih"
+],
+"skor": [
+"Halo kak {n}, ini Farhan dari CV Rewrite 😊\nSkor CV kakak sudah keluar, tapi itu baru gambaran umum. Langkah berikutnya juga gratis: pilih posisi incaran, nanti bagian yang belum cocok kami tandai.\n\nKakak sedang melamar di bidang apa?\n1. Admin / perkantoran\n2. Marketing / sales / media sosial\n3. Customer service\n4. Bidang lain",
+"Halo kak {n}, Farhan dari CV Rewrite 😊\nHR biasanya menilai CV dari kecocokannya dengan posisi yang dilamar. Di aplikasi, kakak bisa cek kecocokan itu gratis, cukup pilih posisi incaran.\n\nAda yang bisa kami bantu kak?\n1. Bingung memilih posisi\n2. Kirim link aplikasi lagi\n3. Sudah dicoba, aman",
+"Halo kak {n}, ini pesan terakhir dari kami 🙏\nAnalisis CV bisa dilanjutkan kapan saja di https://login.cvrewrite.my.id\n\nBalas angka kalau berkenan:\n1. Mau lanjut sekarang\n2. Ada pertanyaan soal skor\n3. Nanti saja, terima kasih"
+],
+"posisi": [
+"Halo kak {n}, ini Farhan dari CV Rewrite 😊\nBagian CV kakak yang perlu diperbaiki untuk posisi incaran sudah ditandai oranye di aplikasi. Kalau berkenan, kami tulis ulang CV-nya supaya sesuai posisi itu dan ramah ATS, langsung dalam 2 bahasa (Indonesia + English).\n\nMau lanjut kak?\n1. Mau, kirim cara bayar\n2. Lihat contoh hasilnya dulu\n3. Tanya harga\n4. Nanti dulu",
+"Halo kak {n}, boleh kami tahu apa yang membuat kakak belum melanjutkan? 🙏\n1. Harga\n2. Bingung cara bayar\n3. Ragu dengan hasilnya\n4. Belum butuh sekarang\n\nJawaban kakak sangat membantu kami.",
+"Halo kak {n}, ini pesan terakhir dari kami 🙏\nCV yang disesuaikan dengan posisi yang dilamar punya peluang lebih baik di tahap penyaringan awal. Kakak bisa melanjutkan kapan saja di https://login.cvrewrite.my.id\n\nBalas angka kalau berkenan:\n1. Mau lanjut sekarang\n2. Nanti saja, terima kasih"
+],
+"coba": [
+"Halo kak {n}, ini Farhan dari CV Rewrite 😊\nKakak sudah lihat contoh hasil tulis ulang CV untuk posisi incaran. Bagian lainnya (pengalaman berikutnya, keahlian, dan versi English) sebenarnya sudah selesai ditulis, tinggal dibuka.\n\nBagaimana hasil contohnya kak?\n1. Bagus, mau buka semua\n2. Masih ada yang mau diubah\n3. Tanya harga dulu\n4. Nanti dulu",
+"Halo kak {n}, boleh kami tahu apa yang membuat kakak belum membuka hasil lengkapnya? 🙏\n1. Harga\n2. Bingung cara bayar\n3. Ragu dengan hasilnya\n4. Belum butuh sekarang\n\nJawaban kakak sangat membantu kami.",
+"Halo kak {n}, ini pesan terakhir dari kami 🙏\nHasil tulis ulang CV kakak masih bisa dibuka di https://login.cvrewrite.my.id lewat HP yang sama saat mencoba.\n\nBalas angka kalau berkenan:\n1. Mau buka sekarang\n2. Nanti saja, terima kasih"
+],
+"bayar": [
+"Halo kak {n}, ini Farhan dari CV Rewrite. Terima kasih sudah membayar 🙏\nCV kakak sudah berhasil diunduh?\n1. Sudah\n2. Belum, ada kendala\n3. Belum sempat",
+"Halo kak {n}, akses Rewrite CV kakak masih aktif 😊\nCara unduhnya: buka aplikasi, klik \"Unduh CV (Indonesia + English)\", lalu klik tombol unduh per bahasa.\n\nHasilnya bagaimana kak?\n1. Berhasil\n2. Masih ada kendala\n3. Kirim CV di sini, minta dibantu admin",
+"Halo kak {n}, kami ingin memastikan CV yang sudah kakak bayar benar-benar diterima 🙏\n1. Sudah diterima, terima kasih\n2. Belum, tolong dibantu"
+],
+"unduh": [
+"Halo kak {n}, ini Farhan dari CV Rewrite. Terima kasih sudah memakai CV Rewrite 🙏\nBagaimana hasil CV-nya?\n1. Puas\n2. Cukup\n3. Ada bagian yang mau diubah",
+"Halo kak {n}, semoga lamarannya lancar 😊\nBoleh kami minta testimoni singkat tentang CV Rewrite? Masukan kakak sangat berarti untuk kami.\n1. Boleh, saya kirim sekarang\n2. Nanti setelah dipanggil interview\n3. Maaf, tidak dulu",
+"Halo kak {n}, kalau ada teman atau keluarga yang sedang cari kerja, boleh bagikan CV Rewrite ya 🙏 Cek CV-nya gratis: https://login.cvrewrite.my.id/lp\n\nKabar lamaran kakak bagaimana?\n1. Sudah dipanggil interview 🎉\n2. Masih menunggu\n3. Masih melamar"
+]
+};
+const monFirst=n=>{const w=String(n||'').trim().split(/\s+/);let f=w[0]||'';if(/^(m|m\.|muhammad|muhamad|moh|mohammad)$/i.test(f)&&w[1])f=w[1];return f.charAt(0).toUpperCase()+f.slice(1).toLowerCase()};
+const monDay=t=>{try{return new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'})}catch(e){return ''}};
+const monTime=t=>{try{return new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+async function monLoad(){
+  const L=$('#monList');L.innerHTML='<div class="note warn">Memuat data pelanggan...</div>';$('#monBtn').disabled=true;
+  try{MON.users=(await api('admin_users')).users||[];monRender()}catch(e){L.innerHTML=errBox(errText(e))}
+  $('#monBtn').disabled=false;
+}
+// klik Chat WA: WhatsApp tetap terbuka, hitungan follow up dicatat di server lalu daftar diperbarui
+async function monFu(wa,stage){
+  const u=(MON.users||[]).find(x=>x.wa===wa);if(!u)return;
+  const prev={fu:u.fu,fu_at:u.fu_at};u.fu=Math.min(3,(u.fu||0)+1);u.fu_at=new Date().toISOString();setTimeout(monRender,300);
+  try{const r=await api('admin_fu',{wa,stage});u.fu=r.fu;u.fu_at=r.fu_at;monRender()}
+  catch(e){Object.assign(u,prev);monRender();toast('Follow up belum tercatat: '+errText(e))}
+}
+// tandai pelanggan sudah membalas follow up (atau batalkan); dicatat di server per kejadian
+async function monReply(wa,stage,undo){
+  const u=(MON.users||[]).find(x=>x.wa===wa);if(!u)return;
+  const prev=u.replied_at;u.replied_at=undo?null:new Date().toISOString();monRender();
+  try{const r=await api('admin_fu_reply',{wa,stage,undo:!!undo});u.replied_at=r.replied_at;monRender();toast(undo?'Tanda balasan dibatalkan':'Ditandai sudah membalas')}
+  catch(e){u.replied_at=prev;monRender();toast('Balasan belum tercatat: '+errText(e))}
+}
+function monRender(){
+  if(!MON.users)return;
+  const dv=$('#monD').value,today=monDay(new Date()),dayN=n=>monDay(Date.now()-n*864e5);
+  const inDate=u=>{const d=monDay(u.created_at);if(dv==='all')return true;if(dv==='pick')return !$('#monDay').value||d===$('#monDay').value;if(dv==='0')return d===today;if(dv==='1')return d===dayN(1);return d>=dayN(Number(dv)-1)};
+  const q=$('#monQ').value.trim().toLowerCase(),qd=q.replace(/\D/g,''),qn=qd.startsWith('0')?'62'+qd.slice(1):qd;
+  // kolom cari diisi: cari di semua tanggal, filter tanggal diabaikan
+  const real=MON.users.filter(u=>!u.test&&(q||inDate(u))),cnt=k=>real.filter(u=>u.stage===k).length,F=$('#monF'),cur=F.value||'all';
+  F.innerHTML=[['all','Semua',real.length],...Object.keys(STAGE).map(k=>[k,STAGE[k][0],cnt(k)])].map(([k,l,n])=>`<option value="${k}"${k===cur?' selected':''}>${esc(l)} (${n})</option>`).join('');
+  const fv=$('#monFu').value;
+  const list=real.filter(u=>(cur==='all'||u.stage===cur)&&(fv==='all'||(u.fu||0)===+fv)&&(!q||String(u.name).toLowerCase().includes(q)||(qn.length>=3&&String(u.wa).includes(qn))));
+  const leg=`<div class="stleg">${Object.keys(STAGE).map(k=>`<button type="button" class="stb st-${k}${cur===k?' on':''}" data-stf="${k}">${esc(STAGE[k][0])} · ${cnt(k)}</button>`).join('')}${cur!=='all'?'<button type="button" class="stb st-belum_skor" data-stf="all" style="background:transparent;text-decoration:underline">Tampilkan semua</button>':''}</div>`;
+  $('#monList').innerHTML=(q&&dv!=='all'?'<div class="note">Mencari di semua tanggal daftar.</div>':'')+leg+(list.length?'':'<div class="note">Tidak ada pelanggan yang cocok.</div>')+list.slice(0,100).map(u=>{
+    const st=STAGE[u.stage]||['?',''],fu=u.fu||0,msg=(MONMSG[u.stage]||[])[fu]||'',t=encodeURIComponent(msg.replace('{n}',monFirst(u.name)));
+    const dup=u.dup||[],dupTag=dup.length?`<div class="dupw">⚠ Kemungkinan akun ganda dengan ${dup.map(d=>`<b>+${esc(d.wa)}</b>${d.same_device?' (HP sama)':' (nama sama)'}`).join(', ')}. Cukup follow up salah satu.</div>`:'';
+    const rep=u.replied_at?`<span style="color:var(--good,#0b8f63)"> · ✓ Sudah membalas ${esc(monTime(u.replied_at))}</span>`:'';
+    const fuTag=`<div class="tiny" style="margin:-4px 0 10px;font-weight:600;color:${fu>=3?'var(--muted,#6b7280)':fu?'#b45309':'#1d4ed8'}">${fu?`Sudah follow up ${fu}/3 · terakhir ${esc(monTime(u.fu_at))}`:'Belum di-follow up'}${rep}</div>`;
+    const repBtn=fu?`<button class="btn ghost sm" type="button" data-reply="${esc(u.wa)}" data-st="${esc(u.stage)}" data-undo="${u.replied_at?1:0}" style="margin:8px 0 0;width:100%">${u.replied_at?'Batalkan tanda balasan':'Tandai sudah balas'}</button>`:'';
+    const chat=fu<3?`<a class="btn wa sm" style="margin:0;flex:1" href="https://wa.me/${esc(u.wa)}?text=${t}" target="_blank" rel="noopener" data-fu="${esc(u.wa)}" data-st="${esc(u.stage)}">Follow up ${fu+1}</a>`:`<a class="btn ghost sm" style="margin:0;flex:1" href="https://wa.me/${esc(u.wa)}" target="_blank" rel="noopener">Chat WA</a>`;
+    return `<div class="stcard st-${esc(u.stage)}" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:var(--surface)">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b style="font-size:15px">${esc(u.name)}</b><span class="stb st-${esc(u.stage)}" style="flex:none">${esc(st[0])}</span></div>
+      ${u.li_stage?`<div style="margin:6px 0 0"><span class="stb" style="--sc:#0A66C2;--sb:color-mix(in srgb,#0A66C2 12%,transparent)">${esc(({li_skor:'LinkedIn: dapat skor',li_posisi:'LinkedIn: analisis posisi',li_bayar:'LinkedIn: sudah bayar',li_selesai:'LinkedIn: selesai'})[u.li_stage]||'LinkedIn')}</span></div>`:''}<div class="tiny" style="margin:4px 0 10px">+${esc(u.wa)} · daftar ${esc(monTime(u.created_at))}${u.downloaded_at?' · unduh '+esc(monTime(u.downloaded_at)):''}${u.paid_count?' · rewrite dipakai '+u.uses+'x':''}</div>${dupTag}${fuTag}
+      <div style="display:flex;gap:8px">${chat}<button class="btn ghost sm" type="button" data-reset="${esc(u.wa)}" style="margin:0;flex:1">Reset sandi</button></div>${repBtn}${dup.length&&fu<3&&u.stage!=='bayar'&&u.stage!=='unduh'?`<a class="btn wa sm" style="margin:8px 0 0;width:100%;background:#b45309" href="https://wa.me/${esc(u.wa)}?text=${encodeURIComponent(DUPMSG.replace('{n}',monFirst(u.name)))}" target="_blank" rel="noopener" data-fu="${esc(u.wa)}" data-st="${esc(u.stage)}">Pesan akun ganda (FU ${fu+1})</a>`:''}</div>`}).join('')
+    +(list.length>100?`<p class="tiny">Menampilkan 100 dari ${list.length}. Persempit dengan pencarian.</p>`:'');
+}
+const issHtml=l=>l.length?`<ul class="iss" aria-label="Perlu diperbaiki">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+let regMode=false;
+function r0(){
+  $('#lgNameWrap').hidden=!regMode;$('#lgTitle').textContent=regMode?'Daftar':'Masuk';
+  $('#lgSub').textContent=regMode?'Buat akun dengan nama dan nomor WhatsApp. Nomor ini kami pakai untuk konsultasi CV berikutnya.':'Masuk dengan nomor WhatsApp dan kata sandi Anda.';
+  $('#lgBtn').textContent=regMode?'Daftar':'Masuk';$('#lgForgot').hidden=regMode;$('#lgToggle').textContent=regMode?'Sudah punya akun? Masuk':'Belum punya akun? Daftar';
+  $('#lgPin').autocomplete=regMode?'new-password':'current-password';
+  // contoh hasil (data fiktif) agar calon pengguna tahu apa yang didapat sebelum daftar
+  $('#lgPerks').hidden=!regMode;const sp=$('#lgSample');sp.hidden=!regMode;
+  if(regMode&&!sp.innerHTML){const sc={format:78,kelengkapan:70,kata_kunci:48,dampak:45,ats:69},tot=62;
+    sp.innerHTML=`<span class="lbl" style="margin-top:0">Contoh hasil analisis (data fiktif)</span><div class="cmp" style="margin:0 0 10px"><span>Skor CV</span><span class="n" style="color:var(--warn)">${tot}<span style="color:var(--muted);font-size:13px"> / 100</span></span></div>`
+    +MET.map(([k,l])=>{const v=sc[k],c=v>=80?'var(--good)':v>=65?'var(--brand)':'var(--warn)';return `<div class="metric"><span>${l}</span><div class="tr"><i style="width:${v}%;background:${c}"></i></div><b>${v}</b></div>`}).join('')
+    +`<span class="lbl">Contoh saran</span><ul class="sug"><li>Tambahkan angka hasil kerja di setiap pengalaman</li><li>Masukkan kata kunci posisi yang dilamar</li></ul>`}
+}
+function enter(){
+  const c=credits();
+  // datang dari landing page LinkedIn (?li=1): langsung ke menu Rewrite LinkedIn
+  let li=false;try{li=sessionStorage.getItem('cvr:li')==='1';if(li)sessionStorage.removeItem('cvr:li')}catch(e){}
+  if(li){go(S.step>=20&&can(S.step)?S.step:20);return}
+  if(S.step>=20&&can(S.step)){go(S.step);return}
+  if(c.downloaded>0&&!c.active&&!c.available){go(8);return}
+  const ok=S.step>0&&S.step!==8&&can(S.step)&&!(S.step===3&&!S.orig)&&!(S.step===7&&!S.gap);
+  go(ok?S.step:1);
+}
+async function login(){
+  const name=$('#lgName').value.trim(),wa=normWa($('#lgWa').value),pin=$('#lgPin').value,m=$('#lgMsg'),btn=$('#lgBtn');
+  const bad=t=>{m.innerHTML=`<div class="note bad">${esc(t)}</div>`};
+  if(regMode&&name.length<2)return bad('Isi nama lengkap Anda.');
+  if(wa.length<10||wa.length>15)return bad('Nomor WhatsApp tidak valid. Contoh: 081234567890.');
+  if(pin.length<6)return bad('Kata sandi minimal 6 karakter.');
+  m.innerHTML='';btn.disabled=true;
+  try{
+    if(regMode){await api('register',{name,wa,pin},{auth:false});regMode=false;r0()}
+    setSess(await authCall('token?grant_type=password',{email:waEmail(wa),password:pin}));
+    await refreshMe();
+    if(S.wa!==S.acct.wa){resetDraft();S.wa=S.acct.wa}
+    $('#lgPin').value='';enter();
+  }catch(e){bad(errText(e));if(e&&e.code==='exists'){regMode=false;r0()}}
+  btn.disabled=false;
+}
+function logout(){const a=sess&&sess.access;if(a){try{fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:ANON,authorization:'Bearer '+a},keepalive:true}).catch(()=>{})}catch(e){}}clearSess();S.srv=null;S.acct=null;regMode=false;go(0)}
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function payHtml(){
+  const p=curProf(),t=encodeURIComponent(`Halo, saya ${S.acct.name} (WA ${S.acct.wa}) ingin Rewrite CV${p?' untuk posisi '+p:''}.`);
+  return `${LYNK_URL?`<a class="btn" href="${esc(LYNK_URL)}" target="_blank" rel="noopener">Bayar via Lynk</a>`:''}
+  <a class="btn wa" href="https://wa.me/${WA_ADMIN}?text=${t}" target="_blank" rel="noopener">Hubungi kami via WhatsApp</a>
+  <p class="tiny" style="text-align:center;margin:8px 0 0">Konsultasi: WhatsApp 0857-6543-0331</p>
+  <div class="note warn" style="align-items:flex-start">Saat membayar di Lynk, pakai nomor WhatsApp yang sama dengan akun ini (${esc(S.acct.wa)}) agar pembayaran terdeteksi otomatis.</div>
+  <button class="btn ghost" type="button" data-act="check">Saya sudah bayar, periksa pembayaran</button>
+  <div id="payMsg"></div>
+  <details class="paste"><summary>Pembayaran belum terdeteksi?</summary><label class="field" for="refId">Nomor pesanan Lynk<input type="text" id="refId" autocomplete="off" spellcheck="false"></label><button class="btn ghost sm" type="button" data-act="claim" style="margin:10px 0 12px">Klaim pesanan</button></details>`;
+}
+async function checkPay(root,ref){
+  const m=$('#payMsg',root);m.innerHTML='<div class="note warn">Memeriksa pembayaran...</div>';
+  try{
+    const had=credits().downloaded>0;
+    S.srv=ref?await api('claim',{ref_id:ref}):await api('me');
+    const c=credits();
+    if(c.available||c.active){
+      toast('Pembayaran terdeteksi');
+      if(S.step===8){if(had){resetDraft();go(1)}else go(S.orig?(S.gap&&curProf()?7:3):1)}else render();
+      return;
+    }
+    m.innerHTML='<div class="note warn">Pembayaran belum terdeteksi. Biasanya masuk dalam 1 menit. Coba lagi sebentar, atau klaim dengan nomor pesanan.</div>';
+  }catch(e){m.innerHTML=`<div class="note bad">${esc(errText(e))}</div>`}
+}
+function r7(){
+  $('#usedBody').innerHTML='';
+  const b=$('#gapBody'),prof=curProf(),H=`<h2 class="h">Analisis untuk ${esc(prof)}</h2>`;
+  if(S.busy==='gap'){b.innerHTML=H+waitCard('Mencocokkan CV dengan peran '+prof+'...','Menandai setiap bagian yang masih perlu diperbaiki.',true);return}
+  if(S.busy==='rw'){b.innerHTML='<h2 class="h">Rewrite CV</h2>'+waitCard('Menulis ulang CV Anda...','Memperbaiki semua bagian bertanda oranye untuk peran '+prof+'.',true);return}
+  if(!S.gap){b.innerHTML=H+(S.err&&S.errFor==='gap'?`${errBox(S.err)}`:'')+'<button class="btn" data-act="gap" type="button">Mulai analisis</button>';return}
+  const g=S.gap,tot=total(g.scores),I=g.issues,c=credits();
+  const secs=[['Ringkasan',I.summary],...S.orig.experience.map((e,i)=>['Pengalaman: '+(e.role||'Pekerjaan '+(i+1)),arr(I.experience[i])]),['Keahlian',I.skills],['Profil & kontak',I.profile]];
+  const n=secs.reduce((a,x)=>a+x[1].length,0);
+  const canTrial=!S.after&&!c.active&&!c.available&&!trialUsed()&&!S.srv.is_admin;
+  const tbox=canTrial?`${S.err&&S.errFor==='rw'?errBox(S.err):''}<div class="trialbox"><span class="tb-k">GRATIS DICOBA</span><b>Lihat dulu hasil rewrite untuk CV-mu</b>
+  <p>Ringkasan dan pengalaman kerja pertamamu langsung ditulis ulang untuk posisi ${esc(prof)}, dan bisa kamu edit. Bagian lain ikut ditulis ulang, tapi dikunci.</p>
+  <p class="tb-p">Buka semua bagian + unduh Indonesia &amp; English: <b>Rp29.000</b> sekali bayar. Mencoba tidak dipungut biaya.</p>
+  <button class="btn" type="button" data-act="trial">Tulis Ulang CV-ku, Gratis</button></div>`:'';
+  let h=H+`<p class="sub">Kecocokan CV Anda dengan peran target.</p>
+  <div class="cmp" style="margin-top:0"><span>Skor untuk ${esc(prof)}</span><span class="n" style="color:${tot>=80?'var(--good)':'var(--warn)'}">${tot}<span style="color:var(--muted);font-size:13px"> / 100</span></span></div>
+  ${n?`<div class="note warn">${n} hal masih perlu diperbaiki agar CV siap dilirik rekruter.</div>`:''}${tbox}`
+  +((L0=>S.after||c.active||c.available?L0:`<details class="paste"><summary>Lihat daftar perbaikan (${n})</summary>${L0}</details>`)(secs.map(([t,l])=>`<div class="secrow"><span>${esc(t)}</span><span class="badge ${l.length?'':'ok'}">${l.length?l.length+' perlu diperbaiki':'Sudah baik'}</span></div>${issHtml(l)}`).join('')));
+  if(S.after&&S.trial){h+=`<div class="note">&#10003; Versi coba gratis sudah dibuat</div><button class="btn" type="button" data-act="open5">Lanjut Edit CV</button>`+trialPayHtml()}
+  else if(S.after){h+=`<div class="note">&#10003; CV sudah ditulis ulang</div><button class="btn" type="button" data-act="open5">Buka Editor Rewrite</button>`}
+  else if(c.active||c.available){h+=(S.err&&S.errFor==='rw'?`${errBox(S.err)}`:'')+`<div class="note">${S.srv.is_admin?'Mode admin':'&#10003; Pembayaran terdeteksi'}</div><button class="btn" type="button" data-act="rw">Rewrite CV Saya</button>`}
+  else{
+  h+=`<span class="lbl" style="margin-top:18px">CV Anda untuk posisi ${esc(prof)}</span>
+  <p class="tiny" style="margin:0">Bagian bertanda oranye belum cocok dengan posisi ini. Rewrite memperbaiki semuanya sekaligus.</p>
+  <div class="peek"><button type="button" class="peekzoom" data-act="zoom">&#128269; Perbesar</button><div class="cvscale">${cvHtml(S.orig,tpl(),S.accent,S.lang,false,I)}</div><div class="peekfog"></div>
+  <div class="peekcta">${canTrial?`<a href="#" data-act="trial">&#10024; Tulis Ulang Gratis</a>`:`<a href="#payArea" data-act="peek">${LOCK}Buka Rewrite CV</a>`}<span>${n} perbaikan siap dikerjakan</span></div></div>
+  <div class="peeklegend"><span><i></i>Perlu diperbaiki untuk ${esc(prof)}</span></div>
+  <div id="payArea" style="scroll-margin-top:16px"><span class="lbl" style="margin-top:20px">${trialUsed()?'Buka Rewrite CV':'Atau langsung buka semua'}</span>`+payHtml()+`</div>`}
+  b.innerHTML=h;
+  const lw=$('.lockwrap',b);if(lw)$('.cvscale',lw).style.transform='scale('+lw.clientWidth/794+')';
+  const pk=$('.peek',b);if(pk){const k=pk.clientWidth/794;$('.cvscale',pk).style.transform='scale('+k+')';pk.style.height=Math.round(1123*k)+'px'}
+}
+async function gapAnalyze(){
+  if(!S.orig||!curProf())return;
+  const prof=curProf();S.busy='gap';S.err='';S.prog=0;render();
+  try{
+    const r=await ai('gap',{orig:stripTags(S.orig),prof,jd:S.jd,lang:S.lang}),I=r.issues||{},L=v=>arr(v).map(str).filter(Boolean).slice(0,3);
+    S.gap={scores:normScores(r.scores),issues:{summary:L(I.summary),experience:S.orig.experience.map((_,i)=>L(arr(I.experience)[i])),skills:L(I.skills),profile:L(I.profile)}};
+  }catch(e){if(!(e&&e.code==='cancelled')){S.err=errText(e);S.errFor='gap'}}
+  S.busy=null;S.prog=0;render();save();
+}
+function r8(){
+  $('#gapBody').innerHTML='';
+  const paid=credits().downloaded>0,who=`${esc(S.acct.name)} (${esc(S.acct.wa)})`;
+  const devU=!paid&&S.srv&&S.srv.dev_used;
+  $('#usedBody').innerHTML=`<h2 class="h">${paid?'Akses sudah dipakai':'Analisis gratis sudah dipakai'}</h2>
+  <p class="sub">${devU?`Analisis gratis sudah dipakai di HP ini oleh akun lain. Masuk dengan akun yang dulu dipakai untuk melihat hasilnya lagi, atau lanjut Premium untuk CV baru.`:paid?`Akun ${who} sudah menyelesaikan satu CV: dibayar, ditulis ulang, dan diunduh. Satu pembayaran berlaku untuk satu CV.`:`Akun ${who} sudah memakai satu kali analisis. Untuk CV baru, lakukan pembayaran lebih dulu.`}</p>
+  ${S.cv&&S.after?'<button class="btn ghost" type="button" data-act="open" style="margin-top:0">Buka CV terakhir saya</button>':S.orig?'<button class="btn ghost" type="button" data-act="back" style="margin-top:0">Kembali ke CV saya</button>':''}
+  <span class="lbl">Ingin rewrite CV lagi?</span>${payHtml()}
+  <button class="licard" type="button" data-act="li" style="margin-top:18px"><span class="ln">in</span><span><b>Coba Rewrite LinkedIn</b><span>Cek nilai profil LinkedIn kamu, gratis</span></span></button>
+  <button class="btn link" type="button" data-act="logout" style="width:100%">Ganti akun</button>`;
+}
+function r9(){
+  const nm=(S.acct&&S.acct.name||'').trim().split(/\s+/)[0]||'',first=nm?nm.charAt(0).toUpperCase()+nm.slice(1).toLowerCase():'';
+  const files=DLF.length?`<div class="note" style="text-align:left;margin-top:16px">CV Anda sudah siap dalam 2 bahasa. Klik tombol di bawah untuk mengunduh masing-masing file.</div>${DLF.map((f,i)=>`<button class="btn${f.got?' ghost':''}" type="button" data-act="file" data-i="${i}" style="margin-top:10px">${f.got?'&#10003; ':''}Unduh CV ${f.lang==='en'?'English':'Bahasa Indonesia'} (${esc(f.name.split('.').pop().toUpperCase())})</button>`).join('')}`:'';
+  $('#thanksBody').innerHTML=`<div class="thanks"><div class="tkicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2 class="h" style="text-align:center">Terima kasih${first?', '+esc(first):''}</h2>
+  <p class="msg">Terima kasih telah mempercayakan CV Anda kepada kami. Semoga CV baru ini membuka pintu peluang dan membantu Anda meraih pekerjaan yang Anda impikan.</p>
+  <p class="msg">Kami menyiapkan dua versi, Bahasa Indonesia dan English, agar Anda siap melamar ke perusahaan lokal maupun internasional. Kami turut mendoakan yang terbaik untuk setiap langkah perjalanan karier Anda.</p>
+  <p class="msg sig">Salam hangat dan sukses selalu,<br>Tim CV Rewrite</p>${files}</div>
+  <button class="licard" type="button" data-act="li" style="margin-top:18px"><span class="ln">in</span><span><b>Samakan profil LinkedIn kamu</b><span>Cek nilai profil LinkedIn, gratis</span></span></button>
+  <button class="btn ghost" type="button" data-act="again" style="margin-top:8px">Kembali ke pratinjau</button>
+  <button class="btn link" type="button" data-act="done" style="width:100%">Selesai</button>`;
+}
+function bind078(){
+  $('#thanksBody').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='li')go(20);else if(a.dataset.act==='again')go(6);else if(a.dataset.act==='done')go(8);else if(a.dataset.act==='file'){const f=DLF[+a.dataset.i];if(f&&dl)dl.save({filename:f.name,data:f.blob}).then(()=>{f.got=true;if(!DLRep&&credits().active>0){DLRep=true;api('downloaded').then(r=>{S.srv=r}).catch(()=>{DLRep=false})}r9()}).catch(()=>{})}});
+  $('#lgBtn').addEventListener('click',login);
+  $('#pwBtn').addEventListener('click',async()=>{const v=$('#pwNew').value,m=$('#pwMsg');if(v.length<6){m.innerHTML='<div class="note bad">Kata sandi minimal 6 karakter.</div>';return}
+    $('#pwBtn').disabled=true;try{await api('change_password',{pin:v});$('#pwNew').value='';m.innerHTML='<div class="note">&#10003; Kata sandi sudah diganti. Pakai yang baru saat masuk berikutnya.</div>'}catch(e){m.innerHTML=`<div class="note bad">${esc(errText(e))}</div>`}$('#pwBtn').disabled=false});
+  $('#monBox').addEventListener('toggle',()=>{if($('#monBox').open&&!MON.users)monLoad()});
+  $('#monBtn').addEventListener('click',monLoad);
+  $('#monQ').addEventListener('input',monRender);$('#monD').addEventListener('change',()=>{$('#monDayWrap').hidden=$('#monD').value!=='pick';if($('#monD').value==='pick'&&!$('#monDay').value)$('#monDay').value=monDay(new Date());monRender()});$('#monDay').addEventListener('change',monRender);$('#monF').addEventListener('change',monRender);$('#monFu').addEventListener('change',monRender);
+  $('#monList').addEventListener('click',e=>{const sf=e.target.closest('[data-stf]');if(sf){$('#monF').value=sf.dataset.stf;monRender();return}const rp=e.target.closest('[data-reply]');if(rp){monReply(rp.dataset.reply,rp.dataset.st,rp.dataset.undo==='1');return}const f=e.target.closest('[data-fu]');if(f){monFu(f.dataset.fu,f.dataset.st);return}const b=e.target.closest('[data-reset]');if(!b)return;$('#admWa').value=b.dataset.reset;$('#admBox').open=true;$('#admBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('#admBtn').addEventListener('click',async()=>{const m=$('#admMsg');$('#admBtn').disabled=true;m.innerHTML='';
+    try{const r=await api('admin_reset',{wa:$('#admWa').value}),t=encodeURIComponent(`Halo kak ${r.name}, kata sandi akun CV Rewrite kakak sudah kami atur ulang. Kata sandi sementara: ${r.pin} . Silakan masuk di https://login.cvrewrite.my.id lalu ganti lewat menu "Ganti kata sandi".`);
+      m.innerHTML=`<div class="note"><span>Kata sandi sementara untuk <b>${esc(r.name)}</b> (${esc(r.wa)}): <b>${esc(r.pin)}</b></span></div><a class="btn wa" href="https://wa.me/${esc(r.wa)}?text=${t}" target="_blank" rel="noopener">Kirim ke pelanggan lewat WhatsApp</a>`}
+    catch(e){m.innerHTML=`<div class="note bad">${esc(errText(e))}</div>`}$('#admBtn').disabled=false});
+  $('#lgToggle').addEventListener('click',()=>{regMode=!regMode;$('#lgMsg').innerHTML='';r0()});
+  $('#lgForgot').addEventListener('click',()=>{const wa=normWa($('#lgWa').value),ok=wa.length>=10&&wa.length<=15;window.open('https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Halo, saya lupa kata sandi akun CV Rewrite'+(ok?' (nomor '+wa+')':'')+'. Mohon bantu atur ulang.'),'_blank','noopener')});
+  $('#s0').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+  $('#acctLine').addEventListener('click',e=>{if(e.target.closest('[data-act="logout"]'))logout()});
+  $('#gapBody').addEventListener('click',e=>{
+    const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
+    if(k==='cancel'&&ctl)ctl.abort();else if(k==='gap')gapAnalyze();
+    else if(k==='zoom'){
+      const ov=document.createElement('div');ov.className='zoomov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Pratinjau CV');
+      ov.innerHTML=`<div class="zbar"><span>Geser untuk melihat seluruh CV</span><button type="button" data-z="x">Tutup</button></div><div class="zsc"><div class="zpage">${cvHtml(S.orig,tpl(),S.accent,S.lang,false,S.gap.issues)}<div class="peekfog"></div><div class="peekcta">${$('.trialbox',$('#gapBody'))?`<a href="#" data-z="trial" data-act="trial">&#10024; Tulis Ulang Gratis</a>`:`<a href="#payArea" data-z="open">${LOCK}Buka Rewrite CV</a>`}</div></div></div>`;
+      const close=()=>{ov.remove();document.body.style.overflow=''};
+      ov.addEventListener('click',ev=>{const z=ev.target.closest('[data-z]');if(!z)return;ev.preventDefault();close();if(z.dataset.z==='trial'){rewriteTrial();return}if(z.dataset.z==='open'){const pa=$('#payArea');if(pa)pa.scrollIntoView({behavior:'smooth',block:'start'})}});
+      document.body.appendChild(ov);document.body.style.overflow='hidden';
+    }
+    else if(k==='peek'){e.preventDefault();const pa=$('#payArea');if(pa)pa.scrollIntoView({behavior:'smooth',block:'start'})}
+    else if(k==='check')checkPay($('#gapBody'));
+    else if(k==='claim')checkPay($('#gapBody'),$('#refId',$('#gapBody')).value.trim());
+    else if(k==='open5')go(5);
+    else if(k==='trial'){e.preventDefault();if(a.dataset.busy)return;a.dataset.busy='1';a.disabled=true;rewriteTrial()}
+    else if(k==='unlock')unlockTrial();
+    else if(k==='rw'){
+      a.disabled=true;
+      (credits().active?Promise.resolve():api('activate').then(r=>{S.srv=r})).then(rewrite).catch(err=>{S.err=errText(err);S.errFor='rw';render()});
+    }
+  });
+  $('#usedBody').addEventListener('click',e=>{
+    const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
+    if(k==='li')go(20);else if(k==='open')go(6);else if(k==='back')go(S.gap&&curProf()?7:3);else if(k==='logout')logout();
+    else if(k==='check')checkPay($('#usedBody'));
+    else if(k==='claim')checkPay($('#usedBody'),$('#refId',$('#usedBody')).value.trim());
+  });
+}
+
+/* ---------- Rewrite LinkedIn (langkah 20-25) ---------- */
+// alur mengikuti video Rewrite LinkedIn: kirim profil, cek nilai, pilih posisi, rewrite & edit, salin & pasang, pilih caramu
+const LYNK_LI=CFG.LYNK_LI_URL||'';
+const LIKEY='cvrewrite:li:v1';
+const LI0=()=>({url:'',src:'',raw:'',fname:'',pages:0,profile:null,lang:'id',scores:null,findings:[],prof:'',profOther:'',goal:'kerja',gap:null,out:null,sel:0,tab:'headline',job:0,olang:'id',done:{},closed:false});
+const LI=Object.assign(LI0(),{read:{state:'idle',p:0,msg:''},busy:null,err:'',errFor:'',errCode:''});
+const LIP=Object.keys(LI0());
+let liT=0;
+function liSave(){clearTimeout(liT);liT=setTimeout(()=>{try{const o={};LIP.forEach(k=>o[k]=LI[k]);localStorage.setItem(LIKEY,JSON.stringify(o))}catch(e){}},300)}
+function liRestore(){try{const o=JSON.parse(localStorage.getItem(LIKEY)||'null');if(o&&typeof o==='object')LIP.forEach(k=>{if(o[k]!==undefined)LI[k]=o[k]})}catch(e){}if(LI.raw)LI.read={state:'done',p:1,msg:''}}
+function liReset(){try{localStorage.removeItem(LIKEY)}catch(e){}Object.assign(LI,LI0(),{read:{state:'idle',p:0,msg:''},busy:null,err:'',errFor:'',errCode:''})}
+const liCred=()=>(S.srv&&S.srv.li)||{available:0,active:0,downloaded:0};
+const liPaid=()=>{const c=liCred();return !!(S.srv&&S.srv.is_admin)||c.available>0||c.active>0};
+const LIMET=[['headline','Headline'],['tentang','Tentang'],['pengalaman','Pengalaman'],['keahlian','Keahlian']];
+const LIW={headline:.25,tentang:.25,pengalaman:.3,keahlian:.2};
+const liNormSc=s=>{s=s||{};const o={};LIMET.forEach(([k])=>o[k]=clampN(s[k]));return o};
+const liTotal=sc=>sc?Math.round(LIMET.reduce((a,[k])=>a+LIW[k]*clampN(sc[k]),0)):0;
+const liProf=()=>LI.prof==='Lainnya'?(LI.profOther.trim()||''):LI.prof;
+const GOALS=[['kerja','Cari kerja'],['naik','Naik jabatan'],['klien','Cari klien']];
+const LIMAX={headline:220,about:2600};
+function liNormProfile(p){p=p||{};return{name:str(p.name),headline:str(p.headline),about:str(p.about),location:str(p.location),
+  experience:arr(p.experience).map(e=>({role:str(e.role),company:str(e.company),period:str(e.period),description:str(e.description)})),
+  education:arr(p.education).map(e=>({school:str(e.school),degree:str(e.degree),period:str(e.period)})),
+  skills:arr(p.skills).map(str).filter(Boolean)}}
+function liNormSide(o,n){o=o||{};const h=arr(o.headlines).map(str).filter(Boolean).slice(0,3);
+  return{headlines:h.length?h:[''],about:str(o.about),experience:Array.from({length:n},(_,i)=>{const e=arr(o.experience).at(i)||{};return{role:str(e.role),company:str(e.company),description:str(e.description)}}),skills:arr(o.skills).map(str).filter(Boolean).slice(0,15)}}
+const cvToText=cv=>[cv.name,cv.headline,cv.summary&&('RINGKASAN\n'+cv.summary),cv.experience.length&&('PENGALAMAN\n'+cv.experience.map(e=>`${e.role} - ${e.company} (${e.period})\n${e.bullets.map(b=>'- '+b).join('\n')}`).join('\n\n')),cv.education.length&&('PENDIDIKAN\n'+cv.education.map(e=>`${e.degree} - ${e.school} (${e.period})`).join('\n')),cv.skills.length&&('KEAHLIAN\n'+cv.skills.join(', '))].filter(Boolean).join('\n\n');
+function liRing(v){const C=2*Math.PI*62,col=v>=80?'var(--good)':v>=60?'var(--brand)':'var(--warn)';
+  return `<div class="gauge"><svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Skor ${v} dari 100"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}" transform="rotate(-90 75 75)"/><text x="75" y="82" text-anchor="middle" font-size="42" font-weight="800" fill="var(--fg)">${v}</text><text x="75" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">dari 100</text></svg></div>`}
+const liBars=sc=>LIMET.map(([k,l])=>{const v=sc[k],c=v>=80?'var(--good)':v>=60?'var(--brand)':'var(--warn)';return `<div class="metric"><span>${l}</span><div class="tr"><i style="width:${v}%;background:${c}"></i></div><b>${v}</b></div>`}).join('');
+const liVerdict=n=>n>=85?'Profil sudah kuat':n>=70?'Cukup, masih bisa naik':n>=50?'Profil masih sulit ditemukan rekruter':'Profil belum terbaca rekruter';
+function liErr(){return LI.err?errBox(LI.err)+(LI.errCode==='payment_required'?`<div id="payArea"><span class="lbl">Buka Rewrite LinkedIn</span>${liPayHtml()}</div>`:''):''}
+const liWait=(t,s)=>waitCard(t,s,true).replace('Aplikasi sedang membaca CV Anda','Aplikasi sedang membaca profil Anda');
+
+/* 20 kirim profil */
+function r20(){
+  const d=LI.read,b=$('#liB20'),url=LI.url||'',okUrl=/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[^\s/?#]+/i.test(url.trim());
+  let drop;
+  if(d.state==='reading')drop=`<div class="ic">…</div><strong>Membaca PDF...</strong><div class="bar"><i style="width:${Math.round(d.p*100)}%"></i></div>`;
+  else if(LI.src==='pdf'&&LI.raw)drop=`<div class="ic">&#10003;</div><strong>${esc(LI.fname||'PDF LinkedIn')}</strong><small>${LI.pages} halaman terbaca · ketuk untuk ganti</small>`;
+  else drop=`<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16"/></svg></div><strong>Unggah PDF profil LinkedIn</strong><small>Ketuk untuk memilih file</small>`;
+  const wa=encodeURIComponent(`Halo, saya ${S.acct?S.acct.name:''} (WA ${S.acct?S.acct.wa:''}) mau cek profil LinkedIn saya: ${url.trim()}`);
+  b.innerHTML=`<h2 class="h">Kirim profil LinkedIn kamu</h2><p class="sub">Kami baca, beri nilai, lalu tulis ulang agar mudah ditemukan rekruter.</p>
+  <div class="litut">
+    <div class="litut-hd"><span class="litut-tag">CARA 1 · PALING CEPAT</span><b>Simpan profil LinkedIn ke PDF</b><span>Hanya 3 langkah, sekitar 1 menit.</span></div>
+    <ol class="litut-st">
+      <li><b>Buka profil LinkedIn kamu di browser</b><span>Laptop, atau Chrome di HP. Tombol Simpan ke PDF tidak ada di aplikasi LinkedIn HP; di Chrome HP, aktifkan <b>Situs desktop</b> dari menu titik tiga.</span></li>
+      <li><b>Ketuk tombol Lainnya</b><span>Letaknya di bawah nama dan headline kamu. Di beberapa tampilan namanya <b>Sumber daya</b>.</span>
+        <div class="litut-mock" aria-hidden="true"><i class="m-btn">Terbuka untuk</i><i class="m-btn">Tambah bagian</i><i class="m-btn on">Lainnya</i></div></li>
+      <li><b>Pilih Simpan ke PDF</b><span>File PDF otomatis terunduh. Unggah file itu di bawah ini.</span>
+        <div class="litut-mock col" aria-hidden="true"><i>Kirim profil lewat pesan</i><i class="on">&#11015; Simpan ke PDF</i><i>Tentang profil ini</i></div></li>
+    </ol>
+    <label class="drop" id="liDrop" for="liFile" tabindex="0" style="margin-top:12px"><input id="liFile" type="file" accept=".pdf,application/pdf" hidden>${drop}</label>
+    ${d.state==='error'?`<div class="note bad">${esc(d.msg)}</div>`:''}
+  </div>
+  <span class="lbl">Cara 2 · Kirim link profil publik</span>
+  <label class="field" for="liUrl" style="margin:0">Link profil publik LinkedIn<input type="text" id="liUrl" inputmode="url" autocomplete="url" placeholder="linkedin.com/in/namakamu" value="${esc(url)}"></label>
+  <p class="tiny" style="margin:6px 0 0">Cari di profil: <b>Edit profil publik &amp; URL</b> (pojok kanan atas), lalu salin link-nya. Aplikasi belum bisa membaca link otomatis karena dibatasi LinkedIn, jadi link dikirim ke admin dan dibantu cek lewat WhatsApp.</p>
+  <a class="btn wa" id="liUrlBtn" href="https://wa.me/${WA_ADMIN}?text=${wa}" target="_blank" rel="noopener" style="margin-top:10px${okUrl?'':';opacity:.45;pointer-events:none'}" aria-disabled="${!okUrl}">Kirim link ke admin via WhatsApp</a>
+  <details class="paste" ${LI.src==='text'?'open':''}><summary>Cara 3 · Tempel teks profil</summary>
+  <textarea id="liTa" placeholder="Salin isi profil LinkedIn (headline, Tentang, Pengalaman, Keahlian) lalu tempel di sini..." style="min-height:130px;margin-bottom:10px">${LI.src==='text'?esc(LI.raw):''}</textarea></details>
+  ${S.orig?`<span class="lbl">Cara 4 · Belum punya profil LinkedIn?</span><button class="btn ghost" type="button" data-li="usecv" style="margin-top:0">${LI.src==='cv'?'&#10003; ':''}Susun dari CV saya (${esc(S.orig.name||'CV')})</button>`:''}
+  <div class="note" style="align-items:flex-start">Kami tidak pernah meminta kata sandi LinkedIn, dan tidak mengubah profilmu. Kamu sendiri yang menyalin hasilnya.</div>
+  <button class="btn" type="button" data-li="n20" id="liN20" ${LI.raw?'':'disabled'}>Cek Profil Saya, Gratis</button>`;
+}
+async function liIngest(f){
+  if(!f)return;
+  if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){LI.read={state:'error',p:0,msg:'Unggah file PDF dari LinkedIn, atau tempel teks profil.'};r20();return}
+  LI.read={state:'reading',p:0,msg:''};r20();
+  try{
+    const pdf=await pdfOpen(f);const t=await pdfText(pdf,p=>{LI.read.p=p;r20()});
+    if(wc(t)<20)throw new Error('Teks di PDF ini tidak terbaca. Pakai PDF dari tombol "Simpan ke PDF" di LinkedIn, atau tempel teks profil.');
+    liSetRaw(t,'pdf');LI.fname=f.name;LI.pages=pdf.numPages;LI.read={state:'done',p:1,msg:''};
+  }catch(e){LI.read={state:'error',p:0,msg:(e&&e.message)||'PDF tidak bisa dibaca.'}}
+  r20();liSave();
+}
+function liSetRaw(t,src){if(t!==LI.raw||src!==LI.src){LI.profile=null;LI.scores=null;LI.gap=null;LI.out=null;LI.err='';LI.done={};LI.closed=false}LI.raw=t;LI.src=src}
+
+/* 21 cek nilai */
+function r21(){
+  const b=$('#liB21');
+  if(LI.busy==='lia'){b.innerHTML=`<h2 class="h">Nilai profil</h2>`+liWait('Membaca profil LinkedIn kamu...','Menilai Headline, Tentang, Pengalaman, dan Keahlian dari sudut pandang rekruter.');return}
+  if(!LI.profile){b.innerHTML=`<h2 class="h">Nilai profil</h2>${liErr()}<button class="btn" type="button" data-li="ana">${LI.err?'Coba lagi':'Mulai cek nilai'}</button><button class="btn link" type="button" data-li="to20" style="width:100%">Ganti profil</button>`;return}
+  const tot=liTotal(LI.scores);
+  b.innerHTML=`<h2 class="h">Nilai profil</h2><p class="sub">${esc(liVerdict(tot))}</p>${liRing(tot)}
+  <span class="lbl">Nilai tiap bagian</span>${liBars(LI.scores)}
+  ${LI.findings.length?`<span class="lbl">Temuan utama</span><ul class="sug">${LI.findings.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+  <div style="margin:18px 0 6px;border:2px solid var(--brand);border-radius:14px;padding:14px 16px;background:var(--surface2)"><div style="font-weight:800;font-size:15px">Belum selesai. Ini baru nilai umum.</div><p style="margin:8px 0 0;font-size:13.5px;color:var(--muted)">Rekruter mencari profil berdasarkan posisi. Pilih posisi incaranmu, nanti bagian yang belum cocok kami tandai oranye, gratis.</p></div>
+  <button class="btn" type="button" data-li="to22">Lanjut: Pilih Posisi Incaran</button><button class="btn link" type="button" data-li="to20" style="width:100%">Ganti profil</button>`;
+}
+async function liAnalyze(){
+  if(!LI.raw)return;
+  LI.busy='lia';LI.err='';LI.errCode='';S.prog=0;render();
+  try{
+    const r=await ai('li_analyze',{raw:LI.raw.slice(0,60000),src:LI.src});
+    const p=liNormProfile(r&&r.profile);
+    if(!p.name&&!p.experience.length&&!p.about&&!p.headline)throw {message:'Isi profil tidak terbaca. Coba PDF lain atau tempel teks profil.'};
+    LI.profile=p;LI.lang=r.lang==='en'?'en':'id';LI.scores=liNormSc(r.scores);LI.findings=arr(r.findings).map(str).filter(Boolean).slice(0,5);LI.gap=null;LI.out=null;
+    await refreshMe().catch(()=>{});
+  }catch(e){if(!(e&&e.code==='cancelled')){LI.err=errText(e);LI.errFor='lia';LI.errCode=(e&&e.code)||''}}
+  LI.busy=null;render();liSave();
+}
+
+/* 22 posisi incaran, analisis, pratinjau terkunci */
+function liCardHtml(p,I){
+  const G=I||null,gn=l=>G&&l&&l.length?`<div class="gn">${l.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:'',wk=(l,h)=>G&&l&&l.length?`<mark class="wk">${h}</mark>`:h;
+  const ini=(p.name||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+  const exp=p.experience.map((x,i)=>{const gl=G&&arr(G.experience).at(i);return `<div class="lip-x"><b>${esc(x.role)}</b><small>${esc([x.company,x.period].filter(Boolean).join(' · '))}</small>${x.description?`<div class="lip-d">${wk(gl,esc(x.description))}</div>`:'<div class="lip-d empty">Belum ada deskripsi</div>'}${gn(gl)}</div>`}).join('');
+  return `<div class="lip"><div class="lip-cv"></div><div class="lip-av">${esc(ini)}</div>
+  <div class="lip-hd"><b>${esc(p.name)}</b><div class="lip-hl">${p.headline?wk(G&&G.headline,esc(p.headline)):'<span class="empty">Headline belum diisi</span>'}</div>${p.location?`<div class="lip-loc">${esc(p.location)}</div>`:''}${gn(G&&G.headline)}</div>
+  <div class="lip-s"><h4>Tentang</h4>${p.about?`<div class="lip-d">${wk(G&&G.about,esc(p.about))}</div>`:'<div class="lip-d empty">Bagian Tentang belum diisi</div>'}${gn(G&&G.about)}</div>
+  <div class="lip-s"><h4>Pengalaman</h4>${exp||'<div class="lip-d empty">Belum ada pengalaman</div>'}</div>
+  <div class="lip-s"><h4>Keahlian</h4><div class="lip-sk">${p.skills.map(s=>`<span>${wk(G&&G.skills,esc(s))}</span>`).join('')||'<span class="empty">Belum ada keahlian</span>'}</div>${gn(G&&G.skills)}</div></div>`;
+}
+function liPayHtml(){
+  const p=liProf(),t=encodeURIComponent(`Halo, saya ${S.acct.name} (WA ${S.acct.wa}) ingin Rewrite LinkedIn${p?' untuk posisi '+p:''}.`);
+  return `${LYNK_LI?`<a class="btn" href="${esc(LYNK_LI)}" target="_blank" rel="noopener">Bayar Rp49.000 via Lynk</a>`:''}
+  <a class="btn wa" href="https://wa.me/${WA_ADMIN}?text=${t}" target="_blank" rel="noopener">${LYNK_LI?'Hubungi kami via WhatsApp':'Bayar lewat WhatsApp admin'}</a>
+  <div class="note warn" style="align-items:flex-start">Saat membayar, pakai nomor WhatsApp yang sama dengan akun ini (${esc(S.acct.wa)}) agar pembayaran terdeteksi otomatis.</div>
+  <button class="btn ghost" type="button" data-li="check">Saya sudah bayar, periksa pembayaran</button><div id="liPayMsg"></div>
+  <details class="paste"><summary>Pembayaran belum terdeteksi?</summary><label class="field" for="liRef">Nomor pesanan Lynk<input type="text" id="liRef" autocomplete="off" spellcheck="false"></label><button class="btn ghost sm" type="button" data-li="claim" style="margin:10px 0 12px">Klaim pesanan</button></details>`;
+}
+function r22(){
+  const b=$('#liB22'),prof=liProf();
+  if(LI.busy==='lig'){b.innerHTML=`<h2 class="h">Analisis untuk ${esc(prof)}</h2>`+liWait('Mencocokkan profil dengan '+prof+'...','Menandai bagian yang belum cocok dengan posisi ini.');return}
+  if(LI.busy==='lirw'){b.innerHTML=`<h2 class="h">Rewrite profil</h2>`+liWait('Menulis ulang profil LinkedIn kamu...','Headline, Tentang, Pengalaman, dan Keahlian, dalam Bahasa Indonesia dan English.');return}
+  const key=prof+'|'+LI.goal,gap=LI.gap&&LI.gap.key===key?LI.gap:null;
+  let h=`<h2 class="h">Posisi apa yang kamu incar?</h2><p class="sub">Semua perbaikan disesuaikan dengan posisi itu.</p>
+  <div class="chips">${[...PROFS,'Lainnya'].map(p=>`<button type="button" class="chip" data-lp="${esc(p)}" aria-pressed="${LI.prof===p}">${p==='Lainnya'?'+ Lainnya':esc(p)}</button>`).join('')}</div>
+  <div ${LI.prof==='Lainnya'?'':'hidden'}><label class="field" for="liProfOther" style="margin-top:12px">Posisi lainnya<input type="text" id="liProfOther" value="${esc(LI.profOther)}" placeholder="Contoh: Social Media Specialist"></label></div>
+  <span class="lbl">Tujuan kamu</span><div class="chips">${GOALS.map(([k,l])=>`<button type="button" class="chip" data-lg="${k}" aria-pressed="${LI.goal===k}">${l}</button>`).join('')}</div>`;
+  if(!gap){h+=(LI.errFor==='lig'?liErr():'')+`<button class="btn" type="button" data-li="gap" ${prof?'':'disabled'} style="margin-top:20px">Cocokkan dengan posisi ini, gratis</button>`;b.innerHTML=h;return}
+  const I=gap.issues,n=[I.headline,I.about,...I.experience,I.skills].reduce((a,l)=>a+l.length,0),tot=liTotal(gap.scores);
+  h+=`<div class="cmp" style="margin-top:18px"><span>Skor untuk ${esc(prof)}</span><span class="n" style="color:${tot>=80?'var(--good)':'var(--warn)'}">${tot}<span style="color:var(--muted);font-size:13px"> / 100</span></span></div>
+  ${n?`<div class="note warn">${n} hal masih perlu diperbaiki agar profilmu mudah ditemukan rekruter.</div>`:''}`;
+  if(LI.out){h+=`<div class="note">&#10003; Profil sudah ditulis ulang</div><button class="btn" type="button" data-li="to23">Buka Hasil Rewrite</button>`}
+  else if(liPaid()){h+=(LI.errFor==='lirw'?liErr():'')+`<div class="note">${S.srv&&S.srv.is_admin?'Mode admin':'&#10003; Pembayaran Rewrite LinkedIn terdeteksi'}</div><button class="btn" type="button" data-li="rw">Rewrite Profil Saya</button>`}
+  else{h+=`<span class="lbl" style="margin-top:18px">Profilmu untuk posisi ${esc(prof)}</span><p class="tiny" style="margin:0">Bagian bertanda oranye belum cocok dengan posisi ini. Rewrite memperbaiki semuanya sekaligus.</p>
+    <div class="lipeek">${liCardHtml(LI.profile,I)}<div class="peekfog"></div><div class="peekcta"><a href="#payArea" data-li="peek">${LOCK}Buka Rewrite LinkedIn</a><span>${n} perbaikan siap dikerjakan</span></div></div>
+    <div id="payArea" style="scroll-margin-top:16px"><span class="lbl" style="margin-top:20px">Buka Rewrite LinkedIn</span>${liPayHtml()}</div>`}
+  h+=`<button class="btn link" type="button" data-li="regap" style="width:100%">Analisis ulang</button>`;
+  b.innerHTML=h;
+}
+async function liGap(){
+  const prof=liProf();if(!LI.profile||!prof)return;
+  LI.busy='lig';LI.err='';LI.errFor='';S.prog=0;render();
+  try{
+    const r=await ai('li_gap',{profile:LI.profile,prof,goal:LI.goal,lang:LI.lang}),I=(r&&r.issues)||{},L=v=>arr(v).map(str).filter(Boolean).slice(0,3);
+    LI.gap={key:prof+'|'+LI.goal,scores:liNormSc(r.scores),issues:{headline:L(I.headline),about:L(I.about),experience:LI.profile.experience.map((_,i)=>L(arr(I.experience).at(i))),skills:L(I.skills)}};
+    await refreshMe().catch(()=>{});
+  }catch(e){if(!(e&&e.code==='cancelled')){LI.err=errText(e);LI.errFor='lig';LI.errCode=(e&&e.code)||''}}
+  LI.busy=null;render();liSave();
+}
+async function liRewrite(){
+  LI.busy='lirw';LI.err='';LI.errFor='';S.prog=0;render();
+  try{
+    const n=LI.profile.experience.length;
+    const r=await ai('li_rewrite',{profile:LI.profile,prof:liProf(),goal:LI.goal,issues:LI.gap?LI.gap.issues:{}});
+    const out={id:liNormSide(r&&r.id,n),en:liNormSide(r&&r.en,n),scores:liNormSc(r&&r.scores),notes:arr(r&&r.notes).map(str).filter(Boolean)};
+    if(!out.id.headlines[0]&&!out.id.about)throw {message:'Hasil rewrite belum lengkap. Silakan coba lagi.'};
+    if(!out.en.headlines[0]&&!out.en.about)out.en=clone(out.id);
+    LI.out=out;LI.sel=0;LI.tab='headline';LI.job=0;LI.olang=LI.lang==='en'?'en':'id';LI.done={};LI.closed=false;
+    await refreshMe().catch(()=>{});
+    LI.busy=null;liSave();go(23);return;
+  }catch(e){if(!(e&&e.code==='cancelled')){LI.err=errText(e);LI.errFor='lirw';LI.errCode=(e&&e.code)||''}}
+  LI.busy=null;render();liSave();
+}
+async function liCheck(ref){
+  const m=$('#liPayMsg');if(m)m.innerHTML='<div class="note warn">Memeriksa pembayaran...</div>';
+  try{
+    S.srv=ref?await api('claim',{ref_id:ref}):await api('me');
+    if(liPaid()){toast('Pembayaran terdeteksi');LI.err='';LI.errFor='';render();return}
+    if(m)m.innerHTML='<div class="note warn">Pembayaran Rewrite LinkedIn belum terdeteksi. Biasanya masuk dalam 1 menit. Coba lagi sebentar, atau klaim dengan nomor pesanan.</div>';
+  }catch(e){if(m)m.innerHTML=`<div class="note bad">${esc(errText(e))}</div>`}
+}
+
+/* 23 rewrite dan edit */
+const LITABS=[['headline','Headline'],['tentang','Tentang'],['pengalaman','Pengalaman'],['keahlian','Keahlian']];
+const liOlang=()=>`<div class="tabs" role="tablist" style="max-width:240px;margin:12px 0 0">${[['id','Indonesia'],['en','English']].map(([k,l])=>`<button type="button" role="tab" data-ol="${k}" aria-selected="${LI.olang===k}">${l}</button>`).join('')}</div>`;
+const liCnt=(n,max,id)=>`<div class="cnt${n>max?' over':''}" id="${id}">${n} / ${max} karakter${n>max?' · terlalu panjang untuk LinkedIn':''}</div>`;
+function r23(){
+  const b=$('#liB23');if(!LI.out)return;
+  if(LI.busy==='lirg'){b.innerHTML=`<h2 class="h">Rewrite dan edit</h2>`+liWait('Membuat versi baru...','Bagian ini ditulis ulang dengan sudut pandang berbeda.');return}
+  const o=LI.out[LI.olang],p=LI.profile,I=LI.gap?LI.gap.issues:{headline:[],about:[],experience:[],skills:[]};
+  let h=`<h2 class="h">Rewrite dan edit</h2><p class="sub">Bandingkan sebelum dan sesudah, lalu edit sendiri kapan saja.</p>
+  <div class="tabs" role="tablist">${LITABS.map(([k,l])=>`<button type="button" role="tab" data-lt="${k}" aria-selected="${LI.tab===k}">${l}</button>`).join('')}</div>${liOlang()}`;
+  const before=t=>`<div class="ba before"><div class="t">Sebelum</div>${t?esc(t):'<span class="empty">Kosong</span>'}</div>`;
+  if(LI.tab==='headline'){
+    if(LI.sel>=o.headlines.length)LI.sel=0;
+    h+=issHtml(I.headline)+before(p.headline)+`<span class="lbl">Pilih satu headline</span>${o.headlines.map((x,i)=>`<button type="button" class="hopt" data-hs="${i}" aria-pressed="${LI.sel===i}"><b style="font-size:11px;letter-spacing:.06em;color:var(--muted)">PILIHAN ${i+1}</b><br>${esc(x)}</button>`).join('')}
+    <div class="ba after"><div class="t">Headline terpilih · bisa diedit</div><textarea data-le="headline" style="min-height:90px">${esc(o.headlines[LI.sel]||'')}</textarea>${liCnt((o.headlines[LI.sel]||'').length,LIMAX.headline,'liCnt')}</div>`;
+  }else if(LI.tab==='tentang'){
+    h+=issHtml(I.about)+before(p.about)+`<div class="ba after"><div class="t">Sesudah · ${esc(liProf())}</div><textarea data-le="about" style="min-height:260px">${esc(o.about)}</textarea>${liCnt(o.about.length,LIMAX.about,'liCnt')}</div>`;
+  }else if(LI.tab==='pengalaman'){
+    if(!p.experience.length)h+='<p class="sub" style="margin-top:16px">Tidak ada pengalaman yang terbaca di profil ini.</p>';
+    else{
+      if(LI.job>=p.experience.length)LI.job=0;
+      h+=`<div class="chips" style="margin-top:14px">${p.experience.map((e,i)=>`<button type="button" class="chip" data-lj="${i}" aria-pressed="${LI.job===i}">${esc((e.role||'Pengalaman '+(i+1)).slice(0,26))}</button>`).join('')}</div>`
+      +issHtml(arr(I.experience).at(LI.job)||[])+before(p.experience[LI.job].description)
+      +`<div class="ba after"><div class="t">Sesudah · ${esc(o.experience[LI.job].role||p.experience[LI.job].role)}</div><textarea data-le="exp" style="min-height:170px">${esc(o.experience[LI.job].description)}</textarea><div class="tiny" style="margin-top:6px">Satu poin per baris.</div></div>`;
+    }
+  }else{
+    h+=issHtml(I.skills)+before(p.skills.join(', '))+`<div class="ba after"><div class="t">Sesudah · urut dari paling relevan</div><textarea data-le="skills" style="min-height:110px">${esc(o.skills.join(', '))}</textarea><div class="tiny" style="margin-top:6px" id="liCnt">${o.skills.length} keahlian · pisahkan dengan koma</div></div>`;
+  }
+  const ph=countPH([o.headlines[LI.sel]||'',o.about,...o.experience.map(e=>e.description)].join('\n'));
+  h+=(ph?`<div class="note warn" style="align-items:flex-start">Masih ada ${ph} penanda [ ] (oranye) di versi ${LI.olang==='en'?'English':'Indonesia'}. Isi dengan angka asli sebelum ditempel ke LinkedIn.</div>`:'')
+  +(LI.errFor==='lirg'?errBox(LI.err):'')
+  +`<div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-li="regen">Buat ulang bagian ini</button><button class="btn" type="button" data-li="to24">Lanjut: Salin ke LinkedIn</button></div>`;
+  b.innerHTML=h;
+}
+function liEdit(el){
+  const o=LI.out[LI.olang],v=el.value,c=$('#liCnt');
+  if(el.dataset.le==='headline'){o.headlines[LI.sel]=v;if(c){c.outerHTML=liCnt(v.length,LIMAX.headline,'liCnt')}const hb=$(`[data-hs="${LI.sel}"]`);if(hb)hb.lastChild.textContent=v}
+  else if(el.dataset.le==='about'){o.about=v;if(c)c.outerHTML=liCnt(v.length,LIMAX.about,'liCnt')}
+  else if(el.dataset.le==='exp'){o.experience[LI.job].description=v}
+  else{o.skills=v.split(',').map(s=>s.trim()).filter(Boolean);if(c)c.textContent=o.skills.length+' keahlian · pisahkan dengan koma'}
+  liSave();
+}
+async function liRegen(){
+  const t=LI.tab,part=t==='headline'?'headline':t==='tentang'?'about':t==='keahlian'?'skills':'exp',O=LI.out;
+  const cur=part==='headline'?{id:O.id.headlines,en:O.en.headlines}:part==='about'?{id:O.id.about,en:O.en.about}:part==='skills'?{id:O.id.skills,en:O.en.skills}:{id:O.id.experience[LI.job].description,en:O.en.experience[LI.job].description};
+  LI.busy='lirg';LI.err='';LI.errFor='';S.prog=0;render();
+  try{
+    const r=await ai('li_regen',{part,job:LI.job,profile:LI.profile,cur,prof:liProf(),goal:LI.goal});
+    for(const lg of ['id','en']){
+      const v=r&&r[lg],o=O[lg];if(v==null)continue;
+      if(part==='headline'){const h=arr(v).map(str).filter(Boolean).slice(0,3);if(h.length)o.headlines=h}
+      else if(part==='about'){if(str(v))o.about=str(v)}
+      else if(part==='skills'){const k=arr(v).map(str).filter(Boolean);if(k.length)o.skills=k.slice(0,15)}
+      else if(str(v))o.experience[LI.job].description=str(v);
+    }
+    if(part==='headline')LI.sel=0;toast('Versi baru dibuat');
+  }catch(e){if(!(e&&e.code==='cancelled')){LI.err=errText(e);LI.errFor='lirg'}}
+  LI.busy=null;render();liSave();
+}
+
+/* 24 salin dan pasang */
+const liSlug=n=>String(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+function liItems(){
+  const o=LI.out[LI.olang],en=LI.olang==='en';
+  return [
+    {k:'headline',t:'Headline',s:'Klik ikon pensil di kolom perkenalan (di bawah nama), tempel di Headline.',copy:o.headlines[LI.sel]||''},
+    {k:'about',t:'Tentang',s:'Di bagian Tentang, klik ikon pensil lalu tempel.',copy:o.about},
+    {k:'exp',t:'Pengalaman',s:'Buka tiap pengalaman, klik ikon pensil, tempel di Deskripsi. Satu per satu.',jobs:o.experience},
+    {k:'skills',t:'Keahlian',s:`Tambahkan bagian Keahlian, masukkan ${o.skills.length} keahlian disarankan satu per satu.`,copy:o.skills.join('\n')},
+    {k:'photo',t:'Foto dan banner',s:'Foto wajah jelas, latar polos, berpakaian rapi. Banner sederhana sesuai bidangmu.'},
+    {k:'url',t:'Tautan profil',s:`Edit profil publik & URL, ganti menjadi linkedin.com/in/${liSlug(LI.profile.name)||'namakamu'}`,copy:'linkedin.com/in/'+(liSlug(LI.profile.name)||'namakamu')}
+  ].map(x=>(x.en=en,x));
+}
+function r24(){
+  const b=$('#liB24');if(!LI.out)return;
+  const it=liItems(),dn=it.filter(x=>LI.done[x.k]).length;
+  b.innerHTML=`<h2 class="h">Salin, tempel, centang</h2><p class="sub">Buka LinkedIn di tab lain, lalu salin satu per satu. Centang yang sudah selesai.</p>${liOlang()}
+  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-top:14px"><span>${dn} dari ${it.length} selesai</span><span style="color:var(--muted)">${LI.olang==='en'?'Versi English':'Versi Indonesia'}</span></div>
+  <div class="bar" style="margin-top:6px"><i style="width:${Math.round(dn/it.length*100)}%;background:var(--good)"></i></div>
+  ${it.map(x=>`<div class="ck${LI.done[x.k]?' on':''}"><button type="button" class="bx" data-ck="${x.k}" aria-pressed="${!!LI.done[x.k]}" aria-label="Tandai ${esc(x.t)} selesai">${LI.done[x.k]?'&#10003;':''}</button><div class="tx"><b>${esc(x.t)}</b><span>${esc(x.s)}</span>${x.jobs?`<div class="chips" style="margin-top:8px">${x.jobs.map((j,i)=>`<button type="button" class="chip" data-cpj="${i}">Salin ${esc((j.role||'Pengalaman '+(i+1)).slice(0,22))}</button>`).join('')}</div>`:''}</div>${x.copy!=null?`<button type="button" class="btn ghost sm" data-cp="${x.k}">Salin</button>`:''}</div>`).join('')}
+  <button class="btn" type="button" data-li="fin" style="margin-top:18px">Selesai</button><button class="btn link" type="button" data-li="to23" style="width:100%">Kembali edit</button>`;
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();return ok;
+}
+
+/* 25 pilih caramu + profil siap */
+function r25(){
+  const b=$('#liB25');if(!LI.out)return;
+  const t0=liTotal(LI.scores),t1=liTotal(LI.out.scores),hl=LI.out[LI.olang].headlines[LI.sel]||'',cvh=S.cv&&S.after?S.cv.headline:'';
+  const w=encodeURIComponent(`Halo, saya ${S.acct.name} (WA ${S.acct.wa}) mau konsultasi profil LinkedIn${liProf()?' untuk posisi '+liProf():''}.`);
+  b.innerHTML=`<h2 class="h">Pilih cara melanjutkan</h2><p class="sub">Edit sendiri, atau konsultasikan langsung.</p>
+  <div class="way"><b>Edit sendiri</b><p>Ubah semua bagian langsung di aplikasi, sesering yang kamu mau.</p><button class="btn ghost sm" type="button" data-li="to23">Buka editor</button></div>
+  <div class="way pro"><b>Review Profesional</b><p>Profilmu diperiksa dan dirapikan langsung bersama praktisi HR.</p><a class="btn wa sm" href="https://wa.me/${WA_ADMIN}?text=${w}" target="_blank" rel="noopener" style="display:inline-flex">Konsultasikan</a></div>
+  <span class="lbl" style="margin-top:24px">Profil sudah siap</span>
+  <div class="big"><s>${t0}</s><span style="color:var(--muted)">&#8594;</span><b>${t1}</b><span class="tiny">skor profil</span></div>
+  <p class="tiny" style="text-align:center;margin:0">Skor sesudah adalah perkiraan aplikasi dengan penilaian yang sama.</p>
+  <span class="lbl">Samakan CV-mu supaya rekruter melihat cerita yang sama</span>
+  <div class="pair"><div><small>LINKEDIN</small>${esc(hl)}</div><div><small>CV</small>${cvh?esc(cvh):'<span class="empty">Belum ada CV hasil rewrite</span>'}</div></div>
+  <button class="btn" type="button" data-li="tocv" style="margin-top:14px">${cvh?'Buka CV Saya':'Rewrite CV Saya'}</button>`;
+}
+
+function bindLi(){
+  [20,21,22,23,24,25].forEach(n=>{
+    const box=$('#liB'+n);
+    box.addEventListener('click',async e=>{
+      const a=e.target.closest('[data-li],[data-act],[data-lp],[data-lg],[data-lt],[data-ol],[data-hs],[data-lj],[data-ck],[data-cp],[data-cpj]');if(!a)return;
+      const d=a.dataset;
+      if(d.act==='cancel'){if(ctl)ctl.abort();return}
+      if(d.lp){LI.prof=d.lp;render();liSave();if(d.lp==='Lainnya'){const i=$('#liProfOther');if(i)i.focus()}return}
+      if(d.lg){LI.goal=d.lg;render();liSave();return}
+      if(d.lt){LI.tab=d.lt;LI.err='';LI.errFor='';render();liSave();return}
+      if(d.ol){LI.olang=d.ol;render();liSave();return}
+      if(d.hs){LI.sel=+d.hs;render();liSave();return}
+      if(d.lj){LI.job=+d.lj;render();liSave();return}
+      if(d.ck){LI.done[d.ck]=!LI.done[d.ck];render();liSave();return}
+      if(d.cp){const x=liItems().find(i=>i.k===d.cp);if(x&&await copyText(x.copy)){LI.done[x.k]=true;toast(x.t+' disalin');render();liSave()}else toast('Gagal menyalin. Tekan lama teksnya untuk menyalin manual.');return}
+      if(d.cpj){const j=LI.out[LI.olang].experience[+d.cpj];if(j&&await copyText(j.description))toast('Pengalaman disalin');else toast('Gagal menyalin.');return}
+      const k=d.li;
+      if(k==='usecv'&&S.orig){liSetRaw(cvToText(S.orig),'cv');LI.fname='';LI.pages=0;render();liSave()}
+      else if(k==='n20')go(21);
+      else if(k==='to20')go(20);
+      else if(k==='ana')liAnalyze();
+      else if(k==='to22')go(22);
+      else if(k==='gap'||k==='regap'){LI.gap=null;liGap()}
+      else if(k==='peek'){e.preventDefault();const pa=$('#payArea');if(pa)pa.scrollIntoView({behavior:'smooth',block:'start'})}
+      else if(k==='check')liCheck();
+      else if(k==='claim'){const r=$('#liRef');liCheck(r?r.value.trim():'')}
+      else if(k==='rw'){a.disabled=true;(liCred().active||(S.srv&&S.srv.is_admin)?Promise.resolve():api('activate',{product:'linkedin'}).then(r=>{S.srv=r})).then(liRewrite).catch(err=>{LI.err=errText(err);LI.errFor='lirw';render()})}
+      else if(k==='to23')go(23);
+      else if(k==='regen')liRegen();
+      else if(k==='to24')go(24);
+      else if(k==='fin'){if(!LI.closed&&liCred().active>0&&!(S.srv&&S.srv.is_admin)){api('downloaded',{product:'linkedin'}).then(r=>{S.srv=r}).catch(()=>{})}LI.closed=true;liSave();go(25)}
+      else if(k==='tocv')go(S.cv&&S.after?6:1);
+    });
+  });
+  $('#liB20').addEventListener('change',e=>{if(e.target.id==='liFile'){const f=e.target.files[0];e.target.value='';liIngest(f)}});
+  $('#liB20').addEventListener('keydown',e=>{if(e.target.id==='liDrop'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('#liFile').click()}});
+  $('#liB20').addEventListener('input',e=>{if(e.target.id==='liUrl'){LI.url=e.target.value;const v=LI.url.trim(),ok=/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[^\s/?#]+/i.test(v),a=$('#liUrlBtn');if(a){a.style.opacity=ok?'':'.45';a.style.pointerEvents=ok?'':'none';a.setAttribute('aria-disabled',String(!ok));a.href=`https://wa.me/${WA_ADMIN}?text=`+encodeURIComponent(`Halo, saya ${S.acct.name} (WA ${S.acct.wa}) mau cek profil LinkedIn saya: ${v}`)}liSave();return}if(e.target.id==='liTa'){const v=e.target.value;if(v.trim())liSetRaw(v,'text');else if(LI.src==='text')liSetRaw('','');LI.fname='';$('#liN20').disabled=!LI.raw;liSave()}});
+  $('#liB22').addEventListener('input',e=>{if(e.target.id==='liProfOther'){LI.profOther=e.target.value;const g=$('[data-li="gap"]');if(g)g.disabled=!liProf();liSave()}});
+  $('#liB23').addEventListener('input',e=>{if(e.target.dataset.le)liEdit(e.target)});
+}
+
+/* ---------- init ---------- */
+function init(){
+  restore();liRestore();
+  bind1();bind2();bind3();bind4();bind5();bind6();bind078();bindLi();
+  if(S.raw&&(S.sample||S.names==='Teks ditempel'))$('#pasteTa').value=S.raw;
+  $('#jd').value=S.jd;$('#profCustom').value=S.profOther;
+  $('.nav').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const k=b.dataset.nav;go(k==='home'?1:k==='score'?3:k==='save'?6:(S.after?5:S.gap?7:4))});
+  initCaps();
+  if(!SB||!ANON){go(0);$('#lgMsg').innerHTML='<div class="note bad">Konfigurasi belum diisi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di config.js.</div>';return}
+  // dari landing page (?daftar): pengunjung baru langsung melihat formulir Daftar, bukan Masuk
+  let wantReg=false;try{wantReg=/[?&]daftar(=|&|$)/.test(location.search)}catch(e){}
+  try{if(/[?&]li=1(&|$)/.test(location.search))sessionStorage.setItem('cvr:li','1')}catch(e){}
+  if(!sess&&wantReg){regMode=true;r0()}
+  // sesi lama yang sudah kedaluwarsa: tetap tampilkan formulir Daftar bila datang dari landing page
+  if(sess)refreshMe().then(()=>{if(S.wa!==S.acct.wa){resetDraft();S.wa=S.acct.wa}enter()}).catch(()=>{if(wantReg){regMode=true;r0()}go(0)});else go(0);
+}
+init();
+})();
+</script>
+</body></html>
