@@ -5,7 +5,7 @@ name: Deploy backend Supabase
 on:
   push:
     branches: [main]
-    paths: ['supabase/functions/**', 'supabase/config.toml']
+    paths: ['supabase/functions/**', 'supabase/config.toml', '.github/workflows/deploy-supabase.yml']
   workflow_dispatch:
     inputs:
       fungsi:
