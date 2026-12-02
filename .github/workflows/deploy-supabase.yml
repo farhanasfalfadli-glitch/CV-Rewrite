@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       fungsi:
-        description: 'Nama fungsi yang mau di-deploy ulang (mis. api)'
+        description: 'Nama fungsi yang mau di-deploy, pisahkan dengan spasi (mis. api track)'
         required: true
 
 concurrency:
@@ -52,6 +52,6 @@ jobs:
           for f in ${{ steps.pilih.outputs.list }}; do
             if [ -f "supabase/functions/$f/index.ts" ]; then
               echo "== deploy $f"
-              supabase functions deploy "$f" --project-ref "$PROJECT_REF" --no-verify-jwt --use-api
+              supabase functions deploy "$f" --project-ref "$PROJECT_REF" --no-verify-jwt --use-api --yes
             fi
           done
