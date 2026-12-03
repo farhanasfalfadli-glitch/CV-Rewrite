@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
       case 'admin_users': return J(await adminUsers(acc));
       case 'admin_fu': return J(await adminFu(acc, b));
       case 'admin_fu_reply': return J(await adminFuReply(acc, b));
-      case 'downloaded': if (!acc.is_admin) await db.from('credits').update({ status: 'downloaded', downloaded_at: new Date().toISOString() }).eq('account_id', acc.id).eq('product', b.product === 'linkedin' ? 'linkedin' : 'cv').eq('status', 'active'); return J(await me(acc));
+      case 'downloaded': if (!acc.is_admin) await db.from('credits').update({ status: 'downloaded', downloaded_at: new Date().toISOString(), ...dlPick(b) }).eq('account_id', acc.id).eq('product', b.product === 'linkedin' ? 'linkedin' : 'cv').eq('status', 'active'); return J(await me(acc));
       case 'ai': return J({ result: await ai(acc, b) });
       case 'trial_unlock': return J(await trialUnlock(acc));
       default: throw new E(400, 'bad_action', 'Aksi tidak dikenal.');
@@ -149,6 +149,15 @@ async function adminReset(acc: any, b: any) {
   if (error) { console.error('admin_reset', error.message); throw new E(500, 'server', 'Kata sandi belum bisa diatur ulang. Coba lagi.'); }
   console.log('admin_reset', acc.wa, '->', t.wa);
   return { ok: true, name: t.name, wa: t.wa, pin };
+}
+// pilihan tampilan CV saat diunduh (template, warna, foto, format) untuk melihat template mana yang paling dipakai
+function dlPick(b: any) {
+  const o: Record<string, unknown> = {};
+  if (typeof b.tpl === 'string' && /^[a-z]{2,12}$/.test(b.tpl)) o.tpl = b.tpl;
+  if (typeof b.accent === 'string' && /^#[0-9a-fA-F]{6}$/.test(b.accent)) o.accent = b.accent.toUpperCase();
+  if (typeof b.photo === 'boolean') o.photo = b.photo;
+  if (typeof b.fmt === 'string' && /^(pdf|png|jpg|html|docx|txt)$/.test(b.fmt)) o.fmt = b.fmt;
+  return o;
 }
 // daftar pelanggan untuk admin: posisi tiap orang di alur aplikasi
 async function adminUsers(acc: any) {
