@@ -1534,7 +1534,28 @@ function r0(){
     +MET.map(([k,l])=>{const v=sc[k],c=v>=80?'var(--good)':v>=65?'var(--brand)':'var(--warn)';return `<div class="metric"><span>${l}</span><div class="tr"><i style="width:${v}%;background:${c}"></i></div><b>${v}</b></div>`}).join('')
     +`<span class="lbl">Contoh saran</span><ul class="sug"><li>Tambahkan angka hasil kerja di setiap pengalaman</li><li>Masukkan kata kunci posisi yang dilamar</li></ul>`}
 }
+// link follow up dari agen antrean: /?fu=<wa>&st=<tahap>&n=<follow up ke-berapa>
+// dibuka admin: follow up dicatat seperti tombol "Follow up" di dashboard, lalu WhatsApp dibuka dengan template MONMSG
+function fuTake(){try{const q=new URLSearchParams(location.search),wa=normWa(q.get('fu')||''),st=q.get('st')||'',n=+q.get('n');if(!q.has('fu'))return;history.replaceState(null,'',location.pathname);if(wa.length>=10&&wa.length<=15&&MONMSG[st]&&n>=1&&n<=3)sessionStorage.setItem('cvr:fu',JSON.stringify({wa,st,n}))}catch(e){}}
+async function fuGo(){
+  let p=null;try{p=JSON.parse(sessionStorage.getItem('cvr:fu')||'null');sessionStorage.removeItem('cvr:fu')}catch(e){}
+  if(!p)return;
+  if(!(S.srv&&S.srv.is_admin)){toast('Link follow up hanya bisa dipakai akun admin.');return}
+  toast('Mencatat follow up...');
+  try{
+    const us=(await api('admin_users')).users||[];MON.users=us;
+    const u=us.find(x=>x.wa===p.wa);
+    if(!u){toast('Pelanggan tidak ditemukan.');return}
+    // tahap berubah (mis. sudah bayar): template lama tidak cocok lagi, jadi tidak dikirim
+    if(u.stage!==p.st){toast(monFirst(u.name)+' sudah pindah tahap. Follow up dibatalkan, cek dashboard.');return}
+    // dibuka dua kali: tidak dicatat dua kali
+    if((u.fu||0)<p.n){const r=await api('admin_fu',{wa:p.wa,stage:p.st});u.fu=r.fu;u.fu_at=r.fu_at}
+    const msg=(MONMSG[p.st]||[])[p.n-1]||'';
+    location.href='https://wa.me/'+p.wa+'?text='+encodeURIComponent(msg.replace('{n}',monFirst(u.name)));
+  }catch(e){toast('Follow up belum tercatat: '+errText(e))}
+}
 function enter(){
+  setTimeout(fuGo,0);
   const c=credits();
   // datang dari landing page LinkedIn (?li=1): langsung ke menu Rewrite LinkedIn
   let li=false;try{li=sessionStorage.getItem('cvr:li')==='1';if(li)sessionStorage.removeItem('cvr:li')}catch(e){}
@@ -2018,7 +2039,7 @@ function bindLi(){
 
 /* ---------- init ---------- */
 function init(){
-  restore();liRestore();
+  fuTake();restore();liRestore();
   bind1();bind2();bind3();bind4();bind5();bind6();bind078();bindLi();
   if(S.raw&&(S.sample||S.names==='Teks ditempel'))$('#pasteTa').value=S.raw;
   $('#jd').value=S.jd;$('#profCustom').value=S.profOther;
