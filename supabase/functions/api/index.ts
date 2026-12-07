@@ -371,18 +371,30 @@ function repairJson(t: string) {
   }
   return o.replace(/,(\s*[}\]])/g, '$1');
 }
-function parseJson(t: string) {
+// tutup string/kurung yang tertinggal di akhir jawaban (model kadang lupa menulis "}" terakhir)
+function closeJson(t: string) {
+  const st: string[] = []; let inStr = false, esc = false;
+  for (const ch of t) {
+    if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+    if (ch === '"') inStr = true; else if (ch === '{') st.push('}'); else if (ch === '[') st.push(']'); else if (ch === '}' || ch === ']') st.pop();
+  }
+  let o = t + (inStr ? '"' : '');
+  o = o.replace(/[,:\s]+$/, '');
+  return o + st.reverse().join('');
+}
+function parseJson(t: string, close = false) {
   const s = String(t ?? '').replace(/<think>[\s\S]*?<\/think>/gi, '');
   const cands = [s, (s.match(/```(?:json)?\s*([\s\S]*?)```/) ?? [])[1], s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)];
   for (const c of cands) { if (!c) continue; try { return JSON.parse(c); } catch { /* next */ } }
   for (const c of cands) { if (!c) continue; try { return JSON.parse(repairJson(c)); } catch { /* next */ } }
+  if (close && s.includes('{')) { try { return JSON.parse(closeJson(repairJson(s.slice(s.indexOf('{'))))); } catch { /* gagal */ } }
   return null;
 }
 // ringkasan bentuk jawaban yang gagal dibaca, tanpa isi CV (untuk diagnosa di log)
 const shape = (t: string) => { const s = String(t ?? ''); let b = 0; for (const ch of s) { if (ch === '{') b++; else if (ch === '}') b--; } return `len=${s.length} brace=${b} start=${JSON.stringify(s.slice(0, 1))}`; };
 
 // Satu panggilan ke satu model Pecut. Melempar Skip bila model ini gagal; pemanggil memutuskan lanjut ke model berikutnya.
-async function pecut(model: string, prompt: string, images: string[], ms: number): Promise<string> {
+async function pecut(model: string, prompt: string, images: string[], ms: number, stop?: AbortSignal): Promise<string> {
   const content: any[] = images.map((d) => ({ type: 'image_url', image_url: { url: `data:image/jpeg;base64,${d}` } }));
   content.push({ type: 'text', text: prompt });
   let r: Response;
@@ -390,9 +402,12 @@ async function pecut(model: string, prompt: string, images: string[], ms: number
     r = await fetch(`${PBASE}/chat/completions`, {
       method: 'POST', headers: { 'authorization': `Bearer ${PKEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({ model, max_tokens: 8000, messages: [{ role: 'user', content }] }),
-      signal: AbortSignal.timeout(ms),
+      signal: stop ? AbortSignal.any([AbortSignal.timeout(ms), stop]) : AbortSignal.timeout(ms),
     });
-  } catch (e) { console.error('pecut', model, 'network', (e as Error).name); throw new Skip(false, false, 'network'); }
+  } catch (e) {
+    if (stop?.aborted) throw new Skip(false, false, 'cancelled'); // kalah balapan: model lain sudah menjawab
+    console.error('pecut', model, 'network', (e as Error).name); throw new Skip(false, false, 'network');
+  }
   if (r.status === 401 || r.status === 403) { console.error('pecut', model, r.status, (await r.text()).slice(0, 200)); throw new Skip(true, false, 'auth'); }
   if (r.status === 429) { console.error('pecut', model, 429); throw new Skip(false, true, 'busy'); }
   if (!r.ok) {
@@ -407,6 +422,16 @@ async function pecut(model: string, prompt: string, images: string[], ms: number
   return String(cd.message?.content ?? '');
 }
 
+// jeda sebelum model cadangan ikut dijalankan (ms). Langkah dengan jawaban pendek diberi jeda lebih singkat.
+const HEDGE: Record<string, number> = { analyze: 25_000, gap: 20_000, template: 20_000, li_analyze: 25_000, li_gap: 20_000 };
+const hedgeFor = (k: string) => HEDGE[k] ?? 40_000;
+// jawaban kecil yang aman ditutup otomatis bila model lupa menulis kurung penutup
+const CLOSE_OK = new Set(['gap', 'li_gap', 'template']);
+// hasil pertama yang tidak null dari beberapa percobaan; null bila semuanya gagal
+const firstOk = <T>(ps: Promise<T | null>[]) => new Promise<T | null>((res) => {
+  let n = ps.length;
+  for (const p of ps) p.then((v) => { if (v) res(v); else if (--n === 0) res(null); }, () => { if (--n === 0) res(null); });
+});
 async function claude(prompt: string, images: string[], kind = '?') {
   const t0 = Date.now(), BUDGET = 110_000; // batas total, di bawah batas waktu Edge Function
   const PER_MODEL = 45_000; // batas tunggu model cadangan; model utama diberi 60 dtk karena ~1 dari 5 jawaban suksesnya butuh 47-55 dtk
@@ -416,22 +441,48 @@ async function claude(prompt: string, images: string[], kind = '?') {
     const now = Date.now();
     const live = all.filter((m) => (dead.get(m) ?? 0) < now);
     const order = live.length ? live : all;
-    // Model utama dulu. Bila jawabannya kosong/rusak/terlalu lama, langsung pindah ke model cadangan
-    // (dulu model utama dicoba ulang, sehingga pengguna bisa menunggu >100 detik lalu tetap gagal).
-    const queue = order;
-    for (let i = 0; i < queue.length; i++) {
-      const m = queue[i];
+    // Model utama dulu. Bila belum menjawab setelah HEDGE detik, model cadangan ikut dijalankan berbarengan;
+    // jawaban valid pertama dipakai dan yang lain dibatalkan. Bila keduanya gagal, model berikutnya dicoba satu per satu.
+    const stop = new AbortController();
+    let fatal = false;
+    const tryModel = async (m: string, i: number): Promise<{ out: any; m: string; i: number; len: number } | null> => {
       const left = BUDGET - (Date.now() - t0);
-      if (left < 8_000) break;
+      if (left < 8_000 || fatal || stop.signal.aborted) return null;
       try {
-        const raw = await pecut(m, prompt, images, Math.min(i === 0 ? 60_000 : PER_MODEL, left));
-        const out = parseJson(raw);
-        if (out) { console.log('ai ok', kind, m + (i > 0 ? '+fallback' : ''), Date.now() - t0, 'ms'); return out; }
+        const raw = await pecut(m, prompt, images, Math.min(i === 0 ? 60_000 : PER_MODEL, left), stop.signal);
+        const out = parseJson(raw, CLOSE_OK.has(kind));
+        if (out) return { out, m, i, len: raw.length };
         console.error('pecut', kind, m, 'unparseable', shape(raw)); bad = true;
       } catch (e) {
-        if (!(e instanceof Skip)) throw e;
+        if (!(e instanceof Skip)) { console.error('pecut', kind, m, 'error', String(e).slice(0, 120)); return null; }
         if (e.busy) busy = true;
-        if (e.fatal) break; // kunci API salah: model lain pasti gagal juga
+        if (e.fatal) fatal = true; // kunci API salah: model lain pasti gagal juga
+      }
+      return null;
+    };
+    const done = (r: { out: any; m: string; i: number; len: number }, how: string) => {
+      stop.abort();
+      console.log('ai ok', kind, r.m + how, Date.now() - t0, 'ms', 'len=' + r.len);
+      return r.out;
+    };
+    if (order.length) {
+      const first = tryModel(order[0], 0);
+      const hedge = hedgeFor(kind);
+      const early = await Promise.race([first, new Promise<'wait'>((ok) => setTimeout(() => ok('wait'), hedge))]);
+      let next = 1;
+      if (early === 'wait' && order.length > 1 && !fatal) {
+        // model utama masih berjalan: model cadangan ikut balapan
+        const second = tryModel(order[1], 1);
+        const win = await firstOk([first, second]);
+        if (win) return done(win, win.i === 0 ? '' : '+hedge');
+        next = 2;
+      } else {
+        const r = early === 'wait' ? await first : early;
+        if (r) return done(r, '');
+      }
+      for (let k = next; k < order.length && !fatal; k++) {
+        const r = await tryModel(order[k], k);
+        if (r) return done(r, '+fallback');
       }
     }
   }
