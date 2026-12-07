@@ -162,6 +162,9 @@ textarea:focus,input[type=text]:focus{border-color:var(--brand)}
 .st-belum_skor{--sc:#475569;--sb:#e2e8f0}.st-skor{--sc:#854d0e;--sb:#fef3c7}.st-posisi{--sc:#b91c1c;--sb:#fee2e2}.st-coba{--sc:#c2410c;--sb:#ffedd5}.st-bayar{--sc:#1d4ed8;--sb:#dbeafe}.st-unduh{--sc:#047857;--sb:#d1fae5}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st-belum_skor{--sc:#cbd5e1;--sb:#334155}:root:not([data-theme="light"]) .st-skor{--sc:#fcd34d;--sb:#422006}:root:not([data-theme="light"]) .st-posisi{--sc:#fca5a5;--sb:#450a0a}:root:not([data-theme="light"]) .st-coba{--sc:#fdba74;--sb:#431407}:root:not([data-theme="light"]) .st-bayar{--sc:#93c5fd;--sb:#172554}:root:not([data-theme="light"]) .st-unduh{--sc:#6ee7b7;--sb:#064e3b}}
 :root[data-theme="dark"] .st-belum_skor{--sc:#cbd5e1;--sb:#334155}:root[data-theme="dark"] .st-skor{--sc:#fcd34d;--sb:#422006}:root[data-theme="dark"] .st-posisi{--sc:#fca5a5;--sb:#450a0a}:root[data-theme="dark"] .st-coba{--sc:#fdba74;--sb:#431407}:root[data-theme="dark"] .st-bayar{--sc:#93c5fd;--sb:#172554}:root[data-theme="dark"] .st-unduh{--sc:#6ee7b7;--sb:#064e3b}
+.st-klik_bayar{--sc:#9d174d;--sb:#fce7f3}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st-klik_bayar{--sc:#f9a8d4;--sb:#500724}}:root[data-theme="dark"] .st-klik_bayar{--sc:#f9a8d4;--sb:#500724}
+.paydirect{margin-top:16px}.paydirect>summary{list-style:none;cursor:pointer}.paydirect>summary::-webkit-details-marker{display:none}.paydirect[open]>summary{margin-bottom:12px}
+.paidbox{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--good-soft);color:var(--fg);font-size:13.5px;line-height:1.45}.paidbox b{color:var(--good)}.paidbox .btn{margin:2px 0 0}
 .stb{background:var(--sb);color:var(--sc);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;border:0;font-family:inherit;cursor:default}
 .stcard{border-left:5px solid var(--sc)!important}
 .stleg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.stleg .stb{cursor:pointer}.stleg .stb.on{outline:2px solid var(--sc);outline-offset:1px}
@@ -353,6 +356,7 @@ input.hasph{background:var(--warn-soft);color:var(--warn);border-color:var(--war
     <h2 class="h">Unggah CV Anda</h2>
     <p class="sub">Kami baca, nilai, lalu tulis ulang.</p>
     <p class="tiny" id="acctLine" style="margin:-8px 0 12px"></p>
+    <div class="paidbox" id="paidBox" hidden></div>
     <details class="paste" id="pwBox" style="margin:-4px 0 12px"><summary>Ganti kata sandi</summary><label class="field" for="pwNew">Kata sandi baru (minimal 6 karakter)<input type="password" id="pwNew" autocomplete="new-password"></label><button class="btn ghost sm" type="button" id="pwBtn" style="margin:6px 0 12px">Simpan kata sandi</button><div id="pwMsg"></div></details>
     <details class="paste" id="admBox" style="margin:-4px 0 12px" hidden><summary>Alat admin: reset kata sandi pelanggan</summary><label class="field" for="admWa">Nomor WhatsApp pelanggan<input type="text" id="admWa" inputmode="tel" placeholder="08xxxxxxxxxx"></label><button class="btn ghost sm" type="button" id="admBtn" style="margin:6px 0 12px">Buat kata sandi sementara</button><div id="admMsg"></div></details>
     <details class="paste" id="monBox" style="margin:-4px 0 12px" hidden><summary>Alat admin: pantau pelanggan</summary>
@@ -561,6 +565,7 @@ async function api(action,body={},{auth=true,signal}={}){
   return j;
 }
 const credits=()=>(S.srv&&S.srv.credits)||{available:0,active:0,downloaded:0};
+const waLocal=w=>String(w||'').replace(/^62/,'0');
 const canNewCV=()=>!S.srv||!S.srv.free_used||credits().active>0||credits().available>0;
 async function refreshMe(){const r=await api('me');S.srv=r;S.acct=r.account;return r}
 
@@ -653,6 +658,9 @@ function r1(){
   $('#n1').disabled=!(S.raw||S.images.length);
   $('#btnReset').hidden=!(S.raw||S.cv);
   $('#savedNote').hidden=!(S.stored&&(S.raw||S.cv));
+  // E5: pembeli yang belum unduh langsung diarahkan ke langkah berikutnya
+  const pc=credits(),pb=$('#paidBox'),paidOpen=!!(S.srv&&!S.srv.is_admin&&(pc.available||pc.active));pb.hidden=!paidOpen;
+  if(paidOpen){const nx=S.after&&S.cv?6:S.orig&&S.gap&&curProf()?7:0;pb.innerHTML=`<b>&#10003; Pembayaran Rewrite CV sudah masuk</b><span>${nx===6?'CV-mu sudah ditulis ulang dan belum diunduh. Unduh versi Indonesia + English sekarang.':nx===7?'Tinggal klik Rewrite CV, lalu unduh hasilnya.':'Unggah CV-mu di bawah. Rewrite dan unduh sudah termasuk pembayaranmu, tidak ada biaya lagi.'}</span>${nx?`<button class="btn sm" type="button" data-act="paidgo" data-to="${nx}">${nx===6?'Lanjut unduh CV':'Lanjut Rewrite CV'}</button>`:''}`}
   $('#pwBox').hidden=!S.acct;$('#admBox').hidden=!(S.srv&&S.srv.is_admin);$('#monBox').hidden=!(S.srv&&S.srv.is_admin);
   $('#acctLine').innerHTML=S.acct?`Masuk sebagai <b>${esc(S.acct.name)}</b> (${esc(S.acct.wa)}) · <button class="btn link" type="button" data-act="logout" style="display:inline;width:auto;margin:0;padding:0;min-height:0;font-size:12px">Ganti akun</button>`:'';
 }
@@ -1438,7 +1446,7 @@ function bind6(){
 function issuesFor(tab,job){const g=S.gap&&S.gap.issues;if(!g)return[];return tab==='exp'?arr(arr(g.experience)[job]):arr(g[tab==='me'?'profile':tab])}
 const errBox=m=>{let h=`<div class="note bad">${esc(m)}</div>`;if(/^CV kamu aman/.test(m)&&S.acct){const t=encodeURIComponent(`Halo, saya ${S.acct.name} (WA ${S.acct.wa}). CV saya belum bisa diproses di aplikasi. CV saya kirim di chat ini, mohon dibantu.`);h+=`<a class="btn wa" href="https://wa.me/${WA_ADMIN}?text=${t}" target="_blank" rel="noopener">Kirim CV lewat WhatsApp</a>`}return h};
 const MON={users:null};
-const STAGE={belum_skor:['Belum dapat skor','bad'],skor:['Berhenti di skor','warn'],posisi:['Sampai analisis posisi, belum bayar','warn'],coba:['Sudah coba gratis, belum bayar','warn'],bayar:['Sudah bayar, belum unduh','warn'],unduh:['Sudah unduh CV','ok']};
+const STAGE={belum_skor:['Belum dapat skor','bad'],skor:['Berhenti di skor','warn'],posisi:['Sampai analisis posisi, belum bayar','warn'],coba:['Sudah coba gratis, belum bayar','warn'],klik_bayar:['Klik bayar, belum lunas','bad'],bayar:['Sudah bayar, belum unduh','warn'],unduh:['Sudah unduh CV','ok']};
 // pesan follow up 1/2/3 per tahap, sama dengan pintasan WA Bisnis (/fudaftar, /fuskor, /fuposisi, /fulunas, /futesti)
 // pesan untuk pelanggan yang membuat lebih dari satu akun (pilihan nomor, bukan essay)
 const DUPMSG="Halo kak {n}, ini dari CV Rewrite 😊\nSepertinya kakak ingin cek CV lebih dari sekali ya kak. Dengan Premium, CV kakak ditulis ulang sesuai posisi incaran dan bisa dicek ulang berkali-kali.\n1. Mau lanjut Premium\n2. Ingin cek CV yang sudah saya perbaiki sendiri\n3. Masih ingin tanya dulu\nCukup balas angkanya ya kak 🙏";
@@ -1462,6 +1470,11 @@ const MONMSG={
 "Halo kak {n}, ini Farhan dari CV Rewrite 😊\nKakak sudah lihat contoh hasil tulis ulang CV untuk posisi incaran. Bagian lainnya (pengalaman berikutnya, keahlian, dan versi English) sebenarnya sudah selesai ditulis, tinggal dibuka.\n\nBagaimana hasil contohnya kak?\n1. Bagus, mau buka semua\n2. Masih ada yang mau diubah\n3. Tanya harga dulu\n4. Nanti dulu",
 "Halo kak {n}, boleh kami tahu apa yang membuat kakak belum membuka hasil lengkapnya? 🙏\n1. Harga\n2. Bingung cara bayar\n3. Ragu dengan hasilnya\n4. Belum butuh sekarang\n\nJawaban kakak sangat membantu kami.",
 "Halo kak {n}, ini pesan terakhir dari kami 🙏\nHasil tulis ulang CV kakak masih bisa dibuka di https://login.cvrewrite.my.id lewat HP yang sama saat mencoba.\n\nBalas angka kalau berkenan:\n1. Mau buka sekarang\n2. Nanti saja, terima kasih"
+],
+"klik_bayar": [
+"Halo kak {n}, ini Farhan dari CV Rewrite 😊\nTadi kakak sempat buka halaman pembayaran Rewrite CV. Ada kendala saat bayar kak?\n1. Bingung cara bayar\n2. Metode bayar yang saya mau tidak ada\n3. Sudah bayar, tapi CV belum terbuka\n4. Belum jadi, nanti saja",
+"Halo kak {n}, Farhan dari CV Rewrite lagi 😊\nKalau bayar lewat Lynk terasa ribet, pembayaran Rp29.000 bisa kami bantu langsung lewat chat ini. Begitu masuk, semua bagian CV kakak langsung kami buka.\n\nMau dibantu kak?\n1. Mau, bantu bayar lewat chat\n2. Nanti saja",
+"Halo kak {n}, ini pesan terakhir dari kami 🙏\nHasil analisis CV kakak masih tersimpan. Kapan pun siap, bisa dilanjutkan di https://login.cvrewrite.my.id\n\nBalas angka kalau berkenan:\n1. Mau lanjut sekarang\n2. Nanti saja, terima kasih"
 ],
 "bayar": [
 "Halo kak {n}, ini Farhan dari CV Rewrite. Terima kasih sudah membayar 🙏\nCV kakak sudah berhasil diunduh?\n1. Sudah\n2. Belum, ada kendala\n3. Belum sempat",
@@ -1516,7 +1529,7 @@ function monRender(){
     const chat=fu<3?`<a class="btn wa sm" style="margin:0;flex:1" href="https://wa.me/${esc(u.wa)}?text=${t}" target="_blank" rel="noopener" data-fu="${esc(u.wa)}" data-st="${esc(u.stage)}">Follow up ${fu+1}</a>`:`<a class="btn ghost sm" style="margin:0;flex:1" href="https://wa.me/${esc(u.wa)}" target="_blank" rel="noopener">Chat WA</a>`;
     return `<div class="stcard st-${esc(u.stage)}" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:var(--surface)">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b style="font-size:15px">${esc(u.name)}</b><span class="stb st-${esc(u.stage)}" style="flex:none">${esc(st[0])}</span></div>
-      ${u.li_stage?`<div style="margin:6px 0 0"><span class="stb" style="--sc:#0A66C2;--sb:color-mix(in srgb,#0A66C2 12%,transparent)">${esc(({li_skor:'LinkedIn: dapat skor',li_posisi:'LinkedIn: analisis posisi',li_bayar:'LinkedIn: sudah bayar',li_selesai:'LinkedIn: selesai'})[u.li_stage]||'LinkedIn')}</span></div>`:''}<div class="tiny" style="margin:4px 0 10px">+${esc(u.wa)} · daftar ${esc(monTime(u.created_at))}${u.downloaded_at?' · unduh '+esc(monTime(u.downloaded_at)):''}${u.paid_count?' · rewrite dipakai '+u.uses+'x':''}</div>${dupTag}${fuTag}
+      ${u.li_stage?`<div style="margin:6px 0 0"><span class="stb" style="--sc:#0A66C2;--sb:color-mix(in srgb,#0A66C2 12%,transparent)">${esc(({li_skor:'LinkedIn: dapat skor',li_posisi:'LinkedIn: analisis posisi',li_bayar:'LinkedIn: sudah bayar',li_selesai:'LinkedIn: selesai'})[u.li_stage]||'LinkedIn')}</span></div>`:''}<div class="tiny" style="margin:4px 0 10px">+${esc(u.wa)} · daftar ${esc(monTime(u.created_at))}${u.stage==='klik_bayar'&&u.pay_click_at?' · klik bayar '+esc(monTime(u.pay_click_at))+(Date.now()-Date.parse(u.pay_click_at)<15*60e3?' (tunggu 15 menit dulu, siapa tahu sedang bayar)':''):''}${u.downloaded_at?' · unduh '+esc(monTime(u.downloaded_at)):''}${u.paid_count?' · rewrite dipakai '+u.uses+'x':''}</div>${dupTag}${fuTag}
       <div style="display:flex;gap:8px">${chat}<button class="btn ghost sm" type="button" data-reset="${esc(u.wa)}" style="margin:0;flex:1">Reset sandi</button></div>${repBtn}${dup.length&&fu<3&&u.stage!=='bayar'&&u.stage!=='unduh'?`<a class="btn wa sm" style="margin:8px 0 0;width:100%;background:#b45309" href="https://wa.me/${esc(u.wa)}?text=${encodeURIComponent(DUPMSG.replace('{n}',monFirst(u.name)))}" target="_blank" rel="noopener" data-fu="${esc(u.wa)}" data-st="${esc(u.stage)}">Pesan akun ganda (FU ${fu+1})</a>`:''}</div>`}).join('')
     +(list.length>100?`<p class="tiny">Menampilkan 100 dari ${list.length}. Persempit dengan pencarian.</p>`:'');
 }
@@ -1588,22 +1601,49 @@ function payHtml(){
   return `${LYNK_URL?`<a class="btn" href="${esc(LYNK_URL)}" target="_blank" rel="noopener">Bayar via Lynk</a>`:''}
   <a class="btn wa" href="https://wa.me/${WA_ADMIN}?text=${t}" target="_blank" rel="noopener">Hubungi kami via WhatsApp</a>
   <p class="tiny" style="text-align:center;margin:8px 0 0">Konsultasi: WhatsApp 0857-6543-0331</p>
-  <div class="note warn" style="align-items:flex-start">Saat membayar di Lynk, pakai nomor WhatsApp yang sama dengan akun ini (${esc(S.acct.wa)}) agar pembayaran terdeteksi otomatis.</div>
+  <div class="note warn" style="align-items:flex-start;flex-direction:column;gap:6px"><span>Di halaman Lynk, isi nomor WhatsApp <b style="color:var(--fg)">${esc(waLocal(S.acct.wa))}</b> (sama dengan akun ini). Setelah bayar, kembali ke halaman ini: pembayaran terdeteksi otomatis.</span><button class="btn link" type="button" data-act="copywa" data-wa="${esc(waLocal(S.acct.wa))}" style="width:auto;margin:0;padding:0;min-height:0;font-size:12.5px">Salin nomor</button></div>
   <button class="btn ghost" type="button" data-act="check">Saya sudah bayar, periksa pembayaran</button>
   <div id="payMsg"></div>
   <details class="paste"><summary>Pembayaran belum terdeteksi?</summary><label class="field" for="refId">Nomor pesanan Lynk<input type="text" id="refId" autocomplete="off" spellcheck="false"></label><button class="btn ghost sm" type="button" data-act="claim" style="margin:10px 0 12px">Klaim pesanan</button></details>`;
 }
+function paidNow(had){
+  PW.until=0;clearTimeout(PW.t);
+  toast('Pembayaran terdeteksi');
+  if(S.step===8){if(had){resetDraft();go(1)}else go(S.orig?(S.gap&&curProf()?7:3):1)}else render();
+}
+// E1: setelah klik bayar, cek otomatis tiap 8 detik (dan saat kembali ke tab ini) selama 15 menit
+const PW={until:0,t:null,busy:false};
+function payWatchStart(){PW.until=Date.now()+15*60e3;payWatchTick(5000)}
+function payWatchTick(ms){clearTimeout(PW.t);if(Date.now()<PW.until)PW.t=setTimeout(payPoll,ms)}
+async function payPoll(){
+  if(Date.now()>=PW.until||!S.acct)return;
+  const c0=credits();if(c0.available||c0.active){PW.until=0;return}
+  if(document.hidden){payWatchTick(8000);return}
+  if(PW.busy)return;PW.busy=true;
+  try{const had=credits().downloaded>0;S.srv=await api('me');const c=credits();if(c.available||c.active){paidNow(had);return}}catch(e){}
+  finally{PW.busy=false}
+  const m=$('#payMsg');if(m&&!m.textContent.trim())m.innerHTML='<div class="note">Menunggu pembayaran dari Lynk. Begitu masuk, halaman ini terbuka otomatis.</div>';
+  payWatchTick(8000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PW.until>Date.now())payWatchTick(400)});
+// E1 + E2: klik tombol bayar CV -> catat per akun (antrean follow-up) dan mulai cek otomatis
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href*="lynk.id"]');
+  if(a&&LYNK_URL&&a.href===LYNK_URL&&S.acct&&!(S.srv&&S.srv.is_admin)){api('pay_click').catch(()=>{});payWatchStart()}
+  const cw=e.target.closest&&e.target.closest('[data-act="copywa"]');
+  if(cw){e.preventDefault();const w=cw.dataset.wa||'';(navigator.clipboard?navigator.clipboard.writeText(w):Promise.reject()).then(()=>toast('Nomor disalin: '+w),()=>toast('Nomor: '+w))}
+  const pg=e.target.closest&&e.target.closest('[data-act="paygo"],[data-act="peek"]');
+  if(pg){const d=$('#payArea details.paydirect');if(d)d.open=true}
+  const pd=e.target.closest&&e.target.closest('[data-act="paidgo"]');
+  if(pd){e.preventDefault();go(+pd.dataset.to)}
+},true);
 async function checkPay(root,ref){
   const m=$('#payMsg',root);m.innerHTML='<div class="note warn">Memeriksa pembayaran...</div>';
   try{
     const had=credits().downloaded>0;
     S.srv=ref?await api('claim',{ref_id:ref}):await api('me');
     const c=credits();
-    if(c.available||c.active){
-      toast('Pembayaran terdeteksi');
-      if(S.step===8){if(had){resetDraft();go(1)}else go(S.orig?(S.gap&&curProf()?7:3):1)}else render();
-      return;
-    }
+    if(c.available||c.active){paidNow(had);return}
     m.innerHTML='<div class="note warn">Pembayaran belum terdeteksi. Biasanya masuk dalam 1 menit. Coba lagi sebentar, atau klaim dengan nomor pesanan.</div>';
   }catch(e){m.innerHTML=`<div class="note bad">${esc(errText(e))}</div>`}
 }
@@ -1634,7 +1674,7 @@ function r7(){
   <div class="peek"><button type="button" class="peekzoom" data-act="zoom">&#128269; Perbesar</button><div class="cvscale">${cvHtml(S.orig,tpl(),S.accent,S.lang,false,I)}</div><div class="peekfog"></div>
   <div class="peekcta">${canTrial?`<a href="#" data-act="trial">&#10024; Tulis Ulang Gratis</a>`:`<a href="#payArea" data-act="peek">${LOCK}Buka Rewrite CV</a>`}<span>${n} perbaikan siap dikerjakan</span></div></div>
   <div class="peeklegend"><span><i></i>Perlu diperbaiki untuk ${esc(prof)}</span></div>
-  <div id="payArea" style="scroll-margin-top:16px"><span class="lbl" style="margin-top:20px">${trialUsed()?'Buka Rewrite CV':'Atau langsung buka semua'}</span>`+payHtml()+`</div>`}
+  <div id="payArea" style="scroll-margin-top:16px">`+(canTrial?`<details class="paydirect"><summary class="btn ghost">Sudah yakin? Langsung buka semua · Rp29.000</summary>${payHtml()}</details>`:`<span class="lbl" style="margin-top:20px">${trialUsed()?'Buka Rewrite CV':'Atau langsung buka semua'}</span>${payHtml()}`)+`</div>`}
   b.innerHTML=h;
   const lw=$('.lockwrap',b);if(lw)$('.cvscale',lw).style.transform='scale('+lw.clientWidth/794+')';
   const pk=$('.peek',b);if(pk){const k=pk.clientWidth/794;$('.cvscale',pk).style.transform='scale('+k+')';pk.style.height=Math.round(1123*k)+'px'}

@@ -52,6 +52,8 @@ Deno.serve(async (req) => {
       case 'downloaded': if (!acc.is_admin) await db.from('credits').update({ status: 'downloaded', downloaded_at: new Date().toISOString(), ...dlPick(b) }).eq('account_id', acc.id).eq('product', b.product === 'linkedin' ? 'linkedin' : 'cv').eq('status', 'active'); return J(await me(acc));
       case 'ai': return J({ result: await ai(acc, b) });
       case 'trial_unlock': return J(await trialUnlock(acc));
+      // E2: catat klik tombol bayar per akun, untuk antrean follow-up "klik bayar, belum lunas"
+      case 'pay_click': if (!acc.is_admin) await db.from('accounts').update({ pay_click_at: new Date().toISOString() }).eq('id', acc.id); return J({ ok: true });
       default: throw new E(400, 'bad_action', 'Aksi tidak dikenal.');
     }
   } catch (e) {
@@ -162,7 +164,7 @@ function dlPick(b: any) {
 // daftar pelanggan untuk admin: posisi tiap orang di alur aplikasi
 async function adminUsers(acc: any) {
   if (!acc.is_admin) throw new E(403, 'forbidden', 'Fitur ini hanya untuk admin.');
-  const { data: us, error } = await db.from('accounts').select('id,name,wa,free_used,gap_calls,trial_used,created_at,fu_count,fu_stage,fu_at,fu_replied_at,li_free_used,li_gap_calls,device').eq('is_admin', false).order('created_at', { ascending: false }).limit(1000);
+  const { data: us, error } = await db.from('accounts').select('id,name,wa,free_used,gap_calls,trial_used,created_at,fu_count,fu_stage,fu_at,fu_replied_at,li_free_used,li_gap_calls,device,pay_click_at').eq('is_admin', false).order('created_at', { ascending: false }).limit(1000);
   if (error) { console.error('admin_users', error.message); throw new E(500, 'server', 'Data pelanggan belum bisa dimuat. Coba lagi.'); }
   const ids = (us ?? []).map((u: any) => u.id);
   // jangan kirim ratusan id lewat URL (terlalu panjang, hasilnya bisa kosong diam-diam); tabel kredit kecil, ambil semua lalu saring di sini
@@ -181,14 +183,14 @@ async function adminUsers(acc: any) {
     const li_stage = li.some((c) => c.status === 'downloaded') ? 'li_selesai' : li.some((c) => c.status === 'active' || c.status === 'available') ? 'li_bayar' : (u.li_gap_calls ?? 0) > 0 ? 'li_posisi' : u.li_free_used ? 'li_skor' : null;
     const dl = cs.filter((c) => c.status === 'downloaded').sort((a, b) => String(b.downloaded_at).localeCompare(String(a.downloaded_at)))[0];
     const paid = cs.find((c) => c.status === 'active' || c.status === 'available');
-    const stage = paid ? 'bayar' : dl ? 'unduh' : !u.free_used ? 'belum_skor' : (u.gap_calls ?? 0) === 0 ? 'skor' : u.trial_used ? 'coba' : 'posisi';
+    const stage = paid ? 'bayar' : dl ? 'unduh' : u.pay_click_at ? 'klik_bayar' : !u.free_used ? 'belum_skor' : (u.gap_calls ?? 0) === 0 ? 'skor' : u.trial_used ? 'coba' : 'posisi';
     const test = /test/i.test(u.name ?? '') || /^62(8{8,}|81{8,})$/.test(u.wa ?? '');
-    return { name: u.name, wa: u.wa, created_at: u.created_at, stage, paid_count: cs.length, uses: (paid ?? dl)?.uses ?? 0, downloaded_at: dl?.downloaded_at ?? null, test, li_stage, fu: u.fu_stage === stage ? (u.fu_count ?? 0) : 0, fu_at: u.fu_stage === stage ? u.fu_at : null, replied_at: u.fu_stage === stage ? (u.fu_replied_at ?? null) : null, dup: twin(u) };
+    return { name: u.name, wa: u.wa, created_at: u.created_at, stage, pay_click_at: u.pay_click_at ?? null, paid_count: cs.length, uses: (paid ?? dl)?.uses ?? 0, downloaded_at: dl?.downloaded_at ?? null, test, li_stage, fu: u.fu_stage === stage ? (u.fu_count ?? 0) : 0, fu_at: u.fu_stage === stage ? u.fu_at : null, replied_at: u.fu_stage === stage ? (u.fu_replied_at ?? null) : null, dup: twin(u) };
   });
   return { users };
 }
 // catat satu kali follow up; hitungan mulai lagi dari 1 bila pelanggan sudah pindah tahap
-const STAGES = ['belum_skor', 'skor', 'posisi', 'coba', 'bayar', 'unduh'];
+const STAGES = ['belum_skor', 'skor', 'posisi', 'coba', 'klik_bayar', 'bayar', 'unduh'];
 async function adminFu(acc: any, b: any) {
   if (!acc.is_admin) throw new E(403, 'forbidden', 'Fitur ini hanya untuk admin.');
   const wa = normWa(b.wa), stage = String(b.stage);
