@@ -19,7 +19,9 @@ Deno.serve(async (req) => {
     const raw = (await req.text()).slice(0, 600);
     const b = JSON.parse(raw);
     const page = b.page === 'lp' ? 'lp' : b.page === 'app' ? 'app' : '';
-    const event = b.event === 'cta' ? 'cta' : b.event === 'view' ? 'view' : '';
+    // reg_*: langkah form daftar (buka, mulai isi, error, berhasil). Disimpan sebagai kejadian terpisah karena satu pengunjung hanya dicatat sekali per kejadian per hari.
+    const EV = ['view', 'cta', 'reg_open', 'reg_type', 'reg_err', 'reg_ok'];
+    const event = EV.includes(String(b.event)) ? String(b.event) : '';
     const vid = String(b.vid ?? '');
     if (!page || !event || !/^[A-Za-z0-9_-]{8,40}$/.test(vid)) return done(400);
     let ref: string | null = null;

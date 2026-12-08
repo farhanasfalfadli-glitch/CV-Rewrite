@@ -344,7 +344,8 @@ input.hasph{background:var(--warn-soft);color:var(--warn);border-color:var(--war
     <div id="lgPerks" class="lgperks" hidden><b>Gratis setelah daftar:</b><span>&#10003; Skor CV 0-100 dari 5 aspek</span><span>&#10003; Saran perbaikan paling penting</span><span>&#10003; Kecocokan CV dengan posisi incaranmu</span></div>
     <label class="field" for="lgName" id="lgNameWrap" hidden>Nama lengkap<input type="text" id="lgName" autocomplete="name"></label>
     <label class="field" for="lgWa">Nomor WhatsApp<input type="text" id="lgWa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
-    <label class="field" for="lgPin">Kata sandi (minimal 6 karakter)<input type="password" id="lgPin" autocomplete="current-password"></label>
+    <label class="field" for="lgPin"><span id="lgPinLbl">Kata sandi (minimal 6 karakter)</span><input type="password" id="lgPin" autocomplete="current-password"></label>
+    <button class="btn link" id="lgShow" type="button" style="width:auto;margin:2px 0 12px;padding:0;min-height:0;font-size:13px">Lihat kata sandi</button>
     <div id="lgMsg"></div>
     <button class="btn" id="lgBtn" type="button">Masuk</button>
     <button class="btn link" id="lgToggle" type="button" style="width:100%">Belum punya akun? Daftar</button>
@@ -1535,10 +1536,15 @@ function monRender(){
 }
 const issHtml=l=>l.length?`<ul class="iss" aria-label="Perlu diperbaiki">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
 let regMode=false;
+const REG={open:0,type:0};
+// langkah form daftar dicatat terpisah: buka, mulai isi, error (dengan kodenya), berhasil
+const regErr=k=>{if(regMode&&window.cvTrack)window.cvTrack('reg_err',k)};
 function r0(){
-  $('#lgNameWrap').hidden=!regMode;$('#lgTitle').textContent=regMode?'Daftar':'Masuk';
-  $('#lgSub').textContent=regMode?'Buat akun dengan nama dan nomor WhatsApp. Nomor ini kami pakai untuk konsultasi CV berikutnya.':'Masuk dengan nomor WhatsApp dan kata sandi Anda.';
-  $('#lgBtn').textContent=regMode?'Daftar':'Masuk';$('#lgForgot').hidden=regMode;$('#lgToggle').textContent=regMode?'Sudah punya akun? Masuk':'Belum punya akun? Daftar';
+  $('#lgNameWrap').hidden=!regMode;$('#lgTitle').textContent=regMode?'Daftar':'Masuk';if(S.step===0)$('#barTitle').textContent=regMode?'Daftar':'Masuk';
+  $('#lgSub').textContent=regMode?'Cuma 30 detik. Setelah daftar, unggah CV dan skornya langsung keluar, gratis.':'Masuk dengan nomor WhatsApp dan kata sandi Anda.';
+  $('#lgPinLbl').textContent=regMode?'Buat kata sandi (minimal 6 karakter, untuk masuk lagi nanti)':'Kata sandi (minimal 6 karakter)';
+  if(regMode&&!REG.open){REG.open=1;window.cvTrack&&window.cvTrack('reg_open')}
+  $('#lgBtn').textContent=regMode?'Daftar & Cek Skor Gratis':'Masuk';$('#lgForgot').hidden=regMode;$('#lgToggle').textContent=regMode?'Sudah punya akun? Masuk':'Belum punya akun? Daftar';
   $('#lgPin').autocomplete=regMode?'new-password':'current-password';
   // contoh hasil (data fiktif) agar calon pengguna tahu apa yang didapat sebelum daftar
   $('#lgPerks').hidden=!regMode;const sp=$('#lgSample');sp.hidden=!regMode;
@@ -1581,17 +1587,17 @@ function enter(){
 async function login(){
   const name=$('#lgName').value.trim(),wa=normWa($('#lgWa').value),pin=$('#lgPin').value,m=$('#lgMsg'),btn=$('#lgBtn');
   const bad=t=>{m.innerHTML=`<div class="note bad">${esc(t)}</div>`};
-  if(regMode&&name.length<2)return bad('Isi nama lengkap Anda.');
-  if(wa.length<10||wa.length>15)return bad('Nomor WhatsApp tidak valid. Contoh: 081234567890.');
-  if(pin.length<6)return bad('Kata sandi minimal 6 karakter.');
+  if(regMode&&name.length<2){regErr('nama');return bad('Isi nama lengkap kamu dulu ya.')}
+  if(wa.length<10||wa.length>15){regErr('wa');return bad('Nomor WhatsApp belum benar. Tulis seperti ini: 081234567890.')}
+  if(pin.length<6){regErr('sandi');return bad('Kata sandi minimal 6 karakter. Kalau perlu, ketuk "Lihat kata sandi" untuk mengecek.')}
   m.innerHTML='';btn.disabled=true;
   try{
-    if(regMode){await api('register',{name,wa,pin},{auth:false});regMode=false;r0()}
+    if(regMode){await api('register',{name,wa,pin},{auth:false});window.cvTrack&&window.cvTrack('reg_ok');regMode=false;r0()}
     setSess(await authCall('token?grant_type=password',{email:waEmail(wa),password:pin}));
     await refreshMe();
     if(S.wa!==S.acct.wa){resetDraft();S.wa=S.acct.wa}
     $('#lgPin').value='';enter();
-  }catch(e){bad(errText(e));if(e&&e.code==='exists'){regMode=false;r0()}}
+  }catch(e){regErr(String((e&&e.code)||'server').replace(/[^a-z0-9-]/gi,'').slice(0,20)||'server');bad(errText(e));if(e&&e.code==='exists'){regMode=false;r0()}}
   btn.disabled=false;
 }
 function logout(){const a=sess&&sess.access;if(a){try{fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:ANON,authorization:'Bearer '+a},keepalive:true}).catch(()=>{})}catch(e){}}clearSess();S.srv=null;S.acct=null;regMode=false;go(0)}
@@ -1725,6 +1731,8 @@ function bind078(){
       m.innerHTML=`<div class="note"><span>Kata sandi sementara untuk <b>${esc(r.name)}</b> (${esc(r.wa)}): <b>${esc(r.pin)}</b></span></div><a class="btn wa" href="https://wa.me/${esc(r.wa)}?text=${t}" target="_blank" rel="noopener">Kirim ke pelanggan lewat WhatsApp</a>`}
     catch(e){m.innerHTML=`<div class="note bad">${esc(errText(e))}</div>`}$('#admBtn').disabled=false});
   $('#lgToggle').addEventListener('click',()=>{regMode=!regMode;$('#lgMsg').innerHTML='';r0()});
+  $('#lgShow').addEventListener('click',()=>{const p=$('#lgPin'),show=p.type==='password';p.type=show?'text':'password';$('#lgShow').textContent=show?'Sembunyikan kata sandi':'Lihat kata sandi'});
+  $('#s0').addEventListener('input',()=>{if(regMode&&!REG.type){REG.type=1;window.cvTrack&&window.cvTrack('reg_type')}});
   $('#lgForgot').addEventListener('click',()=>{const wa=normWa($('#lgWa').value),ok=wa.length>=10&&wa.length<=15;window.open('https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Halo, saya lupa kata sandi akun CV Rewrite'+(ok?' (nomor '+wa+')':'')+'. Mohon bantu atur ulang.'),'_blank','noopener')});
   $('#s0').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
   $('#acctLine').addEventListener('click',e=>{if(e.target.closest('[data-act="logout"]'))logout()});
