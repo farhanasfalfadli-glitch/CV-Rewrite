@@ -350,6 +350,7 @@ input.hasph{background:var(--warn-soft);color:var(--warn);border-color:var(--war
     <button class="btn" id="lgBtn" type="button">Masuk</button>
     <button class="btn link" id="lgToggle" type="button" style="width:100%">Belum punya akun? Daftar</button>
     <button class="btn link" id="lgForgot" type="button" style="width:100%">Lupa kata sandi? Hubungi WhatsApp</button>
+    <button class="btn link" id="lgGuest" type="button" style="width:100%" hidden>Cek skor CV dulu, daftar belakangan</button>
     <div id="lgSample" class="lgsample" hidden></div>
   </section>
   <!-- 1 Unggah -->
@@ -504,7 +505,7 @@ const FMTS=['pdf','png','jpg','html','docx','txt'];
 const S={step:1,raw:'',pages:0,words:0,images:[],names:'',sample:false,orig:null,cv:null,scores:null,after:null,sugg:[],notes:[],
   prof:'',profOther:'',jd:'',lang:'id',tpl:'band',accent:ACCENTS[0],custom:null,tab:'summary',job:0,applied:{},fmt:'pdf',gap:null,alt:null,dlNames:[],photo:'',noPhoto:false,wa:'',trial:null,acct:null,led:{free:false,used:[],active:null,dl:false},
   drop:{state:'idle',p:0,msg:''},busy:null,err:'',stored:false};
-const PERSIST=['step','raw','pages','words','names','sample','orig','cv','scores','after','sugg','notes','prof','profOther','jd','lang','tpl','accent','custom','tab','job','fmt','gap','alt','photo','noPhoto','wa','trial'];
+const PERSIST=['guest','step','raw','pages','words','names','sample','orig','cv','scores','after','sugg','notes','prof','profOther','jd','lang','tpl','accent','custom','tab','job','fmt','gap','alt','photo','noPhoto','wa','trial'];
 const KEY='cvrewrite:v1';
 let saveT=0,swapping=false;
 function save(){
@@ -515,7 +516,7 @@ function restore(){
 }
 function resetDraft(){
   try{localStorage.removeItem(KEY)}catch(e){}
-  Object.assign(S,{step:1,raw:'',pages:0,words:0,images:[],names:'',sample:false,orig:null,cv:null,scores:null,after:null,sugg:[],notes:[],prof:'',profOther:'',jd:'',tab:'summary',job:0,applied:{},drop:{state:'idle',p:0,msg:''},err:'',gap:null,alt:null,dlNames:[],photo:'',trial:null});
+  Object.assign(S,{guest:false,step:1,raw:'',pages:0,words:0,images:[],names:'',sample:false,orig:null,cv:null,scores:null,after:null,sugg:[],notes:[],prof:'',profOther:'',jd:'',tab:'summary',job:0,applied:{},drop:{state:'idle',p:0,msg:''},err:'',gap:null,alt:null,dlNames:[],photo:'',trial:null});
   $('#pasteTa').value='';$('#jd').value='';
   liReset();
 }
@@ -567,6 +568,7 @@ async function api(action,body={},{auth=true,signal}={}){
 }
 const credits=()=>(S.srv&&S.srv.credits)||{available:0,active:0,downloaded:0};
 const waLocal=w=>String(w||'').replace(/^62/,'0');
+const guestOn=()=>!sess&&!S.acct;
 const canNewCV=()=>!S.srv||!S.srv.free_used||credits().active>0||credits().available>0;
 async function refreshMe(){const r=await api('me');S.srv=r;S.acct=r.account;return r}
 
@@ -587,13 +589,22 @@ async function ai(kind,payload){
   catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled'};throw e}
   finally{ctl=null}
 }
+async function guestAi(p){
+  ctl=new AbortController();
+  try{return (await api('guest_analyze',p,{auth:false,signal:ctl.signal})).result}
+  catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled'};throw e}
+  finally{ctl=null}
+}
 const blobB64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(b)});
 
 /* ---------- navigation ---------- */
 const TITLES={20:'Rewrite LinkedIn',21:'Nilai Profil',22:'Posisi Incaran',23:'Rewrite Profil',24:'Pasang ke LinkedIn',25:'Profil Siap',0:'Masuk',1:'CV Rewrite',2:'Template CV',3:'Hasil Analisis',4:'Target Profesi',5:'Editor Rewrite',6:'Unduh CV',7:'Analisis Target',8:'Akses',9:'Terima Kasih'};
 const ORDER=[0,1,2,3,4,7,5,6];
 function can(n){
-  if(n===0)return true;if(!S.acct)return false;if(n===8||n===9)return true;
+  if(n===0)return true;
+  // tamu: boleh unggah dan melihat skor tanpa akun; langkah berikutnya butuh daftar
+  if(!S.acct)return guestOn()&&(n<=2||(n===3&&!!(S.raw||S.images.length||S.orig)));
+  if(n===8||n===9)return true;
   if(n>=20){if(n===20)return true;if(n===21)return !!(LI.raw||LI.profile);if(n===22)return !!LI.profile;return !!(LI.profile&&LI.out)}
   if(n<=2)return true;if(n===3)return !!(S.raw||S.images.length);if(n===4)return !!S.orig;
   if(n===7)return !!(S.orig&&curProf());if(n===5)return !!S.after;return !!(S.cv&&S.after);
@@ -616,7 +627,7 @@ function go(n){
 }
 function render(){
   ({0:r0,1:r1,2:r2,3:r3,4:r4,5:r5,6:r6,7:r7,8:r8,9:r9,20:r20,21:r21,22:r22,23:r23,24:r24,25:r25})[S.step]();
-  $$('.nav button').forEach(b=>{const k=b.dataset.nav;b.disabled=(k==='home'&&!S.acct)||(k==='prof'&&!can(4))||(k==='score'&&!can(3))||(k==='save'&&!can(6))});
+  $$('.nav button').forEach(b=>{const k=b.dataset.nav;b.disabled=(k==='home'&&!S.acct&&!guestOn())||(k==='prof'&&!can(4))||(k==='score'&&!can(3))||(k==='save'&&!can(6))});
 }
 
 /* ---------- 1 upload ---------- */
@@ -663,7 +674,7 @@ function r1(){
   const pc=credits(),pb=$('#paidBox'),paidOpen=!!(S.srv&&!S.srv.is_admin&&(pc.available||pc.active));pb.hidden=!paidOpen;
   if(paidOpen){const nx=S.after&&S.cv?6:S.orig&&S.gap&&curProf()?7:0;pb.innerHTML=`<b>&#10003; Pembayaran Rewrite CV sudah masuk</b><span>${nx===6?'CV-mu sudah ditulis ulang dan belum diunduh. Unduh versi Indonesia + English sekarang.':nx===7?'Tinggal klik Rewrite CV, lalu unduh hasilnya.':'Unggah CV-mu di bawah. Rewrite dan unduh sudah termasuk pembayaranmu, tidak ada biaya lagi.'}</span>${nx?`<button class="btn sm" type="button" data-act="paidgo" data-to="${nx}">${nx===6?'Lanjut unduh CV':'Lanjut Rewrite CV'}</button>`:''}`}
   $('#pwBox').hidden=!S.acct;$('#admBox').hidden=!(S.srv&&S.srv.is_admin);$('#monBox').hidden=!(S.srv&&S.srv.is_admin);
-  $('#acctLine').innerHTML=S.acct?`Masuk sebagai <b>${esc(S.acct.name)}</b> (${esc(S.acct.wa)}) · <button class="btn link" type="button" data-act="logout" style="display:inline;width:auto;margin:0;padding:0;min-height:0;font-size:12px">Ganti akun</button>`:'';
+  $('#acctLine').innerHTML=S.acct?`Masuk sebagai <b>${esc(S.acct.name)}</b> (${esc(S.acct.wa)}) · <button class="btn link" type="button" data-act="logout" style="display:inline;width:auto;margin:0;padding:0;min-height:0;font-size:12px">Ganti akun</button>`:guestOn()?`Cek skor CV gratis tanpa daftar dulu · <button class="btn link" type="button" data-act="tologin" style="display:inline;width:auto;margin:0;padding:0;min-height:0;font-size:12px">Sudah punya akun? Masuk</button>`:'';
 }
 function setText(t){S.raw=t.trim();S.words=wc(S.raw);S.orig=null;S.after=null;S.cv=null;S.scores=null;S.sugg=[];S.gap=null;S.err=''}
 async function shrink(file,max=1800){
@@ -844,16 +855,24 @@ function waitCard(title,sub,btn){
 function r3(){
   const b=$('#anaBody');
   if(S.busy==='ana'){b.innerHTML=`<h2 class="h">Hasil Analisis</h2><p class="sub">Skor 0-100 dengan saran perbaikan.</p>`+waitCard('Menganalisis CV Anda...','Menyusun struktur CV, menilai lima aspek, dan mencari perbaikan paling berpengaruh.',true);return}
-  if(S.err&&S.errFor==='ana'&&!S.orig){b.innerHTML=`<h2 class="h">Hasil Analisis</h2>${errBox(S.err)}<button class="btn" data-act="retry" type="button">Coba lagi</button>`;return}
+  if(S.err&&S.errFor==='ana'&&!S.orig){b.innerHTML=`<h2 class="h">Hasil Analisis</h2>${errBox(S.err)}<button class="btn" data-act="retry" type="button">Coba lagi</button>${guestOn()?`<button class="btn ghost" data-act="toreg" type="button">Daftar gratis</button><button class="btn link" data-act="tologin" type="button" style="width:100%">Sudah punya akun? Masuk</button>`:''}`;return}
   if(!S.orig){b.innerHTML=`<h2 class="h">Hasil Analisis</h2><p class="sub">Skor 0-100 dengan saran perbaikan.</p><button class="btn" data-act="retry" type="button">Mulai analisis</button>`;return}
   const tot=total(S.scores),col=tot>=80?'var(--good)':tot>=65?'var(--brand)':'var(--warn)',C=2*Math.PI*62;
   const bars=MET.map(([k,l])=>{const v=S.scores[k],c=v>=80?'var(--good)':v>=65?'var(--brand)':'var(--warn)';return `<div class="metric"><span>${l}</span><div class="tr"><i style="width:${v}%;background:${c}"></i></div><b>${v}</b></div>`}).join('');
   const info=[S.pages?S.pages+' halaman':'',S.words?S.words+' kata':''].filter(Boolean).join(' · ');
   b.innerHTML=`<h2 class="h">Hasil Analisis</h2><p class="sub">${esc(info||'Skor 0-100 dengan saran perbaikan.')}</p>
   <div class="gauge"><svg width="156" height="156" viewBox="0 0 150 150" role="img" aria-label="Skor ${tot} dari 100"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-tot/100)}" transform="rotate(-90 75 75)"/><text x="75" y="82" text-anchor="middle" font-size="42" font-weight="800" fill="var(--fg)" font-family="Plus Jakarta Sans,Inter,sans-serif">${tot}</text><text x="75" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">/ 100</text></svg><div class="lab">${esc(verdict(tot))}</div></div>
-  ${bars}<span class="lbl">Saran utama</span><ul class="sug">${S.sugg.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  ${bars}<span class="lbl">Saran utama</span>${guestOn()?guestLock():`<ul class="sug">${S.sugg.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
   ${hookHtml(tot)}
-  <button class="btn" data-act="next" type="button">Lanjut: Pilih Posisi Incaran</button><button class="btn link" data-act="rerun" type="button" style="width:100%">Analisis ulang</button>`;
+  <button class="btn" data-act="next" type="button">Lanjut: Pilih Posisi Incaran</button>`}<button class="btn link" data-act="rerun" type="button" style="width:100%">Analisis ulang</button>`;
+}
+function guestLock(){
+  return `<ul class="sug" aria-hidden="true" style="filter:blur(5px);user-select:none;pointer-events:none">${S.sugg.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  <div style="margin:14px 0 6px;border:2px solid var(--brand);border-radius:14px;padding:14px 16px;background:var(--surface2)">
+    <div style="font-weight:800;font-size:15.5px;line-height:1.3">Buka ${S.sugg.length} saran perbaikan, gratis</div>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)">Daftar 30 detik untuk melihat saran ini dan cek kecocokan CV-mu dengan posisi incaran. Skor ini tetap tersimpan.</p>
+  </div>
+  <button class="btn" data-act="toreg" type="button">Daftar Gratis &amp; Lihat Saran</button><button class="btn link" data-act="tologin" type="button" style="width:100%">Sudah punya akun? Masuk</button>`;
 }
 function hookHtml(tot){
   const low=MET.map(([k,l])=>[l,S.scores[k]]).sort((a,b)=>a[1]-b[1])[0];
@@ -869,12 +888,12 @@ async function analyze(){
   S.busy='ana';S.err='';S.prog=0;render();
   try{
     const images=await Promise.all(S.images.map(blobB64));
-    const r=await ai('analyze',{raw:S.raw.slice(0,60000),images});
+    const g=guestOn(),r=g?await guestAi({raw:S.raw.slice(0,60000),images}):await ai('analyze',{raw:S.raw.slice(0,60000),images});
     const cv=normCv(r.cv);
     if(!cv.name&&!cv.experience.length&&!cv.summary)throw {message:'Isi CV tidak terbaca. Coba file lain atau tempel teksnya.'};
     S.lang=r.lang==='en'?'en':'id';S.alt=null;S.orig=cv;S.cv=clone(cv);S.scores=normScores(r.scores);S.sugg=arr(r.suggestions).slice(0,5).map(str).filter(Boolean);S.after=null;S.gap=null;S.applied={};S.tab='summary';S.job=0;
     if(!S.sugg.length)S.sugg=[S.lang==='en'?'Add measurable results':'Tambahkan angka hasil kerja'];
-    await refreshMe().catch(()=>{});
+    if(g){S.guest=true;window.cvTrack&&window.cvTrack('cta','skor-tamu')}else await refreshMe().catch(()=>{});
   }catch(e){if(!(e&&e.code==='cancelled')){S.err=errText(e);S.errFor='ana'}}
   S.busy=null;S.prog=0;render();save();
 }
@@ -1544,7 +1563,7 @@ function r0(){
   $('#lgSub').textContent=regMode?'Cuma 30 detik. Setelah daftar, unggah CV dan skornya langsung keluar, gratis.':'Masuk dengan nomor WhatsApp dan kata sandi Anda.';
   $('#lgPinLbl').textContent=regMode?'Buat kata sandi (minimal 6 karakter, untuk masuk lagi nanti)':'Kata sandi (minimal 6 karakter)';
   if(regMode&&!REG.open){REG.open=1;window.cvTrack&&window.cvTrack('reg_open')}
-  $('#lgBtn').textContent=regMode?'Daftar & Cek Skor Gratis':'Masuk';$('#lgForgot').hidden=regMode;$('#lgToggle').textContent=regMode?'Sudah punya akun? Masuk':'Belum punya akun? Daftar';
+  $('#lgBtn').textContent=regMode?'Daftar & Cek Skor Gratis':'Masuk';$('#lgForgot').hidden=regMode;$('#lgGuest').hidden=!regMode||!!sess;$('#lgToggle').textContent=regMode?'Sudah punya akun? Masuk':'Belum punya akun? Daftar';
   $('#lgPin').autocomplete=regMode?'new-password':'current-password';
   // contoh hasil (data fiktif) agar calon pengguna tahu apa yang didapat sebelum daftar
   $('#lgPerks').hidden=!regMode;const sp=$('#lgSample');sp.hidden=!regMode;
@@ -1595,8 +1614,13 @@ async function login(){
     if(regMode){await api('register',{name,wa,pin},{auth:false});window.cvTrack&&window.cvTrack('reg_ok');regMode=false;r0()}
     setSess(await authCall('token?grant_type=password',{email:waEmail(wa),password:pin}));
     await refreshMe();
-    if(S.wa!==S.acct.wa){resetDraft();S.wa=S.acct.wa}
-    $('#lgPin').value='';enter();
+    const wasGuest=!!(S.guest&&S.orig);
+    if(S.wa!==S.acct.wa){if(!(S.guest&&!S.wa))resetDraft();S.wa=S.acct.wa}
+    S.guest=false;save();
+    $('#lgPin').value='';
+    // dari skor tamu: kembali ke hasil skor, sekarang dengan saran terbuka
+    if(wasGuest&&S.orig){setTimeout(fuGo,0);go(3);return}
+    enter();
   }catch(e){regErr(String((e&&e.code)||'server').replace(/[^a-z0-9-]/gi,'').slice(0,20)||'server');bad(errText(e));if(e&&e.code==='exists'){regMode=false;r0()}}
   btn.disabled=false;
 }
@@ -1640,6 +1664,9 @@ document.addEventListener('click',e=>{
   if(cw){e.preventDefault();const w=cw.dataset.wa||'';(navigator.clipboard?navigator.clipboard.writeText(w):Promise.reject()).then(()=>toast('Nomor disalin: '+w),()=>toast('Nomor: '+w))}
   const pg=e.target.closest&&e.target.closest('[data-act="paygo"],[data-act="peek"]');
   if(pg){const d=$('#payArea details.paydirect');if(d)d.open=true}
+  const tg=e.target.closest&&e.target.closest('[data-act="toreg"],[data-act="tologin"]');
+  if(tg){e.preventDefault();e.stopPropagation();regMode=tg.dataset.act==='toreg';$('#lgMsg').innerHTML='';go(0);r0();return}
+  if(e.target.closest&&e.target.closest('#lgGuest')){e.preventDefault();go(1);return}
   const pd=e.target.closest&&e.target.closest('[data-act="paidgo"]');
   if(pd){e.preventDefault();go(+pd.dataset.to)}
 },true);
@@ -2097,6 +2124,8 @@ function init(){
   // dari landing page (?daftar): pengunjung baru langsung melihat formulir Daftar, bukan Masuk
   let wantReg=false;try{wantReg=/[?&]daftar(=|&|$)/.test(location.search)}catch(e){}
   try{if(/[?&]li=1(&|$)/.test(location.search))sessionStorage.setItem('cvr:li','1')}catch(e){}
+  // skor dulu, daftar belakangan: pengunjung baru dari landing page langsung unggah CV
+  if(!sess&&(wantReg||S.guest)){go(S.guest&&S.orig?3:1);return}
   if(!sess&&wantReg){regMode=true;r0()}
   // sesi lama yang sudah kedaluwarsa: tetap tampilkan formulir Daftar bila datang dari landing page
   if(sess)refreshMe().then(()=>{if(S.wa!==S.acct.wa){resetDraft();S.wa=S.acct.wa}enter()}).catch(()=>{if(wantReg){regMode=true;r0()}go(0)});else go(0);

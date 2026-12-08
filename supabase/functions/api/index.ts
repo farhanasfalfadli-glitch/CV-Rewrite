@@ -19,6 +19,7 @@ const MODEL = Deno.env.get('ANTHROPIC_MODEL') ?? 'claude-sonnet-4-5';
 const ORIGINS = (Deno.env.get('ALLOWED_ORIGIN') ?? 'https://cvrewrite.my.id,https://www.cvrewrite.my.id,https://login.cvrewrite.my.id,https://broad-pine-25b9.farhanasfalfadli.workers.dev').split(',').map((x) => x.trim()).filter(Boolean);
 const MAX_USES = 30;      // batas panggilan AI (rewrite + regenerate) per kredit
 const MAX_FREE_CALLS = 12; // batas analisis target + baca template untuk akun gratis
+const GUEST_PER_HOUR = Number(Deno.env.get('GUEST_PER_HOUR') ?? '60'); // batas skor tanpa daftar per jam (semua pengunjung), pengaman biaya AI
 
 const corsFor = (req: Request) => {
   const o = req.headers.get('origin') ?? '';
@@ -36,10 +37,14 @@ Deno.serve(async (req) => {
   try {
     const b = await req.json();
     if (b.action === 'register') return J(await register(b));
+    // skor dulu, daftar belakangan: 1x per HP tanpa akun
+    if (b.action === 'guest_analyze') return J({ result: await guestAnalyze(b) });
     const acc: any = await authed(req);
     // kode perangkat (sama dengan kode pengunjung di laporan traffic): jatah gratis berlaku per HP, bukan per nomor
     acc._dev = devOf(b);
     if (acc._dev && !acc.device && !acc.is_admin) { acc.device = acc._dev; await db.from('accounts').update({ device: acc._dev }).eq('id', acc.id); }
+    // skor tamu di HP ini dihitung sebagai jatah analisis gratis akun yang masuk
+    if (acc._dev && !acc.free_used && !acc.is_admin && await claimGuest(acc.id, acc._dev)) acc.free_used = true;
     switch (b.action) {
       case 'me': return J(await me(acc));
       case 'claim': return J(await claim(acc, str(b.ref_id, 120).trim()));
@@ -74,6 +79,7 @@ async function register(b: any) {
   const dev = devOf(b);
   const { error: e2 } = await db.from('accounts').insert({ id: data.user.id, name, wa, ...(dev ? { device: dev } : {}) });
   if (e2) { await db.auth.admin.deleteUser(data.user.id); throw new E(409, 'exists', 'Nomor ini sudah terdaftar. Silakan masuk.'); }
+  if (dev) await claimGuest(data.user.id, dev);
   return { ok: true };
 }
 
@@ -93,6 +99,27 @@ async function attach(acc: { id: string }, ref: string) {
 async function sync(acc: { id: string; wa: string }) {
   const { data } = await db.from('orders').select('ref_id').is('account_id', null).eq('phone', acc.wa).eq('status', 'paid');
   for (const o of data ?? []) await attach(acc, o.ref_id);
+}
+// skor tanpa akun: dicatat per HP (kode perangkat acak dari browser), isi CV tidak disimpan
+async function guestAnalyze(b: any) {
+  const dev = devOf(b);
+  if (!dev) throw new E(400, 'bad_dev', 'Muat ulang halaman lalu coba lagi.');
+  const { data: used } = await db.from('accounts').select('id').eq('device', dev).eq('free_used', true).eq('is_admin', false).limit(1);
+  if (used?.length) throw new E(402, 'device_used', 'Analisis gratis sudah dipakai di HP ini. Masuk dengan akunmu untuk melihat hasilnya lagi.');
+  const since = new Date(Date.now() - 3600e3).toISOString();
+  const { count } = await db.from('guest_scores').select('dev', { count: 'exact', head: true }).gte('created_at', since);
+  if ((count ?? 0) >= GUEST_PER_HOUR) throw new E(429, 'guest_busy', 'Lagi ramai. Daftar gratis dulu (30 detik), lalu skor CV-mu langsung keluar.');
+  const { error } = await db.from('guest_scores').insert({ dev });
+  if (error) throw new E(402, 'guest_used', 'Skor gratis tanpa daftar sudah dipakai di HP ini. Daftar atau masuk untuk melanjutkan.');
+  const images = imgs(b.images);
+  try { return await claude(pAnalyze(str(b.raw, 60000), images.length > 0), images, 'analyze'); }
+  catch (e) { await db.from('guest_scores').delete().eq('dev', dev).is('account_id', null); throw e; }
+}
+async function claimGuest(id: string, dev: string) {
+  const { data } = await db.from('guest_scores').update({ account_id: id }).eq('dev', dev).is('account_id', null).select('dev');
+  if (!data?.length) return false;
+  await db.from('accounts').update({ free_used: true }).eq('id', id);
+  return true;
 }
 const devOf = (b: any) => { const d = String(b?.dev ?? ''); return /^[A-Za-z0-9_-]{8,40}$/.test(d) ? d : ''; };
 // apakah akun LAIN di perangkat yang sama sudah memakai jatah gratis (CV / LinkedIn)
